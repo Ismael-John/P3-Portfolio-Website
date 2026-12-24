@@ -1,0 +1,67 @@
+.social-row-background {
+    position: absolute;
+    inset: 0;
+
+    background: var(--social-row-normal);
+    clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+
+    z-index: 1;
+    transition: none;
+}
+
+.social-row-selection {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: calc(100% + var(--outline-extra-width, var(--social-outline-extra-width)));
+    height: calc(100% + var(--outline-extra-height, var(--social-outline-extra-height)));
+
+    transform: translate(
+        var(--outline-x, var(--social-outline-x)),
+        var(--outline-y, var(--social-outline-y))
+    );
+
+    transform-origin: top left;
+    overflow: visible;
+
+    z-index: 0;
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: none;
+}
+
+.social-row-selection-path {
+    fill: none;
+
+    stroke: var(--outline-color, var(--social-outline-color));
+    stroke-width: var(--outline-thickness, var(--social-outline-thickness));
+    stroke-linejoin: miter;
+
+    vector-effect: non-scaling-stroke;
+}
+
+.social-row:hover,
+.social-row:focus-visible {
+    color: var(--social-text-hover);
+    z-index: 10;
+}
+
+.social-row:hover .social-row-background,
+.social-row:focus-visible .social-row-background {
+    background: var(--social-row-hover);
+}
+
+.social-row:hover .social-row-selection,
+.social-row:focus-visible .social-row-selection {
+    opacity: 1;
+    visibility: visible;
+}
+
+.social-row:focus-visible {
+    outline: 3px solid #00d9ff;
+    outline-offset: -3px;
+}

@@ -1,0 +1,140 @@
+#page-skills .skills-selector-white,
+#page-skills .skills-selector-red {
+    display: none !important;
+}
+
+#page-skills .skills-tab {
+    isolation: isolate;
+    overflow: visible;
+    transition:
+        color
+        var(--skills-selector-fade-duration)
+        var(--skills-selector-fade-easing);
+}
+
+#page-skills .skills-tab::before,
+#page-skills .skills-tab::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    box-sizing: border-box;
+    pointer-events: none;
+    width: var(--skills-category-selected-width);
+    height: var(--skills-category-selected-height);
+    border-radius: var(--skills-category-selected-radius);
+    opacity: 0;
+    visibility: visible;
+
+    transition:
+        opacity var(--skills-selector-fade-duration) var(--skills-selector-fade-easing),
+        transform var(--skills-selector-fade-duration) var(--skills-selector-fade-easing);
+}
+
+#page-skills .skills-tab::before {
+    z-index: -2;
+    left: var(--skills-selector-red-offset-x);
+    top: calc(50% + var(--skills-category-selected-y) + var(--skills-selector-red-offset-y));
+    background: var(--skills-red);
+    transform: translateY(-50%) scale(var(--skills-selector-fade-scale));
+}
+
+#page-skills .skills-tab::after {
+    z-index: -1;
+    left: 0;
+    top: calc(50% + var(--skills-category-selected-y));
+    background: var(--skills-category-selected-white);
+    transform: translateY(-50%) scale(var(--skills-selector-fade-scale));
+}
+
+#page-skills .skills-tab.skills-selector-active::before,
+#page-skills .skills-tab.skills-selector-active::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+#page-skills .skills-tab.selected.skills-selector-active::before {
+    background: var(--skills-selector-blue);
+}
+
+#page-skills .skills-tab.skills-selector-active {
+    color: var(--skills-category-selected-text);
+}
+
+#page-skills .skills-tab:not(.skills-selector-active) {
+    color: var(--skills-cyan);
+}
+
+#page-skills .skills-item.skills-card-selected {
+    transform: translateX(var(--skills-card-hover-x));
+    color: black;
+
+    --skills-number-mask-top: var(--skills-red-top);
+    --skills-number-mask-bottom: var(--skills-red-bottom);
+    --skills-number-mask-left: var(--skills-red-left);
+    --skills-number-mask-right: var(--skills-red-right);
+}
+
+#page-skills .skills-item.skills-card-selected::before {
+    background: var(--skills-red);
+    transform: translate(var(--skills-red-x), var(--skills-red-y));
+}
+
+#page-skills .skills-item.skills-card-selected::after {
+    opacity: 1;
+}
+
+#page-skills .skills-item.skills-card-selected .skills-progress-segment {
+    background: rgba(17, 19, 104, 0.15);
+}
+
+#page-skills .skills-item.skills-card-selected .skills-progress-segment.filled {
+    background: var(--skills-navy);
+}
+
+#page-skills .skills-item.skills-card-selected.expanded .skills-item-description {
+    color: black;
+    border-top-color: rgba(17, 19, 104, 0.3);
+    border-left-color: var(--skills-red);
+}
+
+#page-skills .skills-item:not(.skills-card-selected) {
+    transform: translateX(0);
+    color: var(--skills-cyan);
+
+    --skills-number-mask-top: 0px;
+    --skills-number-mask-bottom: 0px;
+    --skills-number-mask-left: 0px;
+    --skills-number-mask-right: 0px;
+}
+
+#page-skills .skills-item:not(.skills-card-selected)::before {
+    background: var(--skills-navy);
+    transform: none;
+}
+
+#page-skills .skills-item:not(.skills-card-selected)::after {
+    opacity: 0;
+}
+
+#page-skills .skills-item:not(.skills-card-selected) .skills-progress-segment {
+    background: rgba(112, 244, 242, 0.17);
+}
+
+#page-skills .skills-item:not(.skills-card-selected) .skills-progress-segment.filled {
+    background: var(--skills-cyan);
+}
+
+#page-skills .skills-item.expanded:not(.skills-card-selected) .skills-item-description {
+    color: white;
+    border-top-color: rgba(112, 244, 242, 0.4);
+    border-left-color: var(--skills-cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-skills .skills-item,
+    #page-skills .skills-tab,
+    #page-skills .skills-tab::before,
+    #page-skills .skills-tab::after {
+        transition: none;
+    }
+}

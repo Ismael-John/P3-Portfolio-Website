@@ -1,0 +1,49 @@
+#start-screen .startup-context-message {
+    visibility: visible;
+    animation:
+        startupContextFadeIn
+        var(--startup-context-fade-duration)
+        var(--startup-context-fade-easing)
+        var(--startup-context-fade-delay)
+        backwards;
+}
+
+@keyframes startupContextFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(var(--startup-context-fade-distance));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#start-screen .startup-corner-images,
+#start-screen .startup-titles,
+#start-screen .startup-asset-loader {
+    transition: opacity var(--startup-exit-duration) var(--startup-exit-easing);
+}
+
+#start-screen.startup-exiting .startup-corner-images,
+#start-screen.startup-exiting .startup-titles,
+#start-screen.startup-exiting .startup-asset-loader {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#start-screen.startup-exiting {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #start-screen {
+        --startup-exit-duration: 0ms;
+    }
+
+    #start-screen .startup-context-message {
+        animation: none;
+        transform: none;
+    }
+}

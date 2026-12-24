@@ -1,0 +1,81 @@
+:root {
+    --responsive-back-scale: 1;
+    --responsive-back-right: 42px;
+    --responsive-back-bottom: 28px;
+
+    --responsive-back-hover-scale: 1.08;
+    --responsive-back-active-scale: 0.98;
+    --responsive-back-hover-x: -6px;
+}
+
+@media (max-width: 599px) and (orientation: portrait) {
+    :root {
+        --responsive-back-scale: 0.5;
+        --responsive-back-right: 12px;
+        --responsive-back-bottom: 12px;
+    }
+}
+
+@media (max-height: 599px) and (orientation: landscape) {
+    :root {
+        --responsive-back-scale: 0.4;
+        --responsive-back-right: 15px;
+        --responsive-back-bottom: 12px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) and (orientation: portrait) {
+    :root {
+        --responsive-back-scale: 0.6;
+        --responsive-back-right: 18px;
+        --responsive-back-bottom: 18px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+    :root {
+        --responsive-back-scale: 0.6;
+        --responsive-back-right: 20px;
+        --responsive-back-bottom: 18px;
+    }
+}
+
+:is(
+    #page-about,
+    #page-projects,
+    #page-experience,
+    #page-skills,
+    #page-social,
+    #page-settings
+) .back-button {
+    right: var(--responsive-back-right);
+    bottom: var(--responsive-back-bottom);
+    scale: var(--responsive-back-scale);
+    translate: none;
+    transform: none;
+    transform-origin: bottom right;
+}
+
+:is(
+    #page-about,
+    #page-projects,
+    #page-experience,
+    #page-skills,
+    #page-social,
+    #page-settings
+) .back-button:hover {
+    transform: translateX(var(--responsive-back-hover-x))
+               scale(var(--responsive-back-hover-scale));
+}
+
+:is(
+    #page-about,
+    #page-projects,
+    #page-experience,
+    #page-skills,
+    #page-social,
+    #page-settings
+) .back-button:active {
+    transform: translateX(var(--responsive-back-hover-x))
+               scale(var(--responsive-back-active-scale));
+}

@@ -1,0 +1,96 @@
+#page-settings {
+    --settings-language-x: 0px;
+    --settings-language-y: 0px;
+    --settings-language-z: 5;
+    --settings-language-width: var(--settings-row-width);
+    --settings-language-height: var(--settings-row-height);
+
+    --settings-language-label-x: 0px;
+    --settings-language-label-y: 0px;
+    --settings-language-label-z: 2;
+    --settings-language-label-size: 32px;
+    --settings-language-label-weight: 700;
+
+    --settings-language-options-x: 0px;
+    --settings-language-options-y: 0px;
+    --settings-language-options-z: 2;
+    --settings-language-options-width: 400px;
+    --settings-language-options-height: 60px;
+    --settings-language-option-font-size: 29px;
+
+    --settings-audio-x: 0px;
+    --settings-audio-y: 0px;
+    --settings-audio-z: 5;
+    --settings-audio-width: var(--settings-row-width);
+    --settings-audio-height: var(--settings-row-height);
+
+    --settings-audio-label-x: 0px;
+    --settings-audio-label-y: 0px;
+    --settings-audio-label-z: 2;
+    --settings-audio-label-size: 32px;
+    --settings-audio-label-weight: 700;
+
+    --settings-audio-options-x: 0px;
+    --settings-audio-options-y: 0px;
+    --settings-audio-options-z: 2;
+    --settings-audio-options-width: 400px;
+    --settings-audio-options-height: 60px;
+    --settings-audio-option-font-size: 29px;
+
+    --settings-motion-x: 0px;
+    --settings-motion-y: 0px;
+    --settings-motion-z: 5;
+    --settings-motion-width: var(--settings-row-width);
+    --settings-motion-height: var(--settings-row-height);
+
+    --settings-motion-label-x: 0px;
+    --settings-motion-label-y: 0px;
+    --settings-motion-label-z: 2;
+    --settings-motion-label-size: 32px;
+    --settings-motion-label-weight: 700;
+
+    --settings-motion-options-x: 0px;
+    --settings-motion-options-y: 0px;
+    --settings-motion-options-z: 2;
+    --settings-motion-options-width: 400px;
+    --settings-motion-options-height: 60px;
+    --settings-motion-option-font-size: 29px;
+
+    --settings-pdf-x: 0px;
+    --settings-pdf-y: 0px;
+    --settings-pdf-z: 5;
+    --settings-pdf-width: var(--settings-row-width);
+    --settings-pdf-height: var(--settings-row-height);
+
+    --settings-pdf-label-x: 0px;
+    --settings-pdf-label-y: 0px;
+    --settings-pdf-label-z: 2;
+    --settings-pdf-label-size: 32px;
+    --settings-pdf-label-weight: 700;
+
+    --settings-pdf-options-x: 0px;
+    --settings-pdf-options-y: 0px;
+    --settings-pdf-options-z: 2;
+    --settings-pdf-options-width: 400px;
+    --settings-pdf-options-height: 60px;
+    --settings-pdf-option-font-size: 29px;
+
+    --settings-credits-x: 0px;
+    --settings-credits-y: 0px;
+    --settings-credits-z: 5;
+    --settings-credits-width: var(--settings-row-width);
+    --settings-credits-height: var(--settings-row-height);
+
+    --settings-credits-label-x: 0px;
+    --settings-credits-label-y: 0px;
+    --settings-credits-label-z: 2;
+    --settings-credits-label-size: 32px;
+    --settings-credits-label-weight: 700;
+
+    --settings-credits-options-x: 0px;
+    --settings-credits-options-y: 0px;
+    --settings-credits-options-z: 2;
+    --settings-credits-options-width: 400px;
+    --settings-credits-options-height: 60px;
+    --settings-credits-option-font-size: 29px;
+}

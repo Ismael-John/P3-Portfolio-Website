@@ -1,0 +1,65 @@
+:root {
+    --experience-info-backdrop: rgba(0, 0, 0, 0.38);
+
+    --experience-info-width: 1100px;
+    --experience-info-height: 353px;
+    --experience-info-scale: 1.1;
+    --experience-info-responsive-scale: 1;
+
+    --experience-info-animation-duration: 150ms;
+    --experience-info-animation-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --experience-info-fade-easing: ease;
+    --experience-info-closed-scale: 0.90;
+
+    --experience-info-shadow-x: 15px;
+    --experience-info-shadow-y: 15px;
+    --experience-info-shadow-scale-x: 1;
+    --experience-info-shadow-scale-y: 1;
+    --experience-info-shadow-blur: 0px;
+    --experience-info-shadow-opacity: 0.45;
+
+    --experience-info-shadow-z: 0;
+    --experience-info-box-z: 1;
+    --experience-info-exclamation-z: 2;
+    --experience-info-title-z: 3;
+    --experience-info-description-z: 3;
+    --experience-info-ok-z: 4;
+
+    --experience-info-font: "Skip Std", sans-serif;
+
+    --experience-info-title-x: 255px;
+    --experience-info-title-y: 42px;
+    --experience-info-title-width: 690px;
+    --experience-info-title-height: 50px;
+    --experience-info-title-font-size: 20px;
+    --experience-info-title-font-weight: 900;
+    --experience-info-title-stroke: 0.35px;
+    --experience-info-title-color: #0b1058;
+    --experience-info-title-background: #ffffff;
+    --experience-info-title-radius: 3px;
+    --experience-info-title-padding: 4px 18px;
+    --experience-info-title-line-height: 1.15;
+
+    --experience-info-description-x: 260px;
+    --experience-info-description-y: 110px;
+    --experience-info-description-width: 690px;
+    --experience-info-description-height: 195px;
+    --experience-info-description-font-size: 20px;
+    --experience-info-description-font-weight: 700;
+    --experience-info-description-stroke: 0px;
+    --experience-info-description-color: #ffffff;
+    --experience-info-description-line-height: 1.3;
+
+    --experience-info-exclamation-x: 120px;
+    --experience-info-exclamation-y: -170px;
+    --experience-info-exclamation-width: 285px;
+
+    --experience-info-ok-x: 885px;
+    --experience-info-ok-y: 312px;
+    --experience-info-ok-width: 160px;
+
+    --experience-info-ok-hover-scale: 1.08;
+    --experience-info-ok-click-scale: 0.96;
+    --experience-info-ok-zoom-duration: 0.2s;
+    --experience-info-ok-zoom-easing: ease;
+}

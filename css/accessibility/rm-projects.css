@@ -1,0 +1,11 @@
+html.reduced-motion #page-projects .project-card,
+html.reduced-motion #page-projects .project-card .project-main-shape,
+html.reduced-motion #page-projects .project-card .project-category,
+html.reduced-motion #page-projects .project-card .project-badge {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.reduced-motion #page-projects .project-card {
+    transform: none !important;
+}

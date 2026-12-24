@@ -1,0 +1,68 @@
+html.reduced-motion #page-skills {
+    --skills-selector-red-follow: 0ms;
+    --skills-selector-color-duration: 0ms;
+    --skills-card-hover-duration: 0ms;
+}
+
+html.reduced-motion #page-skills .skills-tabs,
+html.reduced-motion #page-skills .skills-tabs *,
+html.reduced-motion #page-skills .skills-tabs::before,
+html.reduced-motion #page-skills .skills-tabs::after,
+html.reduced-motion #page-skills .skills-tabs *::before,
+html.reduced-motion #page-skills .skills-tabs *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+html.reduced-motion #page-skills .skills-selector-red,
+html.reduced-motion #page-skills .skills-selector-white {
+    transition-property: none !important;
+    animation-name: none !important;
+    will-change: auto;
+}
+
+html.reduced-motion #page-skills .skills-tab,
+html.reduced-motion #page-skills .skills-tab:hover,
+html.reduced-motion #page-skills .skills-tab.selected,
+html.reduced-motion #page-skills .skills-tab.skills-selector-active,
+html.reduced-motion #page-skills .skills-tab-icon,
+html.reduced-motion #page-skills .skills-tab-label,
+html.reduced-motion #page-skills .skills-tab-equipped {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.reduced-motion #page-skills .skills-tab.skills-animate-in,
+html.reduced-motion #page-skills .skills-item.skills-animate-in {
+    animation: none !important;
+    opacity: 1;
+}
+
+html.reduced-motion #page-skills .skills-item.skills-animate-in {
+    translate: none;
+}
+
+html.reduced-motion #page-skills .skills-item {
+    transition: none !important;
+    transform: translateX(0) !important;
+    will-change: auto;
+}
+
+html.reduced-motion #page-skills .skills-item:hover,
+html.reduced-motion #page-skills .skills-item.expanded,
+html.reduced-motion #page-skills .skills-item.skills-card-selected {
+    transform: translateX(0) !important;
+}
+
+html.reduced-motion #page-skills .skills-item *,
+html.reduced-motion #page-skills .skills-item *::before,
+html.reduced-motion #page-skills .skills-item *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.reduced-motion #page-skills .skills-equip-burst {
+    display: none !important;
+    animation: none !important;
+}

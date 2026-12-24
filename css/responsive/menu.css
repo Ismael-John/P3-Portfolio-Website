@@ -1,0 +1,210 @@
+@media not (device-aspect-ratio: 16/9) {
+    @media (min-width: 1024px) and (orientation: landscape) {
+        #side-text-container {
+            --side-text-size-adjustment: 1;
+            --side-text-scale: calc(
+                (100vh / 1080px) * var(--side-text-size-adjustment)
+            );
+            --side-text-x: 0px;
+            --side-text-y: 0px;
+        }
+
+        #side-text-top,
+        #side-text {
+            zoom: var(--side-text-scale);
+            translate: var(--side-text-x) var(--side-text-y);
+        }
+
+        .menu {
+            --menu-responsive-scale: calc(100vh / 1080px);
+
+            scale: var(--menu-responsive-scale);
+            transform-origin: top left;
+        }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+        #side-text-container {
+            --side-text-size-adjustment: 0.75;
+            --side-text-y: -100px;
+        }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) and (min-aspect-ratio: 2/1) {
+        #side-text-container {
+            --side-text-size-adjustment: 1.15;
+        }
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (max-height: 599px) and (max-width: 1366px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1366px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    .menu {
+        left: var(--responsive-menu-x);
+        top: var(--responsive-menu-y);
+
+        transform: none;
+        scale: var(--responsive-menu-scale);
+        transform-origin: top left;
+    }
+
+    #menu-hologram {
+        --responsive-background-scale: max(
+            calc(100vw / 1920px),
+            calc(100vh / 1080px)
+        );
+
+        --responsive-background-width: calc(
+            1920px * var(--responsive-background-scale)
+        );
+
+        --responsive-background-offset-x: calc(
+            (100vw - var(--responsive-background-width)) *
+            var(--responsive-background-position)
+        );
+
+        --responsive-hologram-center-x: calc(
+            var(--responsive-background-offset-x) +
+            var(--responsive-background-width) / 2
+        );
+    }
+
+    #menu-hologram-desktop,
+    #menu-hologram-mobile {
+        scale: none;
+    }
+
+    #menu-hologram-desktop {
+        width: calc(
+            var(--hologram1-width) *
+            var(--responsive-background-width) / 100vw
+        );
+
+        left: calc(
+            var(--responsive-hologram-center-x) +
+            var(--hologram1-x) * var(--responsive-background-scale)
+        );
+
+        top: calc(
+            50% + var(--hologram1-y) * var(--responsive-background-scale)
+        );
+    }
+
+    #menu-hologram-mobile {
+        width: calc(
+            var(--hologram2-width) *
+            var(--responsive-background-width) / 100vw
+        );
+
+        left: calc(
+            var(--responsive-hologram-center-x) +
+            var(--hologram2-x) * var(--responsive-background-scale)
+        );
+
+        top: calc(
+            50% + var(--hologram2-y) * var(--responsive-background-scale)
+        );
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1366px) and (orientation: portrait) {
+
+    #side-text-container {
+        display: none;
+    }
+
+    #intro-video,
+    #background-video {
+        object-position:
+            calc(var(--responsive-background-position) * 100%)
+            center;
+    }
+}
+
+@media (max-height: 599px) and (max-width: 1366px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    #side-text-top,
+    #side-text {
+        zoom: var(--responsive-side-text-scale);
+
+        translate:
+            var(--responsive-side-text-x)
+            var(--responsive-side-text-y);
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait) {
+    :root {
+        --responsive-menu-scale: calc(100vw / 900px);
+        --responsive-background-position: 0.65;
+    }
+
+    .menu {
+        --responsive-menu-x: 5vw;
+        --responsive-menu-y: 42vh;
+    }
+}
+
+@media (max-height: 599px) and (max-width: 1366px) and (orientation: landscape) {
+    :root {
+        --responsive-menu-scale: min(
+            calc(100vw / 1500px),
+            calc(100vh / 650px)
+        );
+
+        --responsive-background-position: 0.5;
+    }
+
+    .menu {
+        --responsive-menu-x: 35vw;
+        --responsive-menu-y: 15vh;
+    }
+
+    #side-text-container {
+        --responsive-side-text-scale: calc(100vh / 1080px);
+        --responsive-side-text-x: 0px;
+        --responsive-side-text-y: 0px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1366px) and (orientation: portrait) {
+    :root {
+        --responsive-menu-scale: calc(100vw / 1100px);
+        --responsive-background-position: 0.4;
+    }
+
+    .menu {
+        --responsive-menu-x: 18vw;
+        --responsive-menu-y: 30vh;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+    :root {
+        --responsive-menu-scale: min(
+            calc(100vw / 1600px),
+            calc(100vh / 1080px)
+        );
+
+        --responsive-background-position: 0.5;
+    }
+
+    .menu {
+        --responsive-menu-x: 30vw;
+        --responsive-menu-y: 23vh;
+    }
+
+    #side-text-container {
+        --responsive-side-text-scale: calc(
+            (100vh / 1080px) * 0.75
+        );
+
+        --responsive-side-text-x: 0px;
+        --responsive-side-text-y: -130px;
+    }
+}

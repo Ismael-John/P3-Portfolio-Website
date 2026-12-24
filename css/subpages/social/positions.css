@@ -1,0 +1,75 @@
+.social-row[data-social-index="1"],
+.social-row[data-social-index="2"],
+.social-row[data-social-index="3"],
+.social-row[data-social-index="4"],
+.social-row[data-social-index="5"],
+.social-row[data-social-index="6"],
+.social-row[data-social-index="7"],
+.social-row[data-social-index="8"],
+.social-row[data-social-index="9"],
+.social-row[data-social-index="10"],
+.social-row[data-social-index="11"] {
+    --row-x: -280px;
+    --row-y: 0px;
+    --row-width: 650px;
+    --row-height: 78px;
+
+    --portrait-x: -100px;
+    --portrait-y: 0px;
+    --portrait-width: 500px;
+    --portrait-height: 78px;
+
+    --slash-x: 350px;
+    --slash-y: 0px;
+
+    --name-x: 100px;
+    --name-y: 0px;
+
+    --visit-x: 435px;
+    --visit-y: 0px;
+}
+
+.social-row[data-social-index="1"] {
+    --social-accent: #14c9ff;
+}
+
+.social-row[data-social-index="2"] {
+    --social-accent: #a900b9;
+}
+
+.social-row[data-social-index="3"] {
+    --social-accent: #2858ff;
+    --portrait-x: -140px;
+}
+
+.social-row[data-social-index="4"] {
+    --social-accent: #a8a8a8;
+}
+
+.social-row[data-social-index="5"] {
+    --social-accent: #cb2d39;
+}
+
+.social-row[data-social-index="6"] {
+    --social-accent: #e3cb29;
+}
+
+.social-row[data-social-index="7"] {
+    --social-accent: #f58a36;
+}
+
+.social-row[data-social-index="8"] {
+    --social-accent: #9da080;
+}
+
+.social-row[data-social-index="9"] {
+    --social-accent: #c61e50;
+}
+
+.social-row[data-social-index="10"] {
+    --social-accent: #22cf78;
+}
+
+.social-row[data-social-index="11"] {
+    --social-accent: #bfbfbf;
+}

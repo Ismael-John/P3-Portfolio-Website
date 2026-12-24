@@ -1,0 +1,57 @@
+html.reduced-motion {
+    --reduced-experience-popup-duration: 120ms;
+    --reduced-experience-popup-easing: ease-out;
+}
+
+html.reduced-motion #page-experience .experience-switch-indicator,
+html.reduced-motion #page-experience .experience-switch-button,
+html.reduced-motion #page-experience .experience-shard,
+html.reduced-motion #page-experience .experience-shard *,
+html.reduced-motion #page-experience .experience-timeline,
+html.reduced-motion .experience-info-ok {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.reduced-motion #page-experience .experience-shard {
+    opacity: 1 !important;
+    translate: none !important;
+    filter: none !important;
+    will-change: auto !important;
+}
+
+html.reduced-motion .experience-info-overlay {
+    --experience-info-animation-duration: var(--reduced-experience-popup-duration);
+
+    transition:
+        opacity var(--reduced-experience-popup-duration) var(--reduced-experience-popup-easing),
+        visibility var(--reduced-experience-popup-duration) step-end !important;
+}
+
+html.reduced-motion .experience-info-overlay.is-open {
+    transition:
+        opacity var(--reduced-experience-popup-duration) var(--reduced-experience-popup-easing),
+        visibility 0s !important;
+}
+
+html.reduced-motion .experience-info-panel {
+    --experience-info-closed-scale: 1;
+    transition: none !important;
+}
+
+html.reduced-motion .experience-info-overlay.is-open .experience-info-panel {
+    opacity: 1;
+}
+
+html.reduced-motion .experience-info-ok:hover,
+html.reduced-motion .experience-info-ok:active {
+    transform: scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-info-overlay,
+    .experience-info-panel,
+    .experience-info-ok {
+        transition: none;
+    }
+}

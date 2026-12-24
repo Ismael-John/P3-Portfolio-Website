@@ -1,0 +1,111 @@
+#start-screen .startup-titles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 4;
+}
+
+#start-screen .startup-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: block;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-family: "Rodin Pro", sans-serif;
+    font-size: var(--title-size);
+    font-weight: var(--title-weight);
+    color: var(--title-color);
+    -webkit-text-stroke-width: var(--title-stroke-width);
+    -webkit-text-stroke-color: var(--title-stroke-color);
+    letter-spacing: var(--title-spacing);
+    line-height: 1;
+    white-space: nowrap;
+    transform:
+        translate(
+            calc(-50% + var(--title-x)),
+            calc(-50% + var(--title-y))
+        )
+        rotate(var(--title-rotation))
+        scale(var(--title-scale-x), var(--title-scale-y));
+    transform-origin: center;
+    z-index: var(--title-z);
+    pointer-events: none;
+    user-select: none;
+}
+
+#start-screen .startup-title-1 {
+    --title-x: var(--startup-title-1-x);
+    --title-y: var(--startup-title-1-y);
+    --title-size: var(--startup-title-1-size);
+    --title-weight: var(--startup-title-1-weight);
+    --title-stroke-width: var(--startup-title-1-stroke-width);
+    --title-stroke-color: var(--startup-title-1-stroke-color);
+    --title-color: var(--startup-title-1-color);
+    --title-rotation: var(--startup-title-1-rotation);
+    --title-spacing: var(--startup-title-1-spacing);
+    --title-scale-x: var(--startup-title-1-scale-x);
+    --title-scale-y: var(--startup-title-1-scale-y);
+    --title-z: var(--startup-title-1-z);
+}
+
+#start-screen .startup-title-2 {
+    --title-x: var(--startup-title-2-x);
+    --title-y: var(--startup-title-2-y);
+    --title-size: var(--startup-title-2-size);
+    --title-weight: var(--startup-title-2-weight);
+    --title-stroke-width: var(--startup-title-2-stroke-width);
+    --title-stroke-color: var(--startup-title-2-stroke-color);
+    --title-color: var(--startup-title-2-color);
+    --title-rotation: var(--startup-title-2-rotation);
+    --title-spacing: var(--startup-title-2-spacing);
+    --title-scale-x: var(--startup-title-2-scale-x);
+    --title-scale-y: var(--startup-title-2-scale-y);
+    --title-z: var(--startup-title-2-z);
+}
+
+#start-screen .startup-title-3 {
+    --title-x: var(--startup-title-3-x);
+    --title-y: var(--startup-title-3-y);
+    --title-size: var(--startup-title-3-size);
+    --title-weight: var(--startup-title-3-weight);
+    --title-stroke-width: var(--startup-title-3-stroke-width);
+    --title-stroke-color: var(--startup-title-3-stroke-color);
+    --title-color: var(--startup-title-3-color);
+    --title-rotation: var(--startup-title-3-rotation);
+    --title-spacing: var(--startup-title-3-spacing);
+    --title-scale-x: var(--startup-title-3-scale-x);
+    --title-scale-y: var(--startup-title-3-scale-y);
+    --title-z: var(--startup-title-3-z);
+}
+
+@media (max-width: 760px) {
+    #start-screen {
+        --startup-title-1-size: 42px;
+        --startup-title-2-size: 65px;
+        --startup-title-3-size: 65px;
+        --startup-title-1-x: -80px;
+        --startup-title-1-y: -210px;
+        --startup-title-2-x: -50px;
+        --startup-title-2-y: -155px;
+        --startup-title-3-x: -25px;
+        --startup-title-3-y: -90px;
+    }
+}
+
+@media (max-width: 450px) {
+    #start-screen {
+        --startup-title-1-size: 33px;
+        --startup-title-2-size: 52px;
+        --startup-title-3-size: 50px;
+        --startup-title-1-x: -40px;
+        --startup-title-1-y: -205px;
+        --startup-title-2-x: -20px;
+        --startup-title-2-y: -155px;
+        --startup-title-3-x: -5px;
+        --startup-title-3-y: -105px;
+    }
+}

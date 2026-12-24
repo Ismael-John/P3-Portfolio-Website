@@ -1,0 +1,15 @@
+#page-skills .skills-item-description {
+    position: relative;
+    z-index: 1;
+    margin: 15px 12px 0 55px;
+    padding: 12px 0 7px 14px;
+
+    border-top: 1px solid rgba(112, 244, 242, 0.4);
+    border-left: 4px solid var(--skills-cyan);
+
+    color: white;
+    font-family: "Skip Std", sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.4;
+}

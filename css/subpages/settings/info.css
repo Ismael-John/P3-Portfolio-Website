@@ -1,0 +1,69 @@
+#page-settings .settings-info-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    gap: var(--settings-info-gap);
+
+    min-height: var(--settings-info-min-height);
+    margin: 0;
+    color: var(--settings-cyan);
+
+    transform: translate(
+        var(--settings-info-x),
+        var(--settings-info-y)
+    );
+
+    z-index: var(--settings-info-z);
+}
+
+#page-settings .settings-info-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    width: var(--settings-info-badge-width);
+    height: var(--settings-info-badge-height);
+    flex-shrink: 0;
+
+    border: var(--settings-info-badge-border-width) solid var(--settings-cyan);
+    border-radius: var(--settings-info-badge-radius);
+
+    color: var(--settings-cyan);
+    background: transparent;
+
+    font-size: var(--settings-info-badge-font-size);
+    font-weight: var(--settings-info-badge-font-weight);
+    line-height: 1;
+
+    transform: translate(
+        var(--settings-info-badge-x),
+        var(--settings-info-badge-y)
+    );
+
+    z-index: var(--settings-info-badge-z);
+}
+
+#page-settings .settings-info-text {
+    position: relative;
+    display: block;
+    color: var(--settings-cyan);
+
+    font-size: var(--settings-info-font-size);
+    font-weight: var(--settings-info-font-weight);
+    line-height: var(--settings-info-line-height);
+
+    white-space: normal;
+    max-width: var(--settings-info-text-max-width);
+
+    transform: translate(
+        var(--settings-info-text-x),
+        var(--settings-info-text-y)
+    );
+
+    z-index: var(--settings-info-text-z);
+}

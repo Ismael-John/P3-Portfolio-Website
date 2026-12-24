@@ -1,0 +1,27 @@
+#page-about .about-svg-gallery {
+    position: absolute;
+    left: var(--asg-x);
+    top: var(--asg-y);
+    width: var(--asg-width);
+    height: var(--asg-height);
+
+    transform: rotate(var(--asg-rotation))
+        scale(var(--asg-scale-x), var(--asg-scale-y));
+
+    transform-origin: center center;
+    isolation: isolate;
+    overflow: visible;
+    pointer-events: none;
+}
+
+#page-about:not(.about-svg-gallery-ready) .about-svg-gallery {
+    display: none;
+}
+
+#page-about .about-svg-gallery .asg-body {
+    position: relative;
+    width: 100%;
+    height: var(--asg-photo-height);
+    overflow: visible;
+    pointer-events: none;
+}

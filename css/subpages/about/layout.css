@@ -1,0 +1,40 @@
+@import url("config.css");
+
+.about-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--about-stage-width);
+    height: var(--about-stage-height);
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+    transform-origin: top left;
+
+    transform: translate(
+        var(--about-offset-x, 0px),
+        var(--about-offset-y, 0px)
+    ) scale(var(--about-scale, 1));
+}
+
+.about-text {
+    position: absolute;
+    left: var(--about-title-x);
+    top: var(--about-title-y);
+    width: var(--about-title-width);
+    transform: rotate(var(--about-title-rotation));
+    transform-origin: left top;
+}
+
+.about-description {
+    position: absolute;
+    left: var(--about-description-x);
+    top: var(--about-description-y);
+    width: var(--about-description-width);
+    transform: rotate(var(--about-description-rotation));
+    transform-origin: left top;
+}
+
+.about-description[hidden] {
+    display: none !important;
+}

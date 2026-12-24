@@ -1,0 +1,80 @@
+#start-screen .startup-asset-loader {
+    position: absolute;
+    left: 50%;
+    top: var(--startup-loader-top);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--startup-loader-gap);
+    width: var(--startup-evoker-width);
+    transform: translate(
+        calc(-50% + var(--startup-loader-x)),
+        calc(-50% + var(--startup-loader-y))
+    );
+    z-index: 20;
+    pointer-events: none;
+    user-select: none;
+}
+
+#start-screen .startup-loading-percentage,
+#start-screen .startup-context-message {
+    display: block;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+#start-screen .startup-loading-percentage {
+    font-family: "New Rodin Pro", sans-serif;
+    font-size: var(--startup-status-font-size);
+    font-weight: var(--startup-status-font-weight);
+    color: var(--startup-status-font-color);
+    letter-spacing: 1px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+#start-screen .startup-loading-percentage[role="button"] {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+#start-screen .startup-context-message {
+    --context-transition-duration: 150ms;
+
+    margin-top: var(--startup-context-gap);
+    font-family: "Skip STD B", sans-serif;
+    font-size: var(--startup-context-font-size);
+    font-weight: var(--startup-context-font-weight);
+    color: var(--startup-context-font-color);
+    line-height: 1.3;
+    opacity: 1;
+    transition: opacity var(--context-transition-duration) ease-in-out;
+}
+
+#start-screen .startup-context-message.is-fading {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #start-screen .startup-context-message {
+        --context-transition-duration: 0ms;
+    }
+}
+
+@media (max-width: 760px) {
+    #start-screen {
+        --startup-status-font-size: 19px;
+        --startup-context-font-size: 12px;
+        --startup-loader-top: 65%;
+    }
+}
+
+@media (max-width: 450px) {
+    #start-screen {
+        --startup-status-font-size: 17px;
+        --startup-context-font-size: 11px;
+    }
+}

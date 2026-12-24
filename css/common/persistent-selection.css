@@ -1,0 +1,18 @@
+#page-projects .project-card:hover,
+#page-projects .project-card.selected {
+    transform: translateX(5px);
+}
+
+#page-projects .project-card:active {
+    transform: translateX(7px) scale(0.995);
+}
+
+#page-experience .experience-shard:hover,
+#page-experience .experience-shard.selected {
+    transform:
+        rotate(var(--experience-shard-rotation))
+        scale(calc(
+            var(--experience-shard-scale) *
+            var(--experience-shard-hover-scale)
+        ));
+}

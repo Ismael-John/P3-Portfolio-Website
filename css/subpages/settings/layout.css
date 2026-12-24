@@ -1,0 +1,90 @@
+#page-settings .settings-interface {
+    position: absolute;
+    left: var(--settings-content-x);
+    top: var(--settings-content-y);
+    width: var(--settings-content-width);
+    max-width: calc(100% - var(--settings-content-x) - 20px);
+    background: transparent;
+    z-index: var(--settings-content-z);
+}
+
+#page-settings .settings-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--settings-row-gap);
+    width: 100%;
+    margin-top: var(--settings-list-top-offset);
+    background: transparent;
+
+    transform: translate(
+        var(--settings-list-x),
+        var(--settings-list-y)
+    );
+
+    z-index: var(--settings-list-z);
+}
+
+#page-settings .settings-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+    width: var(--settings-row-width);
+    min-height: var(--settings-row-height);
+    padding-left: var(--settings-row-padding-left);
+    padding-right: var(--settings-row-padding-right);
+    border-radius: var(--settings-row-radius);
+
+    background: transparent;
+    color: var(--settings-cyan);
+    cursor: pointer;
+    isolation: isolate;
+
+    transform: translate(
+        var(--settings-current-row-x, 0px),
+        var(--settings-current-row-y, 0px)
+    );
+
+    z-index: var(--settings-current-row-z, 5);
+
+    transition:
+        transform var(--settings-selection-duration)
+        var(--settings-selection-easing),
+        color var(--settings-selection-duration) ease;
+}
+
+#page-settings .settings-row[data-setting="report"] {
+    display: none;
+}
+
+#page-settings .settings-row-label {
+    position: relative;
+    z-index: var(--settings-current-label-z, 2);
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: var(--settings-label-width);
+
+    font-size: var(
+        --settings-current-label-size,
+        var(--settings-label-size)
+    );
+
+    font-weight: var(
+        --settings-current-label-weight,
+        var(--settings-label-weight)
+    );
+
+    line-height: var(--settings-label-line-height);
+    white-space: nowrap;
+
+    transform: translate(
+        var(--settings-current-label-x, 0px),
+        var(--settings-current-label-y, 0px)
+    );
+
+    transition: color var(--settings-selection-duration) ease;
+}

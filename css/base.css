@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Rodin Pro";
+    src: url("../assets/fonts/FOT-Rodin_Pro_B.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "New Rodin Pro";
+    src: url("../assets/fonts/FOT-NewRodin_Pro_M.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Skip Std";
+    src: url("../assets/fonts/FOT-Skip_Std_B.otf") format("opentype");
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: black;
+}

@@ -1,0 +1,39 @@
+#page-skills {
+    --skills-selector-blue: #4255ff;
+    --skills-selector-color-duration: 300ms;
+
+    --skills-selector-red-follow: 310ms;
+    --skills-selector-red-offset-x: 4px;
+    --skills-selector-red-offset-y: -5px;
+
+    --skills-selector-fade-duration: 160ms;
+    --skills-selector-fade-easing: ease-out;
+    --skills-selector-fade-scale: 0.98;
+
+    --skills-animation-duration: 260ms;
+    --skills-animation-stagger: 55ms;
+    --skills-animation-distance: 65px;
+
+    --skills-card-enter-distance: 260px;
+    --skills-card-enter-duration: 550ms;
+    --skills-card-enter-stagger: 85ms;
+    --skills-card-enter-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --skills-equip-origin-x: 240px;
+    --skills-equip-origin-y: 20px;
+    --skills-equip-burst-width: 2050px;
+    --skills-equip-burst-height: 1480px;
+
+    --skills-triangle-hole-top: 25%;
+    --skills-triangle-hole-left: 25%;
+    --skills-triangle-hole-right: 75%;
+    --skills-triangle-hole-bottom: 80%;
+
+    --skills-equip-burst-start-scale: 0.04;
+    --skills-equip-burst-end-scale: 7.0;
+    --skills-equip-burst-duration: 2800ms;
+    --skills-equip-burst-easing: cubic-bezier(0.15, 0.75, 0.2, 1);
+    --skills-equip-burst-rotation: -20deg;
+    --skills-equip-burst-color: rgba(145, 188, 255, 0.68);
+    --skills-equip-burst-opacity: 1;
+}

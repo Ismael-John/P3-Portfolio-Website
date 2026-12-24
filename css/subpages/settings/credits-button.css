@@ -1,0 +1,58 @@
+.settings-credits-ok {
+    position: absolute;
+
+    left: var(--settings-credits-ok-x);
+    top: var(--settings-credits-ok-y);
+
+    width: var(--settings-credits-ok-width);
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    cursor: pointer;
+    z-index: 4;
+
+    transform: scale(1);
+    transform-origin: center;
+
+    transition:
+        transform var(--settings-credits-ok-zoom-duration)
+        var(--settings-credits-ok-zoom-easing);
+}
+
+.settings-credits-ok-base {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.settings-credits-ok:hover {
+    transform: scale(var(--settings-credits-ok-hover-scale));
+}
+
+.settings-credits-ok:active {
+    transform: scale(var(--settings-credits-ok-click-scale));
+}
+
+.settings-credits-ok:focus-visible {
+    outline:
+        var(--settings-credits-ok-focus-width)
+        solid
+        var(--settings-credits-ok-focus-color);
+
+    outline-offset: var(--settings-credits-ok-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-credits-ok {
+        transition: none;
+    }
+}

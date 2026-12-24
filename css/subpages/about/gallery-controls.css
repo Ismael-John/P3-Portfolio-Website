@@ -1,0 +1,105 @@
+#page-about .about-svg-gallery .asg-controls {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: var(--asg-arrow-gap);
+    margin-top: var(--asg-controls-offset);
+    z-index: 4;
+    pointer-events: none;
+
+    transform: translate(var(--asg-arrow-x), var(--asg-arrow-y))
+        rotate(calc(var(--asg-arrow-rotation) - var(--asg-rotation)));
+}
+
+#page-about .about-svg-gallery .asg-arrow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--asg-arrow-width);
+    height: var(--asg-arrow-height);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    transform-origin: center center;
+
+    transition: transform
+        var(--asg-arrow-transition-speed)
+        var(--asg-arrow-transition-easing);
+}
+
+#page-about .about-svg-gallery .asg-previous {
+    --asg-hover-x: calc(var(--asg-arrow-hover-distance) * -1);
+}
+
+#page-about .about-svg-gallery .asg-next {
+    --asg-hover-x: var(--asg-arrow-hover-distance);
+}
+
+#page-about .about-svg-gallery .asg-arrow-direction {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#page-about .about-svg-gallery .asg-next .asg-arrow-direction {
+    transform: rotate(180deg);
+}
+
+#page-about .about-svg-gallery .asg-arrow-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#page-about .about-svg-gallery .asg-arrow-black,
+#page-about .about-svg-gallery .asg-arrow-white {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#page-about .about-svg-gallery .asg-arrow-black {
+    stroke: var(--asg-arrow-black-color);
+    stroke-width: var(--asg-arrow-black-width);
+}
+
+#page-about .about-svg-gallery .asg-arrow-white {
+    stroke: var(--asg-arrow-white-color);
+    stroke-width: var(--asg-arrow-white-width);
+}
+
+#page-about .about-svg-gallery .asg-arrow-red {
+    fill: var(--asg-arrow-red-color);
+    opacity: var(--asg-arrow-red-opacity);
+
+    transform: translateX(var(--asg-arrow-red-offset))
+        scale(var(--asg-arrow-red-scale));
+
+    transform-origin: center center;
+}
+
+#page-about .about-svg-gallery .asg-arrow:not(:disabled):hover {
+    transform: translateX(var(--asg-hover-x))
+        scale(var(--asg-arrow-hover-scale));
+}
+
+#page-about .about-svg-gallery .asg-arrow:not(:disabled):active {
+    transform: translateX(var(--asg-hover-x))
+        scale(var(--asg-arrow-active-scale));
+}
+
+#page-about .about-svg-gallery .asg-arrow:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+#page-about .about-svg-gallery .asg-arrow:disabled {
+    cursor: default;
+}

@@ -1,0 +1,120 @@
+@import url("info-config.css");
+
+.experience-info-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--experience-info-backdrop);
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity var(--experience-info-animation-duration)
+        var(--experience-info-fade-easing),
+        visibility var(--experience-info-animation-duration)
+        var(--experience-info-fade-easing);
+}
+
+.experience-info-overlay[hidden] {
+    display: none !important;
+}
+
+.experience-info-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.experience-info-panel {
+    position: relative;
+    width: var(--experience-info-width);
+    height: var(--experience-info-height);
+    flex: none;
+    background: transparent;
+
+    transform: scale(
+        calc(
+            var(--experience-info-scale) *
+            var(--experience-info-responsive-scale) *
+            var(--experience-info-closed-scale)
+        )
+    );
+
+    transform-origin: center;
+    opacity: 0;
+    isolation: isolate;
+
+    transition:
+        transform var(--experience-info-animation-duration)
+        var(--experience-info-animation-easing),
+        opacity var(--experience-info-animation-duration)
+        var(--experience-info-fade-easing);
+}
+
+.experience-info-overlay.is-open .experience-info-panel {
+    opacity: 1;
+
+    transform: scale(
+        calc(
+            var(--experience-info-scale) *
+            var(--experience-info-responsive-scale)
+        )
+    );
+}
+
+.experience-info-panel::before,
+.experience-info-shadow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../../../assets/images/info_texture.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.experience-info-panel::before {
+    content: "";
+    z-index: var(--experience-info-box-z);
+}
+
+.experience-info-shadow {
+    filter:
+        brightness(0)
+        blur(var(--experience-info-shadow-blur));
+
+    opacity: var(--experience-info-shadow-opacity);
+
+    transform:
+        translate(
+            var(--experience-info-shadow-x),
+            var(--experience-info-shadow-y)
+        )
+        scale(
+            var(--experience-info-shadow-scale-x),
+            var(--experience-info-shadow-scale-y)
+        );
+
+    transform-origin: center;
+    z-index: var(--experience-info-shadow-z);
+}
+
+.experience-info-exclamation {
+    position: absolute;
+    left: var(--experience-info-exclamation-x);
+    top: var(--experience-info-exclamation-y);
+    width: var(--experience-info-exclamation-width);
+    height: auto;
+    z-index: var(--experience-info-exclamation-z);
+    pointer-events: none;
+    user-select: none;
+}

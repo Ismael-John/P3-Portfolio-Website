@@ -1,0 +1,27 @@
+#page-experience .experience-shard {
+    position: absolute;
+    left: var(--experience-shard-x);
+    top: var(--experience-shard-y);
+    width: var(--experience-shard-width);
+    height: var(--experience-shard-height);
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-sizing: border-box;
+
+    transform:
+        rotate(var(--experience-shard-rotation))
+        scale(var(--experience-shard-scale));
+
+    transform-origin: center center;
+    z-index: 2;
+    pointer-events: auto;
+    cursor: pointer;
+    text-align: left;
+
+    transition: transform
+        var(--experience-shard-hover-duration)
+        var(--experience-shard-hover-easing);
+}

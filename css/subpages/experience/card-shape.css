@@ -1,0 +1,92 @@
+#page-experience .experience-shard-selection-svg,
+#page-experience .experience-shard-shape,
+#page-experience .experience-shard-clipping-layer {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: var(--experience-shard-current-mask);
+    mask-image: var(--experience-shard-current-mask);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    transform-origin: center center;
+    pointer-events: none;
+}
+
+#page-experience .experience-shard-selection-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background: transparent;
+
+    transform:
+        translate(
+            var(--experience-shard-red-x),
+            var(--experience-shard-red-y)
+        )
+        scale(
+            var(--experience-shard-flip-x),
+            var(--experience-shard-flip-y)
+        );
+
+    opacity: 0;
+    z-index: 0;
+
+    transition: opacity
+        var(--experience-shard-color-duration)
+        var(--experience-shard-color-easing);
+}
+
+#page-experience .experience-shard-selection-red {
+    fill: var(--experience-shard-red);
+}
+
+#page-experience .experience-shard-shape,
+#page-experience .experience-shard-clipping-layer,
+#page-experience .experience-shard-rectangle-canvas {
+    transform: scale(
+        var(--experience-shard-flip-x),
+        var(--experience-shard-flip-y)
+    );
+}
+
+#page-experience .experience-shard-shape {
+    background: var(--experience-shard-navy);
+    z-index: 1;
+
+    transition: background
+        var(--experience-shard-color-duration)
+        var(--experience-shard-color-easing);
+}
+
+#page-experience .experience-shard-clipping-layer {
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+#page-experience .experience-shard-rectangle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    pointer-events: none;
+}
+
+#page-experience .experience-shard-rectangle {
+    position: absolute;
+    left: var(--experience-shard-rectangle-x);
+    top: var(--experience-shard-rectangle-y);
+    width: var(--experience-shard-rectangle-width);
+    height: var(--experience-shard-rectangle-height);
+    background: var(--experience-shard-cyan);
+    border-radius: var(--experience-shard-rectangle-radius);
+    pointer-events: none;
+
+    transition: background
+        var(--experience-shard-color-duration)
+        var(--experience-shard-color-easing);
+}

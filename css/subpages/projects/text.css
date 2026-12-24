@@ -1,0 +1,94 @@
+.project-name,
+.project-rank-label,
+.project-number {
+    position: absolute;
+    color: var(--project-primary-color);
+    font-style: italic;
+    line-height: 1;
+}
+
+.project-name {
+    left: var(--project-name-x);
+    top: var(--project-name-y);
+    max-width: var(--project-name-width);
+
+    font-family: var(--project-name-font);
+    font-size: var(--project-name-size);
+    font-weight: var(--project-name-weight);
+    letter-spacing: var(--project-name-spacing);
+    white-space: nowrap;
+
+    transform: scaleY(var(--project-name-scale-y));
+    transform-origin: left center;
+    z-index: 3;
+}
+
+.project-rank-label {
+    right: var(--project-rank-right);
+    top: var(--project-rank-y);
+
+    font-family: var(--project-font);
+    font-size: var(--project-rank-size);
+    font-weight: var(--project-rank-weight);
+    letter-spacing: var(--project-rank-spacing);
+    z-index: 4;
+}
+
+.project-number {
+    right: var(--project-number-right);
+    top: var(--project-number-y);
+    min-width: var(--project-number-width);
+
+    font-family: var(--project-font);
+    font-size: var(--project-number-size);
+    font-weight: var(--project-number-weight);
+    letter-spacing: var(--project-number-spacing);
+    text-align: right;
+    z-index: 4;
+}
+
+.project-category {
+    --project-category-slant: calc(
+        var(--project-card-slant) *
+        var(--project-category-height) /
+        var(--project-shape-height) *
+        var(--project-category-slant-factor)
+    );
+
+    position: absolute;
+    left: var(--project-category-x);
+    bottom: var(--project-category-bottom);
+    width: var(--project-category-width);
+    height: var(--project-category-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--project-primary-color);
+    color: var(--project-secondary-color);
+
+    clip-path: polygon(
+        0 0,
+        calc(100% - var(--project-category-slant)) 0,
+        100% 100%,
+        var(--project-category-slant) 100%
+    );
+
+    font-family: var(--project-category-font);
+    font-size: var(--project-category-size);
+    font-weight: var(--project-category-weight);
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: var(--project-category-spacing);
+
+    -webkit-text-stroke:
+        var(--project-category-stroke)
+        var(--project-secondary-color);
+
+    paint-order: stroke fill;
+
+    transform: scaleY(var(--project-category-scale-y));
+    transform-origin: left center;
+    z-index: 3;
+}

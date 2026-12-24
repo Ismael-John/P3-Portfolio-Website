@@ -1,0 +1,70 @@
+#start-screen .startup-corner-images {
+    position: absolute;
+    inset: 0;
+    display: var(--startup-corner-images-visible);
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+}
+
+#start-screen .startup-corner-image {
+    position: absolute;
+    display: block;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    opacity: var(--corner-opacity);
+    transform:
+        translate(var(--corner-x), var(--corner-y))
+        rotate(var(--corner-rotation))
+        scale(var(--corner-scale-x), var(--corner-scale-y));
+    transform-origin: center;
+    z-index: var(--corner-z);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+#start-screen .startup-corner-top-left {
+    top: 0;
+    left: 0;
+    width: var(--startup-corner-1-width);
+    height: var(--startup-corner-1-height);
+
+    --corner-x: var(--startup-corner-1-x);
+    --corner-y: var(--startup-corner-1-y);
+    --corner-rotation: var(--startup-corner-1-rotation);
+    --corner-scale-x: var(--startup-corner-1-scale-x);
+    --corner-scale-y: var(--startup-corner-1-scale-y);
+    --corner-opacity: var(--startup-corner-1-opacity);
+    --corner-z: var(--startup-corner-1-z);
+}
+
+#start-screen .startup-corner-bottom-right {
+    bottom: 0;
+    right: 0;
+    width: var(--startup-corner-2-width);
+    height: var(--startup-corner-2-height);
+
+    --corner-x: var(--startup-corner-2-x);
+    --corner-y: var(--startup-corner-2-y);
+    --corner-rotation: var(--startup-corner-2-rotation);
+    --corner-scale-x: var(--startup-corner-2-scale-x);
+    --corner-scale-y: var(--startup-corner-2-scale-y);
+    --corner-opacity: var(--startup-corner-2-opacity);
+    --corner-z: var(--startup-corner-2-z);
+}
+
+@media (max-width: 760px) {
+    #start-screen {
+        --startup-corner-1-width: 520px;
+        --startup-corner-2-width: 520px;
+    }
+}
+
+@media (max-width: 450px) {
+    #start-screen {
+        --startup-corner-1-width: 360px;
+        --startup-corner-2-width: 360px;
+    }
+}

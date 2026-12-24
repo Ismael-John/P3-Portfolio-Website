@@ -1,0 +1,43 @@
+#page-about .about-svg-gallery .asg-photo-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: var(--asg-photo-height);
+    z-index: 3;
+    overflow: hidden;
+    border-radius: var(--asg-photo-radius);
+    isolation: isolate;
+    pointer-events: none;
+}
+
+#page-about .about-svg-gallery .asg-photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--asg-photo-radius);
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    backface-visibility: hidden;
+}
+
+#page-about .about-svg-gallery .asg-photo.asg-current {
+    z-index: 1;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+#page-about .about-svg-gallery .asg-photo.asg-incoming {
+    z-index: 2;
+    opacity: 0;
+
+    transform: translate3d(
+        calc(var(--asg-transition-distance) * var(--asg-direction)),
+        0,
+        0
+    );
+}

@@ -1,0 +1,29 @@
+#page-skills .skills-page-title {
+    position: absolute;
+    left: calc(var(--skills-title-x) * 100% / 1920);
+    top: calc(var(--skills-title-y) * 100% / 1080);
+    width: max-content;
+
+    font-family: "Rodin Pro Bold", sans-serif;
+    font-size: calc(var(--skills-title-size) * 100vw / 1920);
+    font-weight: 900;
+    font-style: normal;
+    line-height: 0.9;
+    letter-spacing: var(--skills-title-spacing);
+
+    color: var(--skills-title-color);
+    -webkit-text-stroke: var(--skills-title-stroke) var(--skills-title-color);
+    paint-order: stroke fill;
+
+    transform:
+        rotate(var(--skills-title-rotation))
+        skewX(var(--skills-title-letter-tilt))
+        scaleX(var(--skills-title-stretch-x))
+        scaleY(var(--skills-title-stretch-y));
+
+    transform-origin: left top;
+    white-space: nowrap;
+    z-index: 20;
+    pointer-events: none;
+    user-select: none;
+}

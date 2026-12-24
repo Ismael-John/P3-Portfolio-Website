@@ -1,0 +1,60 @@
+#page-social {
+    --social-video-scale: max(
+        calc(100vw / var(--social-video-width)),
+        calc(100vh / var(--social-video-height))
+    );
+
+    --social-video-offset-x: calc(
+        (100vw - var(--social-video-width) * var(--social-video-scale)) / 2
+    );
+
+    --social-video-offset-y: calc(
+        (100vh - var(--social-video-height) * var(--social-video-scale)) / 2
+    );
+}
+
+#page-social .social-page-title {
+    position: absolute;
+
+    left: calc(
+        var(--social-video-offset-x) +
+        var(--social-title-x) * var(--social-video-scale)
+    );
+
+    top: calc(
+        var(--social-video-offset-y) +
+        var(--social-title-y) * var(--social-video-scale)
+    );
+
+    width: max-content;
+
+    font-family: var(--social-title-font);
+    font-size: calc(var(--social-title-size) * var(--social-video-scale));
+    font-weight: var(--social-title-weight);
+    font-style: normal;
+    line-height: 0.9;
+
+    letter-spacing: calc(
+        var(--social-title-spacing) * var(--social-video-scale)
+    );
+
+    color: var(--social-title-color);
+
+    -webkit-text-stroke:
+        calc(var(--social-title-stroke) * var(--social-video-scale))
+        var(--social-title-color);
+
+    paint-order: stroke fill;
+
+    transform:
+        rotate(var(--social-title-rotation))
+        skewX(var(--social-title-letter-tilt))
+        scaleX(var(--social-title-stretch-x))
+        scaleY(var(--social-title-stretch-y));
+
+    transform-origin: left top;
+    white-space: nowrap;
+    z-index: 20;
+    pointer-events: none;
+    user-select: none;
+}

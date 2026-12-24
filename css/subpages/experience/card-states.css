@@ -1,0 +1,48 @@
+#page-experience .experience-shard.selected .experience-shard-selection-svg {
+    opacity: 1;
+}
+
+#page-experience .experience-shard.selected .experience-shard-shape {
+    background: var(--experience-shard-selected-background);
+}
+
+#page-experience .experience-shard.selected .experience-shard-title,
+#page-experience .experience-shard.selected .experience-shard-year {
+    color: var(--experience-shard-selected-foreground);
+}
+
+#page-experience .experience-shard.selected .experience-shard-rectangle {
+    background: var(--experience-shard-selected-foreground);
+}
+
+#page-experience .experience-shard.selected .experience-shard-description {
+    color: var(--experience-shard-selected-background);
+}
+
+#page-experience .experience-shard:hover {
+    transform:
+        rotate(var(--experience-shard-rotation))
+        scale(
+            calc(
+                var(--experience-shard-scale) *
+                var(--experience-shard-hover-scale)
+            )
+        );
+}
+
+#page-experience .experience-shard:focus-visible {
+    outline: 3px solid var(--experience-shard-cyan);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-experience .experience-shard,
+    #page-experience .experience-shard-shape,
+    #page-experience .experience-shard-rectangle,
+    #page-experience .experience-shard-selection-svg,
+    #page-experience .experience-shard-title,
+    #page-experience .experience-shard-description,
+    #page-experience .experience-shard-year {
+        transition: none;
+    }
+}

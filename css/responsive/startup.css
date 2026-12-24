@@ -1,0 +1,158 @@
+@media not (device-aspect-ratio: 16/9) {
+    @media (min-width: 1024px) and (orientation: landscape) {
+        #start-screen {
+            --startup-responsive-scale: 1;
+
+            --startup-responsive-title-size: 1;
+            --startup-responsive-title-x: 0px;
+            --startup-responsive-title-y: 0px;
+
+            --startup-responsive-loader-size: 1;
+            --startup-responsive-loader-x: 0px;
+            --startup-responsive-loader-y: 0px;
+        }
+
+        #start-screen .startup-titles {
+            scale: calc(
+                var(--startup-responsive-scale) *
+                var(--startup-responsive-title-size)
+            );
+
+            transform-origin: center;
+
+            translate:
+                var(--startup-responsive-title-x)
+                var(--startup-responsive-title-y);
+        }
+
+        #start-screen .startup-asset-loader {
+            scale: calc(
+                var(--startup-responsive-scale) *
+                var(--startup-responsive-loader-size)
+            );
+
+            transform-origin: center;
+
+            translate:
+                var(--startup-responsive-loader-x)
+                var(--startup-responsive-loader-y);
+        }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+        #start-screen {
+            --startup-responsive-scale: calc(100vw / 1920px);
+            --startup-responsive-title-size: 0.9;
+            --startup-responsive-title-x: 20px;
+        }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) and (min-aspect-ratio: 2/1) {
+        #start-screen {
+            --startup-responsive-scale: calc(100vh / 1080px);
+            --startup-responsive-title-size: 1.1;
+            --startup-responsive-title-x: -8vw;
+            --startup-responsive-loader-size: 1.15;
+        }
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (max-height: 599px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1440px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    #start-screen {
+        --startup-responsive-unit: min(
+            calc(100vw / 820),
+            calc(100vh / 1120)
+        );
+
+        --startup-responsive-size: 1;
+
+        --startup-unit: calc(
+            var(--startup-responsive-unit) *
+            var(--startup-responsive-size)
+        );
+
+        --startup-title-1-size: calc(55 * var(--startup-unit));
+        --startup-title-2-size: calc(65 * var(--startup-unit));
+        --startup-title-3-size: calc(110 * var(--startup-unit));
+
+        --startup-title-1-x: calc(-70 * var(--startup-unit));
+        --startup-title-1-y: calc(-350 * var(--startup-unit));
+
+        --startup-title-2-x: calc(-25 * var(--startup-unit));
+        --startup-title-2-y: calc(-270 * var(--startup-unit));
+
+        --startup-title-3-x: 0px;
+        --startup-title-3-y: calc(-175 * var(--startup-unit));
+
+        --startup-title-1-stroke-width: calc(4 * var(--startup-unit));
+        --startup-title-2-stroke-width: calc(4 * var(--startup-unit));
+        --startup-title-3-stroke-width: calc(5 * var(--startup-unit));
+
+        --startup-title-1-spacing: calc(-2 * var(--startup-unit));
+        --startup-title-2-spacing: calc(-3 * var(--startup-unit));
+        --startup-title-3-spacing: calc(-4 * var(--startup-unit));
+
+        --startup-corner-1-width: 85vw;
+        --startup-corner-1-x: 0px;
+        --startup-corner-1-y: 0px;
+
+        --startup-corner-2-width: 90vw;
+        --startup-corner-2-x: 0px;
+        --startup-corner-2-y: 0px;
+
+        --startup-evoker-width: calc(260 * var(--startup-unit));
+        --startup-evoker-shard-width: var(--startup-evoker-width);
+
+        --startup-loader-top: 60%;
+        --startup-loader-x: 0px;
+        --startup-loader-y: 0px;
+
+        --startup-loader-gap: calc(15 * var(--startup-unit));
+
+        --startup-status-font-size: calc(23 * var(--startup-unit));
+        --startup-context-font-size: calc(15 * var(--startup-unit));
+
+        --startup-shine-width: calc(65 * var(--startup-unit));
+
+        --startup-evoker-shard-x: calc(4 * var(--startup-unit));
+        --startup-evoker-shard-y: calc(-4 * var(--startup-unit));
+    }
+
+    #start-screen .startup-corner-images {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        translate: none;
+        scale: none;
+    }
+
+    #start-screen .startup-corner-top-left,
+    #start-screen .startup-corner-bottom-right {
+        position: absolute;
+        transform: none;
+        translate: none;
+        scale: none;
+    }
+
+    #start-screen .startup-corner-top-left {
+        top: 0;
+        left: 0;
+        right: auto;
+        bottom: auto;
+        width: var(--startup-corner-1-width);
+    }
+
+    #start-screen .startup-corner-bottom-right {
+        bottom: 0;
+        right: 0;
+        top: auto;
+        left: auto;
+        width: var(--startup-corner-2-width);
+    }
+}

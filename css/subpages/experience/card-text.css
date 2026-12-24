@@ -1,0 +1,56 @@
+#page-experience .experience-shard-content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#page-experience .experience-shard-title,
+#page-experience .experience-shard-description,
+#page-experience .experience-shard-year {
+    position: absolute;
+    white-space: nowrap;
+
+    transition: color
+        var(--experience-shard-color-duration)
+        var(--experience-shard-color-easing);
+}
+
+#page-experience .experience-shard-title,
+#page-experience .experience-shard-year {
+    color: var(--experience-shard-cyan);
+    font-style: italic;
+}
+
+#page-experience .experience-shard-title {
+    left: var(--experience-shard-title-x);
+    top: var(--experience-shard-title-y);
+    font-family: var(--experience-shard-title-font);
+    font-size: var(--experience-shard-title-size);
+    font-weight: var(--experience-shard-title-weight);
+    letter-spacing: var(--experience-shard-title-spacing);
+    line-height: var(--experience-shard-title-line-height);
+}
+
+#page-experience .experience-shard-description {
+    left: var(--experience-shard-description-x);
+    top: var(--experience-shard-description-y);
+    color: var(--experience-shard-navy);
+    font-family: var(--experience-shard-description-font);
+    font-size: var(--experience-shard-description-size);
+    font-weight: var(--experience-shard-description-weight);
+
+    -webkit-text-stroke:
+        var(--experience-shard-description-stroke) currentColor;
+
+    paint-order: stroke fill;
+    line-height: var(--experience-shard-description-line-height);
+}
+
+#page-experience .experience-shard-year {
+    left: var(--experience-shard-year-x);
+    top: var(--experience-shard-year-y);
+    font-family: var(--experience-shard-year-font);
+    font-size: var(--experience-shard-year-size);
+    transform: rotate(var(--experience-shard-year-rotation, 0deg));
+}

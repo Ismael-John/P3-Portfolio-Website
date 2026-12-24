@@ -1,0 +1,99 @@
+#page-settings .settings-row[data-setting="language"] {
+    --settings-current-row-x: var(--settings-language-x);
+    --settings-current-row-y: var(--settings-language-y);
+    --settings-current-row-z: var(--settings-language-z);
+    --settings-current-label-x: var(--settings-language-label-x);
+    --settings-current-label-y: var(--settings-language-label-y);
+    --settings-current-label-z: var(--settings-language-label-z);
+    --settings-current-label-size: var(--settings-language-label-size);
+    --settings-current-label-weight: var(--settings-language-label-weight);
+    --settings-current-options-x: var(--settings-language-options-x);
+    --settings-current-options-y: var(--settings-language-options-y);
+    --settings-current-options-z: var(--settings-language-options-z);
+    --settings-current-options-width: var(--settings-language-options-width);
+    --settings-current-options-height: var(--settings-language-options-height);
+    --settings-current-option-font-size: var(--settings-language-option-font-size);
+
+    width: var(--settings-language-width);
+    min-height: var(--settings-language-height);
+}
+
+#page-settings .settings-row[data-setting="audio"] {
+    --settings-current-row-x: var(--settings-audio-x);
+    --settings-current-row-y: var(--settings-audio-y);
+    --settings-current-row-z: var(--settings-audio-z);
+    --settings-current-label-x: var(--settings-audio-label-x);
+    --settings-current-label-y: var(--settings-audio-label-y);
+    --settings-current-label-z: var(--settings-audio-label-z);
+    --settings-current-label-size: var(--settings-audio-label-size);
+    --settings-current-label-weight: var(--settings-audio-label-weight);
+    --settings-current-options-x: var(--settings-audio-options-x);
+    --settings-current-options-y: var(--settings-audio-options-y);
+    --settings-current-options-z: var(--settings-audio-options-z);
+    --settings-current-options-width: var(--settings-audio-options-width);
+    --settings-current-options-height: var(--settings-audio-options-height);
+    --settings-current-option-font-size: var(--settings-audio-option-font-size);
+
+    width: var(--settings-audio-width);
+    min-height: var(--settings-audio-height);
+}
+
+#page-settings .settings-row[data-setting="motion"] {
+    --settings-current-row-x: var(--settings-motion-x);
+    --settings-current-row-y: var(--settings-motion-y);
+    --settings-current-row-z: var(--settings-motion-z);
+    --settings-current-label-x: var(--settings-motion-label-x);
+    --settings-current-label-y: var(--settings-motion-label-y);
+    --settings-current-label-z: var(--settings-motion-label-z);
+    --settings-current-label-size: var(--settings-motion-label-size);
+    --settings-current-label-weight: var(--settings-motion-label-weight);
+    --settings-current-options-x: var(--settings-motion-options-x);
+    --settings-current-options-y: var(--settings-motion-options-y);
+    --settings-current-options-z: var(--settings-motion-options-z);
+    --settings-current-options-width: var(--settings-motion-options-width);
+    --settings-current-options-height: var(--settings-motion-options-height);
+    --settings-current-option-font-size: var(--settings-motion-option-font-size);
+
+    width: var(--settings-motion-width);
+    min-height: var(--settings-motion-height);
+}
+
+#page-settings .settings-row[data-setting="resume"] {
+    --settings-current-row-x: var(--settings-pdf-x);
+    --settings-current-row-y: var(--settings-pdf-y);
+    --settings-current-row-z: var(--settings-pdf-z);
+    --settings-current-label-x: var(--settings-pdf-label-x);
+    --settings-current-label-y: var(--settings-pdf-label-y);
+    --settings-current-label-z: var(--settings-pdf-label-z);
+    --settings-current-label-size: var(--settings-pdf-label-size);
+    --settings-current-label-weight: var(--settings-pdf-label-weight);
+    --settings-current-options-x: var(--settings-pdf-options-x);
+    --settings-current-options-y: var(--settings-pdf-options-y);
+    --settings-current-options-z: var(--settings-pdf-options-z);
+    --settings-current-options-width: var(--settings-pdf-options-width);
+    --settings-current-options-height: var(--settings-pdf-options-height);
+    --settings-current-option-font-size: var(--settings-pdf-option-font-size);
+
+    width: var(--settings-pdf-width);
+    min-height: var(--settings-pdf-height);
+}
+
+#page-settings .settings-row[data-setting="credits"] {
+    --settings-current-row-x: var(--settings-credits-x);
+    --settings-current-row-y: var(--settings-credits-y);
+    --settings-current-row-z: var(--settings-credits-z);
+    --settings-current-label-x: var(--settings-credits-label-x);
+    --settings-current-label-y: var(--settings-credits-label-y);
+    --settings-current-label-z: var(--settings-credits-label-z);
+    --settings-current-label-size: var(--settings-credits-label-size);
+    --settings-current-label-weight: var(--settings-credits-label-weight);
+    --settings-current-options-x: var(--settings-credits-options-x);
+    --settings-current-options-y: var(--settings-credits-options-y);
+    --settings-current-options-z: var(--settings-credits-options-z);
+    --settings-current-options-width: var(--settings-credits-options-width);
+    --settings-current-options-height: var(--settings-credits-options-height);
+    --settings-current-option-font-size: var(--settings-credits-option-font-size);
+
+    width: var(--settings-credits-width);
+    min-height: var(--settings-credits-height);
+}

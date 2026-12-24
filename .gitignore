@@ -1,0 +1,15 @@
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+*.zip
+*.7z
+*.rar
+*.log
+
+.env
+.env.*
+!.env.example

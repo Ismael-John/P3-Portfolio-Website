@@ -1,0 +1,25 @@
+#page-skills .skills-item-progress {
+    position: relative;
+    z-index: 1;
+    margin-top: 9px;
+    margin-left: 55px;
+    margin-right: 12px;
+}
+
+#page-skills .skills-progress {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+    height: 12px;
+}
+
+#page-skills .skills-progress-segment {
+    flex: 1;
+    min-width: 0;
+    background: rgba(112, 244, 242, 0.17);
+    transform: skewX(-10deg);
+}
+
+#page-skills .skills-progress-segment.filled {
+    background: var(--skills-cyan);
+}

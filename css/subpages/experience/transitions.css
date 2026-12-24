@@ -1,0 +1,40 @@
+#page-experience .experience-timeline {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+    animation: none;
+    backface-visibility: hidden;
+}
+
+#page-experience .experience-timeline:not(.active) {
+    display: none;
+}
+
+#page-experience .experience-timeline.active {
+    display: block;
+}
+
+#page-experience .experience-shard {
+    backface-visibility: hidden;
+    will-change: opacity, translate, filter;
+}
+
+#page-experience .experience-timeline
+.experience-shard:not([data-shard-revealed="true"]) {
+    opacity: 0;
+}
+
+#page-experience .experience-timeline
+.experience-shard[data-shard-revealed="true"] {
+    opacity: 1;
+}
+
+html.reduced-motion #page-experience .experience-shard {
+    will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-experience .experience-shard {
+        will-change: auto;
+    }
+}

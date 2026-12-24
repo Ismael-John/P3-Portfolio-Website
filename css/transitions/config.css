@@ -1,0 +1,18 @@
+:root {
+    --forward-blue-color: #19c9f3;
+    --forward-navy-color: #17156f;
+
+    --forward-blue-duration: 300ms;
+    --forward-navy-duration: 300ms;
+    --forward-navy-delay: 55ms;
+    --forward-burst-easing: cubic-bezier(0.15, 0.78, 0.10, 1);
+    --forward-burst-scale: 2.8;
+
+    --page-video-position: 50% 50%;
+    --page-video-offset-position: 50% 10%;
+}
+
+.portfolio-page {
+    --forward-reveal-duration: 800ms;
+    --forward-reveal-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+}

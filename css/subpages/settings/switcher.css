@@ -1,0 +1,41 @@
+#page-settings .settings-options:not(.settings-options-single)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+
+    border-radius: var(--settings-options-radius);
+    background: var(--settings-white);
+    z-index: 0;
+
+    transform: translateX(0);
+
+    transition:
+        transform var(--settings-slider-duration)
+        var(--settings-slider-easing);
+
+    pointer-events: none;
+}
+
+#page-settings .settings-options:not(.settings-options-single):has(
+    .settings-option:nth-child(2).active
+)::before {
+    transform: translateX(100%);
+}
+
+#page-settings .settings-options:not(.settings-options-single) .settings-option.active {
+    background: transparent;
+    color: var(--settings-black);
+}
+
+#page-settings .settings-options:not(.settings-options-single) .settings-option:not(.active) {
+    background: transparent;
+    color: var(--settings-inactive-text);
+}
+
+#page-settings .settings-options-single .settings-option.action-flash {
+    background: var(--settings-white);
+    color: var(--settings-black);
+}

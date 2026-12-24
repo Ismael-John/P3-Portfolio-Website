@@ -1,0 +1,48 @@
+@import url("config.css");
+@import url("category-config.css");
+@import url("animation-config.css");
+
+#page-skills .skills-tab {
+    position: relative;
+    left: var(--skills-category-selected-x);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 var(--skills-category-height);
+
+    width: var(--skills-category-selected-width);
+    min-width: 0;
+    height: var(--skills-category-height);
+
+    margin: 0;
+    padding: 0 calc(
+        var(--skills-category-text-x) -
+        var(--skills-category-selected-x)
+    );
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: var(--skills-category-selected-radius);
+    background: transparent;
+    color: var(--skills-cyan);
+
+    font-family: var(--skills-category-text-font), sans-serif;
+    font-size: var(--skills-category-text-size);
+    font-weight: var(--skills-category-text-weight);
+    font-style: normal;
+    letter-spacing: var(--skills-category-text-spacing);
+
+    white-space: nowrap;
+    text-align: left;
+    cursor: pointer;
+    clip-path: none;
+    transform: none;
+    transition: color 90ms linear;
+}
+
+#page-skills .skills-tab:focus-visible,
+#page-skills .skills-item-button:focus-visible {
+    outline: 2px solid var(--skills-cyan);
+    outline-offset: 3px;
+}

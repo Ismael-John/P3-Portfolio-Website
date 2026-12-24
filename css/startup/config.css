@@ -1,0 +1,121 @@
+#start-screen {
+    --startup-background-color: #ffffff;
+
+    --startup-loader-x: 0px;
+    --startup-loader-y: -50px;
+    --startup-loader-top: 60%;
+    --startup-loader-gap: 16px;
+
+    --startup-status-font-size: 23px;
+    --startup-status-font-color: #111368;
+    --startup-status-font-weight: 900;
+
+    --startup-context-font-size: 15px;
+    --startup-context-font-color: #5063a3;
+    --startup-context-font-weight: 500;
+    --startup-context-gap: 3px;
+
+    --startup-evoker-width: 270px;
+    --startup-evoker-silhouette-color: #808080;
+    --startup-evoker-hover-scale: 1;
+    --startup-evoker-hover-duration: 180ms;
+
+    --startup-reveal-duration: 180ms;
+    --startup-reveal-easing: linear;
+    --startup-progress: 0%;
+
+    --startup-evoker-shard-display: block;
+    --startup-evoker-shard-color: #e60023;
+    --startup-evoker-shard-width: 270px;
+    --startup-evoker-shard-height: 100%;
+    --startup-evoker-shard-x: 4px;
+    --startup-evoker-shard-y: -4px;
+    --startup-evoker-shard-rotation: 0deg;
+    --startup-evoker-shard-scale-x: 1;
+    --startup-evoker-shard-scale-y: 1;
+    --startup-evoker-shard-opacity: 1;
+    --startup-evoker-shard-fade-in: 180ms;
+    --startup-evoker-shard-fade-out: 180ms;
+    --startup-evoker-shard-z: 0;
+    --startup-evoker-image-z: 1;
+
+    --startup-shine-color: #ffffff;
+    --startup-shine-width: 65px;
+    --startup-shine-angle: -20deg;
+    --startup-shine-opacity: 1;
+    --startup-shine-1-duration: 750ms;
+    --startup-shine-1-easing: ease-in-out;
+    --startup-shine-between-delay: 0ms;
+    --startup-shine-2-duration: 750ms;
+    --startup-shine-2-easing: ease-in-out;
+    --startup-shine-repeat-delay: 2000ms;
+
+    --startup-title-1-x: -560px;
+    --startup-title-1-y: 150px;
+    --startup-title-1-size: 80px;
+    --startup-title-1-weight: 900;
+    --startup-title-1-stroke-width: 7px;
+    --startup-title-1-stroke-color: #000000;
+    --startup-title-1-color: #000000;
+    --startup-title-1-rotation: 6deg;
+    --startup-title-1-spacing: -3px;
+    --startup-title-1-scale-x: 1;
+    --startup-title-1-scale-y: 1;
+    --startup-title-1-z: 5;
+
+    --startup-title-2-x: -600px;
+    --startup-title-2-y: 250px;
+    --startup-title-2-size: 85px;
+    --startup-title-2-weight: 900;
+    --startup-title-2-stroke-width: 7px;
+    --startup-title-2-stroke-color: #808080;
+    --startup-title-2-color: #808080;
+    --startup-title-2-rotation: -3deg;
+    --startup-title-2-spacing: -5px;
+    --startup-title-2-scale-x: 1;
+    --startup-title-2-scale-y: 1;
+    --startup-title-2-z: 6;
+
+    --startup-title-3-x: -500px;
+    --startup-title-3-y: 375px;
+    --startup-title-3-size: 155px;
+    --startup-title-3-weight: 900;
+    --startup-title-3-stroke-width: 7px;
+    --startup-title-3-stroke-color: #000000;
+    --startup-title-3-color: #000000;
+    --startup-title-3-rotation: 5deg;
+    --startup-title-3-spacing: -5px;
+    --startup-title-3-scale-x: 1;
+    --startup-title-3-scale-y: 1;
+    --startup-title-3-z: 7;
+
+    --startup-corner-images-visible: block;
+
+    --startup-corner-1-width: 950px;
+    --startup-corner-1-height: auto;
+    --startup-corner-1-x: -50px;
+    --startup-corner-1-y: -70px;
+    --startup-corner-1-rotation: 0deg;
+    --startup-corner-1-scale-x: 0.9;
+    --startup-corner-1-scale-y: 0.8;
+    --startup-corner-1-opacity: 1;
+    --startup-corner-1-z: 2;
+
+    --startup-corner-2-width: 950px;
+    --startup-corner-2-height: auto;
+    --startup-corner-2-x: 145px;
+    --startup-corner-2-y: 145px;
+    --startup-corner-2-rotation: 0deg;
+    --startup-corner-2-scale-x: 0.7;
+    --startup-corner-2-scale-y: 0.7;
+    --startup-corner-2-opacity: 1;
+    --startup-corner-2-z: 2;
+
+    --startup-exit-duration: 650ms;
+    --startup-exit-easing: ease-in-out;
+
+    --startup-context-fade-duration: 700ms;
+    --startup-context-fade-delay: 250ms;
+    --startup-context-fade-easing: linear;
+    --startup-context-fade-distance: 8px;
+}

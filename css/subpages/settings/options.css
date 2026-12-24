@@ -1,0 +1,85 @@
+#page-settings .settings-options {
+    position: relative;
+    z-index: var(--settings-current-options-z, 2);
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+
+    flex: 0 0 var(
+        --settings-current-options-width,
+        var(--settings-options-width)
+    );
+
+    width: var(
+        --settings-current-options-width,
+        var(--settings-options-width)
+    );
+
+    height: var(
+        --settings-current-options-height,
+        var(--settings-options-height)
+    );
+
+    border-radius: var(--settings-options-radius);
+    background: var(--settings-navy);
+
+    box-shadow:
+        calc(var(--settings-bar-outline-x) * var(--settings-bar-outline-enabled))
+        calc(var(--settings-bar-outline-y) * var(--settings-bar-outline-enabled))
+        0
+        calc(var(--settings-bar-outline-thickness) * var(--settings-bar-outline-enabled))
+        color-mix(
+            in srgb,
+            var(--settings-bar-outline-color)
+            calc(var(--settings-bar-outline-opacity) * 100%),
+            transparent
+        );
+
+    transform: translate(
+        var(--settings-current-options-x, 0px),
+        var(--settings-current-options-y, 0px)
+    );
+}
+
+#page-settings .settings-option {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0 8px;
+
+    border-radius: var(--settings-options-radius);
+    background: transparent;
+    color: var(--settings-inactive-text);
+
+    font-size: var(
+        --settings-current-option-font-size,
+        var(--settings-option-font-size)
+    );
+
+    font-weight: var(--settings-option-font-weight);
+    font-style: normal;
+    line-height: 1;
+    user-select: none;
+    cursor: pointer;
+
+    transition: color var(--settings-option-duration) ease;
+}
+
+#page-settings .settings-options-single .settings-option {
+    flex: 1 1 100%;
+    background: var(--settings-navy);
+    color: var(--settings-white);
+
+    transition:
+        background-color var(--settings-action-flash-duration) ease,
+        color var(--settings-action-flash-duration) ease;
+}
+
+#page-settings .settings-option:hover {
+    filter: none;
+}

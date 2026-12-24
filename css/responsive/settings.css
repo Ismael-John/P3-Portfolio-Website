@@ -1,0 +1,326 @@
+@media (max-width: 1200px) {
+    #page-settings {
+        --settings-content-x: 35px;
+        --settings-content-y: 85px;
+        --settings-content-width: 900px;
+
+        --settings-label-size: 27px;
+        --settings-options-width: 330px;
+        --settings-option-font-size: 24px;
+        --settings-info-font-size: 23px;
+    }
+}
+
+@media (max-width: 800px) {
+    #page-settings {
+        --settings-content-x: 20px;
+        --settings-content-y: 70px;
+        --settings-content-width: 100%;
+
+        --settings-row-height: 65px;
+        --settings-row-padding-left: 15px;
+        --settings-row-padding-right: 15px;
+
+        --settings-label-size: 20px;
+        --settings-options-width: 220px;
+        --settings-options-height: 43px;
+        --settings-option-font-size: 17px;
+
+        --settings-info-font-size: 18px;
+        --settings-list-top-offset: 75px;
+    }
+}
+
+@media (max-width: 520px) {
+    #page-settings {
+        --settings-content-x: 12px;
+        --settings-content-y: 60px;
+
+        --settings-row-height: 58px;
+        --settings-row-gap: 6px;
+
+        --settings-row-padding-left: 10px;
+        --settings-row-padding-right: 10px;
+
+        --settings-label-size: 15px;
+        --settings-options-width: 145px;
+        --settings-options-height: 36px;
+        --settings-option-font-size: 12px;
+
+        --settings-info-font-size: 15px;
+        --settings-list-top-offset: 65px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-settings .settings-row,
+    #page-settings .settings-row::before,
+    #page-settings .settings-row::after,
+    #page-settings .settings-row-label,
+    #page-settings .settings-option,
+    #page-settings .settings-options::before {
+        transition: none;
+    }
+}
+
+@media not (device-aspect-ratio: 16/9) {
+    @media (min-width: 1024px) and (orientation: landscape) {
+        #page-settings {
+            --settings-responsive-scale: calc(100vh / 1080px);
+            --settings-responsive-size: 1;
+
+            --settings-responsive-x: 0px;
+            --settings-responsive-y: 0px;
+
+            --settings-responsive-info-x: 0px;
+            --settings-responsive-info-y: 0px;
+
+            --settings-responsive-title-x: 0px;
+            --settings-responsive-title-y: 0px;
+        }
+
+        #page-settings .settings-interface {
+            scale: calc(
+                var(--settings-responsive-scale) *
+                var(--settings-responsive-size)
+            );
+
+            transform-origin: top left;
+
+            translate:
+                var(--settings-responsive-x)
+                var(--settings-responsive-y);
+        }
+
+        #page-settings .settings-info-bar {
+            translate:
+                var(--settings-responsive-info-x)
+                var(--settings-responsive-info-y);
+        }
+
+        #page-settings .settings-title-decoration {
+            scale: var(--settings-responsive-scale);
+            transform-origin: top left;
+
+            translate:
+                calc(
+                    var(--settings-title-width) -
+                    100vw +
+                    var(--settings-responsive-title-x)
+                )
+                var(--settings-responsive-title-y);
+
+            box-shadow: -100vw 0 0 0 var(--settings-title-background);
+        }
+
+        #page-settings .settings-title-decoration::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 200vw;
+            background: var(--settings-title-background);
+        }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+        #page-settings {
+            --settings-responsive-scale: calc(100vw / 1920px);
+            --settings-responsive-title-x: 25px;
+            --settings-responsive-y: 30px;
+        }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) and (min-aspect-ratio: 2/1) {
+        #page-settings {
+            --settings-responsive-size: 1.15;
+            --settings-responsive-y: 50px;
+
+            --settings-responsive-info-x: calc(
+                100vw /
+                (var(--settings-responsive-scale) * var(--settings-responsive-size)) -
+                1920px
+            );
+        }
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (max-height: 599px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1440px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    #page-settings {
+        --settings-device-width: 850px;
+
+        --settings-device-background-x: 50%;
+        --settings-device-background-y: 50%;
+
+        --settings-device-info-scale: 1;
+
+        --settings-device-title-x: 0px;
+        --settings-device-title-y: 0px;
+
+        --settings-device-title-height: 180px;
+        --settings-device-title-font-size: 180px;
+        --settings-device-title-stretch-x: 1.2;
+        --settings-device-title-stretch-y: 1;
+
+        --settings-content-width: var(--settings-device-width);
+        --settings-list-top-offset: 0px;
+
+        --settings-info-x: var(--settings-device-info-x);
+        --settings-info-y: var(--settings-device-info-y);
+        --settings-info-text-max-width: var(--settings-device-info-width);
+
+        --settings-title-height: var(--settings-device-title-height);
+        --settings-title-font-size: var(--settings-device-title-font-size);
+
+        --settings-title-text-y: 0px;
+
+        --settings-title-stretch-x: var(--settings-device-title-stretch-x);
+        --settings-title-stretch-y: var(--settings-device-title-stretch-y);
+    }
+
+    #page-settings .settings-interface {
+        left: var(--settings-device-x);
+        top: var(--settings-device-y);
+        width: var(--settings-device-width);
+        max-width: none;
+
+        transform: none;
+        translate: none;
+        scale: var(--settings-device-scale);
+        transform-origin: top left;
+    }
+
+    #page-settings .settings-video {
+        object-position:
+            var(--settings-device-background-x)
+            var(--settings-device-background-y);
+    }
+
+    #page-settings .settings-info-bar {
+        width: var(--settings-device-info-width);
+        translate: none;
+        scale: var(--settings-device-info-scale);
+        transform-origin: top left;
+    }
+
+    #page-settings .settings-title-decoration {
+        left: var(--settings-device-title-x);
+        top: var(--settings-device-title-y);
+        right: auto;
+
+        width: var(--settings-title-width);
+        height: var(--settings-title-height);
+
+        transform: none;
+        translate: none;
+        scale: var(--settings-device-title-scale);
+        transform-origin: top left;
+
+        box-shadow: none;
+    }
+
+    #page-settings .settings-title-decoration::before {
+        display: none;
+    }
+
+    #page-settings .settings-title-text {
+        scale: none;
+        translate: none;
+
+        transform: translate(
+            var(--settings-title-text-x),
+            var(--settings-title-text-y)
+        ) scale(
+            var(--settings-title-stretch-x),
+            var(--settings-title-stretch-y)
+        );
+
+        transform-origin: center;
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1440px) and (orientation: portrait) {
+
+    #page-settings {
+        --settings-device-info-x: 25px;
+
+        --settings-device-title-scale: calc(100vw / 1600px);
+
+        --settings-row-height: 72px;
+        --settings-row-gap: 8px;
+
+        --settings-title-width: 1600px;
+        --settings-title-text-x: 0px;
+    }
+}
+
+@media (max-height: 599px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    #page-settings {
+        --settings-device-info-x: 1050px;
+        --settings-device-info-y: 0px;
+
+        --settings-device-title-scale: calc(100vw / 1920px);
+
+        --settings-title-width: 1920px;
+        --settings-title-text-x: -220px;
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait) {
+    #page-settings {
+        --settings-device-scale: calc(100vw / 950px);
+
+        --settings-device-x: 5vw;
+        --settings-device-y: 10vh;
+
+        --settings-device-info-y: 240px;
+        --settings-device-info-scale: 2;
+        --settings-device-info-width: 300px;
+    }
+}
+
+@media (max-height: 599px) and (orientation: landscape) {
+    #page-settings {
+        --settings-device-scale: min(
+            calc(100vw / 1920px),
+            calc(100vh / 850px)
+        );
+
+        --settings-device-x: 3vw;
+        --settings-device-y: 26vh;
+
+        --settings-device-info-width: 650px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) and (orientation: portrait) {
+    #page-settings {
+        --settings-device-scale: calc(100vw / 1000px);
+
+        --settings-device-x: 7.5vw;
+        --settings-device-y: 15vh;
+
+        --settings-device-info-y: 440px;
+        --settings-device-info-width: 750px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+    #page-settings {
+        --settings-device-scale: min(
+            calc(100vw / 1750px),
+            calc(100vh / 1080px)
+        );
+
+        --settings-device-x: 4vw;
+        --settings-device-y: 22vh;
+
+        --settings-device-info-width: 600px;
+    }
+}

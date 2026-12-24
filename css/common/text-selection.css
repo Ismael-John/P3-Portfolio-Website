@@ -1,0 +1,66 @@
+#page-about .about-title,
+#page-experience .experience-title,
+#page-projects .project-page-title,
+#page-projects .projects-title,
+#page-skills .skills-page-title,
+#page-skills .skills-title,
+#page-social .social-page-title,
+#page-social .social-connect-heading,
+#page-social .social-connect-subtitle,
+
+.menu,
+.menu-button,
+.menu img,
+.menu svg,
+.menu canvas,
+#side-text-container,
+#side-text,
+#side-text-top,
+.selector-graphic,
+.selector-graphic *,
+#menu-hologram,
+#menu-hologram *,
+#menu-hologram-desktop,
+#menu-hologram-mobile,
+
+#page-experience .experience-shard-shape,
+#page-experience .experience-shard-rectangle,
+#page-experience .experience-shard-rectangle-canvas,
+#page-experience .experience-shard-selection-red,
+#page-experience .experience-shard-selection-svg,
+#page-experience .experience-shard-title,
+#page-experience .experience-shard-year,
+
+#page-skills .skills-tab,
+#page-skills .skills-tab-label,
+#page-skills .skills-tab-icon,
+#page-skills .skills-tab-equipped,
+#page-skills .skills-selector-white,
+#page-skills .skills-selector-red,
+#page-skills .skills-equip-burst,
+#page-skills .skills-item-number,
+
+#start-screen,
+#startup-asset-loader,
+#startup-evoker-button,
+#startup-loading-percentage,
+
+button,
+button *,
+[role="button"],
+[role="button"] *,
+
+video,
+video *,
+img,
+svg,
+canvas {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+img,
+svg,
+canvas {
+    -webkit-user-drag: none;
+}

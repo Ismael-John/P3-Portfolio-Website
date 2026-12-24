@@ -1,0 +1,139 @@
+#page-experience .experience-shard[data-experience-group="academics"][data-experience-index="1"] {
+    --experience-shard-x: 0px;
+    --experience-shard-y: 0px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1.1;
+    --experience-shard-rotation: 8deg;
+
+    --experience-shard-flip-x: 1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 125px;
+    --experience-shard-title-y: 80px;
+    --experience-shard-title-size: 43px;
+
+    --experience-shard-description-x: 145px;
+    --experience-shard-description-y: 157px;
+    --experience-shard-description-size: 25px;
+
+    --experience-shard-year-x: 470px;
+    --experience-shard-year-y: 28px;
+    --experience-shard-year-size: 18px;
+    --experience-shard-year-rotation: 0deg;
+
+    --experience-shard-rectangle-x: 0px;
+    --experience-shard-rectangle-y: 145px;
+    --experience-shard-rectangle-width: 490px;
+    --experience-shard-rectangle-height: 100px;
+
+    --experience-shard-red-x: 20px;
+    --experience-shard-red-y: -6px;
+}
+
+#page-experience .experience-shard[data-experience-group="academics"][data-experience-index="2"] {
+    --experience-shard-x: 330px;
+    --experience-shard-y: 95px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1;
+    --experience-shard-rotation: -25deg;
+
+    --experience-shard-flip-x: -1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 135px;
+    --experience-shard-title-y: 70px;
+    --experience-shard-title-size: 43px;
+
+    --experience-shard-description-x: 200px;
+    --experience-shard-description-y: 137px;
+    --experience-shard-description-size: 25px;
+
+    --experience-shard-year-x: 70px;
+    --experience-shard-year-y: 27px;
+    --experience-shard-year-size: 18px;
+    --experience-shard-year-rotation: 8deg;
+
+    --experience-shard-rectangle-x: 60px;
+    --experience-shard-rectangle-y: 125px;
+    --experience-shard-rectangle-width: 540px;
+    --experience-shard-rectangle-height: 100px;
+
+    --experience-shard-red-x: 13px;
+    --experience-shard-red-y: -8px;
+}
+
+#page-experience .experience-shard[data-experience-group="academics"][data-experience-index="3"] {
+    --experience-shard-x: 5px;
+    --experience-shard-y: 330px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1.3;
+    --experience-shard-rotation: 5deg;
+
+    --experience-shard-flip-x: 1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 110px;
+    --experience-shard-title-y: 95px;
+    --experience-shard-title-size: 34px;
+
+    --experience-shard-description-x: 150px;
+    --experience-shard-description-y: 160px;
+    --experience-shard-description-size: 25px;
+
+    --experience-shard-year-x: 425px;
+    --experience-shard-year-y: 70px;
+    --experience-shard-year-size: 18px;
+    --experience-shard-year-rotation: -40deg;
+
+    --experience-shard-rectangle-x: 0px;
+    --experience-shard-rectangle-y: 150px;
+    --experience-shard-rectangle-width: 490px;
+    --experience-shard-rectangle-height: 100px;
+
+    --experience-shard-red-x: 13px;
+    --experience-shard-red-y: -8px;
+}
+
+#page-experience .experience-shard[data-experience-group="academics"][data-experience-index="4"] {
+    --experience-shard-x: 135px;
+    --experience-shard-y: 525px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1.1;
+    --experience-shard-rotation: -25deg;
+
+    --experience-shard-flip-x: 1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 120px;
+    --experience-shard-title-y: 95px;
+    --experience-shard-title-size: 30px;
+
+    --experience-shard-description-x: 178px;
+    --experience-shard-description-y: 155px;
+    --experience-shard-description-size: 25px;
+
+    --experience-shard-year-x: 435px;
+    --experience-shard-year-y: 65px;
+    --experience-shard-year-size: 20px;
+    --experience-shard-year-rotation: -47deg;
+
+    --experience-shard-rectangle-x: 0px;
+    --experience-shard-rectangle-y: 145px;
+    --experience-shard-rectangle-width: 490px;
+    --experience-shard-rectangle-height: 70px;
+
+    --experience-shard-red-x: 13px;
+    --experience-shard-red-y: -8px;
+}

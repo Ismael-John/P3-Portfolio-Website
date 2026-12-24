@@ -1,0 +1,39 @@
+@font-face {
+    font-family: "Skip Std B";
+    src: url("../../../assets/fonts/FOT-Skip_Std_B.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.about-title {
+    font-family: var(--about-title-font);
+    font-size: var(--about-title-size);
+    font-weight: var(--about-title-weight);
+    line-height: var(--about-title-line-height);
+    letter-spacing: var(--about-title-spacing);
+    white-space: nowrap;
+    color: var(--about-title-color);
+    transform: skewX(var(--about-title-skew));
+    transform-origin: left center;
+}
+
+.about-description {
+    margin: 0;
+    max-width: none;
+    font-family: var(--about-description-font);
+    font-size: var(--about-description-size);
+    font-weight: normal;
+    font-style: normal;
+    line-height: var(--about-description-line-height);
+    letter-spacing: var(--about-description-spacing);
+    color: var(--about-description-color);
+}
+
+.about-name {
+    color: var(--about-name-color);
+}
+
+.about-persona-name {
+    color: var(--about-persona-name-color);
+}

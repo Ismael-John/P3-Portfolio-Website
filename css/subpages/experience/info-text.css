@@ -1,0 +1,53 @@
+.experience-info-title-bar {
+    position: absolute;
+    left: var(--experience-info-title-x);
+    top: var(--experience-info-title-y);
+    width: var(--experience-info-title-width);
+    min-height: var(--experience-info-title-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--experience-info-title-padding);
+    box-sizing: border-box;
+    background: var(--experience-info-title-background);
+    border-radius: var(--experience-info-title-radius);
+    z-index: var(--experience-info-title-z);
+}
+
+.experience-info-title,
+.experience-info-description {
+    font-family: var(--experience-info-font);
+    white-space: pre-line;
+    paint-order: stroke fill;
+}
+
+.experience-info-title {
+    color: var(--experience-info-title-color);
+    font-size: var(--experience-info-title-font-size);
+    font-weight: var(--experience-info-title-font-weight);
+    font-style: italic;
+    line-height: var(--experience-info-title-line-height);
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    -webkit-text-stroke:
+        var(--experience-info-title-stroke) currentColor;
+}
+
+.experience-info-description {
+    position: absolute;
+    left: var(--experience-info-description-x);
+    top: var(--experience-info-description-y);
+    width: var(--experience-info-description-width);
+    max-height: var(--experience-info-description-height);
+    overflow: visible;
+    color: var(--experience-info-description-color);
+    font-size: var(--experience-info-description-font-size);
+    font-weight: var(--experience-info-description-font-weight);
+
+    -webkit-text-stroke:
+        var(--experience-info-description-stroke) currentColor;
+
+    line-height: var(--experience-info-description-line-height);
+    z-index: var(--experience-info-description-z);
+}

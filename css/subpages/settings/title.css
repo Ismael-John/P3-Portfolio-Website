@@ -1,0 +1,76 @@
+#page-settings {
+    --settings-title-x: 0px;
+    --settings-title-y: 0px;
+    --settings-title-z: 15;
+
+    --settings-title-width: 2000px;
+    --settings-title-height: 180px;
+    --settings-title-background: #ffffff;
+
+    --settings-title-text-x: -220px;
+    --settings-title-text-y: 0px;
+
+    --settings-title-stretch-x: 1.2;
+    --settings-title-stretch-y: 1;
+
+    --settings-title-font-size: 180px;
+    --settings-title-font-weight: 900;
+    --settings-title-text-color: #a8a8a8;
+    --settings-title-letter-spacing: -18px;
+
+    --settings-title-font-style: italic;
+    --settings-title-stroke-width: 13px;
+    --settings-title-stroke-color: #a8a8a8;
+}
+
+#page-settings .settings-title-decoration {
+    position: absolute;
+    right: var(--settings-title-x);
+    top: var(--settings-title-y);
+
+    width: var(--settings-title-width);
+    height: var(--settings-title-height);
+
+    background: var(--settings-title-background);
+    z-index: var(--settings-title-z);
+    pointer-events: none;
+}
+
+#page-settings .settings-title-text {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--settings-title-text-color);
+
+    font-family: "Rodin Pro", Arial, sans-serif;
+    font-style: var(--settings-title-font-style);
+    font-size: var(--settings-title-font-size);
+    font-weight: var(--settings-title-font-weight);
+    letter-spacing: var(--settings-title-letter-spacing);
+
+    -webkit-text-stroke:
+        var(--settings-title-stroke-width)
+        var(--settings-title-stroke-color);
+
+    transform:
+        translate(
+            var(--settings-title-text-x),
+            var(--settings-title-text-y)
+        )
+        scale(
+            var(--settings-title-stretch-x),
+            var(--settings-title-stretch-y)
+        );
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    transform-origin: center;
+    white-space: nowrap;
+}

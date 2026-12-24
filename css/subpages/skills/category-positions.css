@@ -1,0 +1,47 @@
+#page-skills .skills-tab[data-skills-tab="0"] {
+    --skills-tab-text-x: var(--skills-programming-text-x);
+    --skills-tab-text-y: var(--skills-programming-text-y);
+    --skills-tab-icon-x: var(--skills-programming-icon-x);
+    --skills-tab-icon-y: var(--skills-programming-icon-y);
+    --skills-tab-icon-scale: var(--skills-programming-icon-scale);
+    --skills-tab-e-x: var(--skills-programming-e-x);
+    --skills-tab-e-y: var(--skills-programming-e-y);
+    --skills-tab-triangle-x: var(--skills-programming-triangle-x);
+    --skills-tab-triangle-y: var(--skills-programming-triangle-y);
+}
+
+#page-skills .skills-tab[data-skills-tab="1"] {
+    --skills-tab-text-x: var(--skills-data-text-x);
+    --skills-tab-text-y: var(--skills-data-text-y);
+    --skills-tab-icon-x: var(--skills-data-icon-x);
+    --skills-tab-icon-y: var(--skills-data-icon-y);
+    --skills-tab-icon-scale: var(--skills-data-icon-scale);
+    --skills-tab-e-x: var(--skills-data-e-x);
+    --skills-tab-e-y: var(--skills-data-e-y);
+    --skills-tab-triangle-x: var(--skills-data-triangle-x);
+    --skills-tab-triangle-y: var(--skills-data-triangle-y);
+}
+
+#page-skills .skills-tab[data-skills-tab="2"] {
+    --skills-tab-text-x: var(--skills-tools-text-x);
+    --skills-tab-text-y: var(--skills-tools-text-y);
+    --skills-tab-icon-x: var(--skills-tools-icon-x);
+    --skills-tab-icon-y: var(--skills-tools-icon-y);
+    --skills-tab-icon-scale: var(--skills-tools-icon-scale);
+    --skills-tab-e-x: var(--skills-tools-e-x);
+    --skills-tab-e-y: var(--skills-tools-e-y);
+    --skills-tab-triangle-x: var(--skills-tools-triangle-x);
+    --skills-tab-triangle-y: var(--skills-tools-triangle-y);
+}
+
+#page-skills .skills-tab[data-skills-tab="3"] {
+    --skills-tab-text-x: var(--skills-languages-text-x);
+    --skills-tab-text-y: var(--skills-languages-text-y);
+    --skills-tab-icon-x: var(--skills-languages-icon-x);
+    --skills-tab-icon-y: var(--skills-languages-icon-y);
+    --skills-tab-icon-scale: var(--skills-languages-icon-scale);
+    --skills-tab-e-x: var(--skills-languages-e-x);
+    --skills-tab-e-y: var(--skills-languages-e-y);
+    --skills-tab-triangle-x: var(--skills-languages-triangle-x);
+    --skills-tab-triangle-y: var(--skills-languages-triangle-y);
+}

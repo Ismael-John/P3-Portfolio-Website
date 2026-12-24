@@ -1,0 +1,40 @@
+.experience-info-ok {
+    position: absolute;
+    left: var(--experience-info-ok-x);
+    top: var(--experience-info-ok-y);
+    width: var(--experience-info-ok-width);
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: var(--experience-info-ok-z);
+    transform: scale(1);
+    transform-origin: center;
+
+    transition: transform
+        var(--experience-info-ok-zoom-duration)
+        var(--experience-info-ok-zoom-easing);
+}
+
+.experience-info-ok-base {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+.experience-info-ok:hover {
+    transform: scale(var(--experience-info-ok-hover-scale));
+}
+
+.experience-info-ok:active {
+    transform: scale(var(--experience-info-ok-click-scale));
+}
+
+.experience-info-ok:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 5px;
+}

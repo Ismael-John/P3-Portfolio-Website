@@ -1,0 +1,132 @@
+@import url("credits-config.css");
+
+.settings-credits-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+
+    background: var(--settings-credits-backdrop);
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity var(--settings-credits-animation-duration)
+        var(--settings-credits-fade-easing),
+        visibility var(--settings-credits-animation-duration)
+        var(--settings-credits-fade-easing);
+}
+
+.settings-credits-overlay[hidden] {
+    display: none !important;
+}
+
+.settings-credits-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.settings-credits-panel {
+    position: relative;
+
+    width: var(--settings-credits-width);
+    height: var(--settings-credits-height);
+
+    flex: none;
+    background: transparent;
+    isolation: isolate;
+    opacity: 0;
+
+    transform: scale(calc(
+        var(--settings-credits-scale) *
+        var(--settings-credits-responsive-scale) *
+        var(--settings-credits-closed-scale)
+    ));
+
+    transform-origin: center;
+
+    transition:
+        transform var(--settings-credits-animation-duration)
+        var(--settings-credits-animation-easing),
+        opacity var(--settings-credits-animation-duration)
+        var(--settings-credits-fade-easing);
+}
+
+.settings-credits-overlay.is-open .settings-credits-panel {
+    opacity: 1;
+
+    transform: scale(calc(
+        var(--settings-credits-scale) *
+        var(--settings-credits-responsive-scale)
+    ));
+}
+
+.settings-credits-panel::before,
+.settings-credits-shadow {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image: url("../../../assets/images/info_texture.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+.settings-credits-panel::before {
+    content: "";
+    z-index: 1;
+}
+
+.settings-credits-shadow {
+    filter: brightness(0) blur(var(--settings-credits-shadow-blur));
+    opacity: var(--settings-credits-shadow-opacity);
+
+    transform:
+        translate(
+            var(--settings-credits-shadow-x),
+            var(--settings-credits-shadow-y)
+        )
+        scale(
+            var(--settings-credits-shadow-scale-x),
+            var(--settings-credits-shadow-scale-y)
+        );
+
+    transform-origin: center;
+    z-index: 0;
+}
+
+.settings-credits-exclamation {
+    position: absolute;
+
+    left: var(--settings-credits-exclamation-x);
+    top: var(--settings-credits-exclamation-y);
+
+    width: var(--settings-credits-exclamation-width);
+    height: auto;
+
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-credits-overlay,
+    .settings-credits-panel {
+        transition: none;
+    }
+}

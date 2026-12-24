@@ -1,0 +1,34 @@
+.selector-graphic {
+    display: none;
+    pointer-events: none;
+}
+
+.menu-button.selected .selector-graphic {
+    display: block;
+}
+
+.selector-pink,
+.selector-mask-pulse {
+    transform-box: fill-box;
+    animation: selectorPulse var(--menu-selector-pulse-duration) ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.selector-pink {
+    fill: var(--menu-selector-color);
+    transform-origin: 52px 10px;
+}
+
+.selector-mask-pulse {
+    transform-origin: 52px 100px;
+}
+
+@keyframes selectorPulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(var(--menu-selector-pulse-scale));
+    }
+}

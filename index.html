@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio Issi</title>
+
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <div id="start-screen">
+        <div class="startup-corner-images" aria-hidden="true">
+            <img class="startup-corner-image startup-corner-top-left"
+                src="assets/images/cut1.png"
+                alt=""
+                draggable="false">
+
+            <img class="startup-corner-image startup-corner-bottom-right"
+                src="assets/images/cut2.png"
+                alt=""
+                draggable="false">
+        </div>
+
+        <div class="startup-titles">
+            <div class="startup-title startup-title-1">CONTINUE TO</div>
+            <div class="startup-title startup-title-2">ISMAEL-JOHN'S</div>
+            <div class="startup-title startup-title-3">PORTFOLIO</div>
+        </div>
+
+        <div id="startup-asset-loader"
+            class="startup-asset-loader"
+            role="progressbar"
+            aria-label="Loading essential website assets"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0">
+
+            <button id="startup-evoker-button"
+                class="startup-evoker-button"
+                type="button"
+                aria-label="Start portfolio"
+                disabled>
+
+                <span class="startup-evoker">
+                    <img class="startup-evoker-grey"
+                        src="assets/images/evoker.png"
+                        alt=""
+                        draggable="false">
+
+                    <img class="startup-evoker-color"
+                        src="assets/images/evoker.png"
+                        alt=""
+                        draggable="false">
+                </span>
+            </button>
+
+            <div id="startup-loading-percentage"
+                class="startup-loading-percentage"
+                aria-live="polite">0%</div>
+
+            <div id="startup-context-message"
+                class="startup-context-message"
+                aria-hidden="true">Change language in Site Settings.</div>
+        </div>
+    </div>
+
+    <div id="intro">
+        <video id="intro-video"
+            data-original-source="assets/videos/intro.mp4"
+            muted playsinline preload="none">
+        </video>
+    </div>
+
+    <main id="main-menu">
+        <video id="background-video"
+            data-original-source="assets/videos/main.mp4"
+            muted loop playsinline preload="none">
+        </video>
+    </main>
+
+    <div id="menu-hologram" aria-hidden="true">
+        <img id="menu-hologram-desktop"
+            src="assets/images/hologram1.png"
+            alt=""
+            draggable="false">
+
+        <img id="menu-hologram-mobile"
+            src="assets/images/hologram2.png"
+            alt=""
+            draggable="false">
+    </div>
+
+    <div class="menu">
+        <button class="menu-button button-skill"
+            data-description="Learn about me">ABOUT ME</button>
+
+        <button class="menu-button button-item"
+            data-description="View my projects">PROJECTS</button>
+
+        <button class="menu-button button-equipment"
+            data-description="View my experience">EXPERIENCE</button>
+
+        <button class="menu-button button-persona"
+            data-description="View my skills">SKILLS</button>
+
+        <button class="menu-button button-status"
+            data-description="Get in contact with my socials">SOCIAL CONTACT</button>
+
+        <button class="menu-button button-calendar"
+            data-description="Change certain settings">SITE SETTINGS</button>
+    </div>
+
+    <div id="side-text-container">
+        <div id="side-text-top">ISMAEL-JOHN</div>
+        <div id="side-text">PORTFOLIO</div>
+    </div>
+
+    <div id="page-container"></div>
+
+    <script src="js/loader/config.js"></script>
+    <script src="js/loader/loader.js"></script>
+</body>
+</html>

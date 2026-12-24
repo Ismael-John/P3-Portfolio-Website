@@ -1,0 +1,33 @@
+html.reduced-motion #page-about .about-svg-gallery .asg-white-backing svg,
+html.reduced-motion #page-about .about-svg-gallery .asg-accent-svg,
+html.reduced-motion #page-about .about-svg-gallery .asg-arrow-svg {
+    animation: none;
+}
+
+html.reduced-motion #page-about .about-svg-gallery .asg-photo,
+html.reduced-motion #page-about .about-svg-gallery .asg-arrow {
+    transition: none;
+}
+
+html.reduced-motion #page-about .about-svg-gallery .asg-arrow:not(:disabled):hover,
+html.reduced-motion #page-about .about-svg-gallery .asg-arrow:not(:disabled):active {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-about .about-svg-gallery .asg-white-backing svg,
+    #page-about .about-svg-gallery .asg-accent-svg,
+    #page-about .about-svg-gallery .asg-arrow-svg {
+        animation: none;
+    }
+
+    #page-about .about-svg-gallery .asg-photo,
+    #page-about .about-svg-gallery .asg-arrow {
+        transition: none;
+    }
+
+    #page-about .about-svg-gallery .asg-arrow:not(:disabled):hover,
+    #page-about .about-svg-gallery .asg-arrow:not(:disabled):active {
+        transform: none;
+    }
+}

@@ -1,0 +1,105 @@
+#start-screen .startup-evoker-button {
+    position: relative;
+    display: block;
+    width: var(--startup-evoker-width);
+    aspect-ratio: 267 / 270;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: scale(1);
+    transition: transform var(--startup-evoker-hover-duration) ease-out;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#start-screen .startup-evoker-button:disabled {
+    cursor: default;
+}
+
+#start-screen .startup-evoker-button:not(:disabled):hover {
+    transform: scale(var(--startup-evoker-hover-scale));
+}
+
+#start-screen .startup-evoker-button:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+#start-screen .startup-evoker-button:focus-visible {
+    outline: 2px solid #4255ff;
+    outline-offset: 5px;
+    border-radius: 12px;
+}
+
+#start-screen .startup-evoker {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#start-screen .startup-evoker img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+#start-screen .startup-evoker-grey {
+    opacity: 0;
+    z-index: 1;
+}
+
+#start-screen .startup-evoker::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: var(--startup-evoker-silhouette-color);
+    -webkit-mask-image: url("../../assets/images/evoker.png");
+    mask-image: url("../../assets/images/evoker.png");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    mask-mode: alpha;
+    pointer-events: none;
+}
+
+#start-screen .startup-evoker-color {
+    z-index: 2;
+    clip-path: inset(0 calc(100% - var(--startup-progress)) 0 0);
+    transition: clip-path var(--startup-reveal-duration) var(--startup-reveal-easing);
+}
+
+@media (max-width: 760px) {
+    #start-screen {
+        --startup-evoker-width: 210px;
+    }
+}
+
+@media (max-width: 450px) {
+    #start-screen {
+        --startup-evoker-width: 170px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #start-screen .startup-evoker-button,
+    #start-screen .startup-evoker-color {
+        transition: none;
+    }
+}

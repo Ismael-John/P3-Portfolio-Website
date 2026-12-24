@@ -1,0 +1,38 @@
+#start-screen .startup-evoker::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background-color: var(--startup-shine-color);
+    opacity: 0;
+
+    -webkit-mask-image: url("../../assets/images/evoker.png");
+    mask-image: url("../../assets/images/evoker.png");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    mask-mode: alpha;
+
+    clip-path: polygon(
+        -100% 0%,
+        calc(-100% + var(--startup-shine-width)) 0%,
+        calc(
+            -100% + var(--startup-shine-width) +
+            100% * tan(var(--startup-shine-angle))
+        ) 100%,
+        calc(
+            -100% + 100% * tan(var(--startup-shine-angle))
+        ) 100%
+    );
+
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #start-screen .startup-evoker::after {
+        animation: none !important;
+    }
+}

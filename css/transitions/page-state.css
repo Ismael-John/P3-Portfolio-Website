@@ -1,0 +1,25 @@
+@import url("config.css");
+
+.portfolio-page {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: circle(0px at var(--forward-x, 50%) var(--forward-y, 50%));
+    -webkit-clip-path: circle(0px at var(--forward-x, 50%) var(--forward-y, 50%));
+}
+
+.portfolio-page.active {
+    visibility: visible;
+}
+
+.portfolio-page.opened {
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: circle(var(--forward-radius) at var(--forward-x) var(--forward-y));
+    -webkit-clip-path: circle(var(--forward-radius) at var(--forward-x) var(--forward-y));
+}

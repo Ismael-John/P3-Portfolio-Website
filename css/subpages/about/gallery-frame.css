@@ -1,0 +1,76 @@
+#page-about .about-svg-gallery {
+    --asg-backing-width: calc(
+        var(--asg-width) + var(--asg-backing-extra-width)
+    );
+
+    --asg-backing-height: calc(
+        var(--asg-photo-height) + var(--asg-backing-extra-height)
+    );
+}
+
+#page-about .about-svg-gallery .asg-white-backing,
+#page-about .about-svg-gallery .asg-outside-accent,
+#page-about .about-svg-gallery .asg-inside-accent {
+    position: absolute;
+    width: var(--asg-backing-width);
+    height: var(--asg-backing-height);
+    pointer-events: none;
+}
+
+#page-about .about-svg-gallery .asg-white-backing {
+    left: var(--asg-backing-x);
+    top: var(--asg-backing-y);
+    z-index: 1;
+    color: var(--asg-white-color);
+
+    transform: rotate(var(--asg-white-rotation))
+        scale(var(--asg-white-scale-x), var(--asg-white-scale-y));
+}
+
+#page-about .about-svg-gallery .asg-outside-accent {
+    z-index: 2;
+    opacity: var(--asg-outside-opacity);
+}
+
+#page-about .about-svg-gallery .asg-inside-accent {
+    z-index: 3;
+    opacity: var(--asg-inside-opacity);
+}
+
+#page-about .about-svg-gallery .asg-outside-top,
+#page-about .about-svg-gallery .asg-inside-top {
+    left: calc(var(--asg-backing-x) + var(--asg-top-x));
+    top: calc(var(--asg-backing-y) + var(--asg-top-y));
+
+    transform: rotate(var(--asg-top-rotation))
+        scale(var(--asg-top-scale-x), var(--asg-top-scale-y));
+
+    transform-origin: 11% 23%;
+}
+
+#page-about .about-svg-gallery .asg-outside-bottom,
+#page-about .about-svg-gallery .asg-inside-bottom {
+    left: calc(var(--asg-backing-x) + var(--asg-bottom-x));
+    top: calc(var(--asg-backing-y) + var(--asg-bottom-y));
+
+    transform: rotate(var(--asg-bottom-rotation))
+        scale(var(--asg-bottom-scale-x), var(--asg-bottom-scale-y));
+
+    transform-origin: 79.67% 87%;
+}
+
+#page-about .about-svg-gallery .asg-outside-top {
+    color: var(--asg-outside-top-color);
+}
+
+#page-about .about-svg-gallery .asg-inside-top {
+    color: var(--asg-inside-top-color);
+}
+
+#page-about .about-svg-gallery .asg-outside-bottom {
+    color: var(--asg-outside-bottom-color);
+}
+
+#page-about .about-svg-gallery .asg-inside-bottom {
+    color: var(--asg-inside-bottom-color);
+}

@@ -1,0 +1,53 @@
+.menu-svg-text,
+.menu-svg-selected-text,
+.menu-svg-red {
+    font-family: var(--menu-font);
+    font-size: var(--menu-font-size);
+    font-weight: var(--menu-font-weight);
+    font-style: var(--menu-font-style);
+    letter-spacing: var(--menu-letter-spacing);
+    stroke-width: var(--menu-stroke-width);
+    paint-order: stroke fill;
+}
+
+.menu-svg-text {
+    fill: currentColor;
+    stroke: currentColor;
+    text-rendering: geometricPrecision;
+}
+
+.menu-svg-selected-text {
+    fill: var(--menu-selected-color);
+    stroke: var(--menu-selected-color);
+    display: none;
+}
+
+.menu-svg-red {
+    fill: var(--menu-selected-shadow-color);
+    stroke: var(--menu-selected-shadow-color);
+    display: none;
+}
+
+.menu-button.selected .menu-svg-text {
+    display: none;
+}
+
+.menu-button.selected .menu-svg-selected-text,
+.menu-button.selected .menu-svg-red {
+    display: block;
+}
+
+.selector-pop .menu-svg-selected-text,
+.selector-pop .menu-svg-red {
+    animation: selectorTextPop var(--menu-selector-pop-duration) ease-out;
+}
+
+@keyframes selectorTextPop {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(var(--menu-selector-pop-scale));
+    }
+}

@@ -1,0 +1,53 @@
+html.reduced-motion #page-social {
+    --social-entry-duration: 0ms;
+    --social-entry-stagger: 0ms;
+    --social-entry-distance: 0px;
+    --social-portrait-hover-duration: 0ms;
+    --social-portrait-hover-move: 0px;
+}
+
+html.reduced-motion #page-social .social-row.social-row-enter {
+    animation: none !important;
+    transform: translate(var(--row-x, 0px), var(--row-y, 0px));
+}
+
+html.reduced-motion #page-social .social-row-portrait {
+    animation: none !important;
+    transition: none !important;
+    transform: translateX(0) !important;
+}
+
+html.reduced-motion #page-social .social-row-portrait-normal {
+    visibility: visible;
+    opacity: 1;
+}
+
+html.reduced-motion #page-social .social-row:hover .social-row-portrait-normal,
+html.reduced-motion #page-social .social-row:focus-visible .social-row-portrait-normal {
+    visibility: hidden;
+    opacity: 0;
+}
+
+html.reduced-motion #page-social .social-row-portrait-hover {
+    visibility: hidden;
+    opacity: 0;
+}
+
+html.reduced-motion #page-social .social-row:hover .social-row-portrait-hover,
+html.reduced-motion #page-social .social-row:focus-visible .social-row-portrait-hover {
+    visibility: visible;
+    opacity: 1;
+}
+
+html.reduced-motion #page-social .social-row-arrow,
+html.reduced-motion #page-social .social-row-background,
+html.reduced-motion #page-social .social-row-selection,
+html.reduced-motion #page-social .social-row-selection-path {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.reduced-motion #page-social .social-row:hover .social-row-arrow,
+html.reduced-motion #page-social .social-row:focus-visible .social-row-arrow {
+    transform: none !important;
+}

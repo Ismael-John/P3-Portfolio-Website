@@ -1,0 +1,83 @@
+#page-about .about-svg-gallery {
+    --asg-direction: 1;
+}
+
+#page-about .about-svg-gallery .asg-white-backing svg,
+#page-about .about-svg-gallery .asg-accent-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#page-about .about-svg-gallery .asg-white-backing svg {
+    transform-origin: center center;
+
+    animation: asgWhitePulse
+        var(--asg-white-animation-speed)
+        var(--asg-white-animation-easing)
+        infinite alternate;
+}
+
+#page-about .about-svg-gallery .asg-accent-svg {
+    animation: asgAccentPulse
+        var(--asg-accent-animation-speed)
+        var(--asg-accent-animation-easing)
+        infinite alternate;
+}
+
+#page-about .about-svg-gallery .asg-top-svg {
+    transform-origin: 11% 23%;
+}
+
+#page-about .about-svg-gallery .asg-bottom-svg {
+    transform-origin: 79.67% 87%;
+}
+
+#page-about .about-svg-gallery .asg-arrow-svg {
+    animation: asgArrowMovement
+        var(--asg-arrow-animation-speed)
+        var(--asg-arrow-animation-easing)
+        infinite;
+}
+
+#page-about .about-svg-gallery.asg-animating .asg-photo.asg-incoming {
+    transition:
+        opacity var(--asg-transition-speed) var(--asg-transition-easing),
+        transform var(--asg-transition-speed) var(--asg-transition-easing);
+}
+
+#page-about .about-svg-gallery.asg-animating .asg-photo.asg-incoming.asg-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@keyframes asgWhitePulse {
+    from {
+        transform: scale(var(--asg-white-pulse-min));
+    }
+
+    to {
+        transform: scale(var(--asg-white-pulse-max));
+    }
+}
+
+@keyframes asgAccentPulse {
+    from {
+        transform: scale(var(--asg-accent-pulse-min));
+    }
+
+    to {
+        transform: scale(var(--asg-accent-pulse-max));
+    }
+}
+
+@keyframes asgArrowMovement {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(var(--asg-arrow-animation-distance));
+    }
+}

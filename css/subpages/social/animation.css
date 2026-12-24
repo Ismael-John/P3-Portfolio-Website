@@ -1,0 +1,40 @@
+.social-row.social-row-enter {
+    animation-name: social-row-stack-in;
+    animation-duration: var(--social-entry-duration);
+    animation-timing-function: var(--social-entry-easing);
+
+    animation-delay: calc(
+        var(--social-entry-index, 0) * var(--social-entry-stagger)
+    );
+
+    animation-fill-mode: both;
+    animation-iteration-count: 1;
+}
+
+@keyframes social-row-stack-in {
+    from {
+        transform: translate(
+            var(--row-x, 0px),
+            calc(var(--row-y, 0px) - var(--social-entry-distance))
+        );
+    }
+
+    to {
+        transform: translate(
+            var(--row-x, 0px),
+            var(--row-y, 0px)
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social-row-background,
+    .social-row-arrow,
+    .social-row-portrait {
+        transition: none;
+    }
+
+    .social-row.social-row-enter {
+        animation: none;
+    }
+}

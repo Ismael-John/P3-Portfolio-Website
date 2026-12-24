@@ -1,0 +1,76 @@
+#page-skills .skills-equip-burst {
+    position: absolute;
+    left: var(--skills-burst-origin-x);
+    top: var(--skills-burst-origin-y);
+    width: var(--skills-equip-burst-width);
+    height: var(--skills-equip-burst-height);
+
+    margin-left: calc(var(--skills-equip-burst-width) / -2);
+    margin-top: calc(var(--skills-equip-burst-height) / -2);
+
+    z-index: 100;
+    pointer-events: none;
+    overflow: visible;
+    transform-origin: center center;
+    will-change: transform, opacity;
+
+    animation:
+        skills-large-triangle-burst
+        var(--skills-equip-burst-duration)
+        var(--skills-equip-burst-easing)
+        1 both;
+}
+
+#page-skills .skills-equip-facet {
+    position: absolute;
+    pointer-events: none;
+}
+
+#page-skills .skills-equip-facet-main {
+    inset: 0;
+    display: block;
+    background: var(--skills-equip-burst-color);
+
+    clip-path: polygon(
+        evenodd,
+        50% 0%,
+        100% 100%,
+        0% 100%,
+        50% 0%,
+        50% var(--skills-triangle-hole-top),
+        var(--skills-triangle-hole-left) var(--skills-triangle-hole-bottom),
+        var(--skills-triangle-hole-right) var(--skills-triangle-hole-bottom),
+        50% var(--skills-triangle-hole-top)
+    );
+}
+
+#page-skills .skills-equip-facet-left,
+#page-skills .skills-equip-facet-right,
+#page-skills .skills-equip-facet-inner {
+    display: none;
+}
+
+@keyframes skills-large-triangle-burst {
+    0% {
+        opacity: var(--skills-equip-burst-opacity);
+
+        transform:
+            rotate(var(--skills-equip-burst-rotation))
+            scale(var(--skills-equip-burst-start-scale));
+    }
+
+    65% {
+        opacity: var(--skills-equip-burst-opacity);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            rotate(var(--skills-equip-burst-rotation))
+            scale(var(
+                --skills-responsive-burst-end-scale,
+                var(--skills-equip-burst-end-scale)
+            ));
+    }
+}

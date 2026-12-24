@@ -1,0 +1,73 @@
+#page-skills {
+    --skills-category-selected-width: 555px;
+    --skills-category-selected-height: 68px;
+    --skills-category-selected-radius: 11px;
+    --skills-category-selected-white: #ffffff;
+    --skills-category-selected-text: #080808;
+    --skills-category-selected-x: -100px;
+    --skills-category-selected-y: 0px;
+
+    --skills-category-text-font: "Skip Std";
+    --skills-category-text-size: 28px;
+    --skills-category-text-weight: 900;
+    --skills-category-text-spacing: 1px;
+    --skills-category-text-x: 160px;
+
+    --skills-category-icon-width: 78px;
+    --skills-category-icon-height: 60px;
+    --skills-category-icon-x: 50px;
+    --skills-category-icon-y: 0px;
+
+    --skills-e-width: 34px;
+    --skills-e-height: 34px;
+    --skills-e-font: "Ronin Pro";
+    --skills-e-font-size: 21px;
+    --skills-e-font-weight: 900;
+    --skills-e-letter-spacing: -2px;
+    --skills-e-outline-color: #111368;
+    --skills-e-outline-width: 2px;
+    --skills-e-fill-color: #ffffff;
+    --skills-e-x: -80px;
+    --skills-e-y: -20px;
+    --skills-e-icon-gap: 10px;
+
+    --skills-programming-text-x: 20px;
+    --skills-programming-text-y: 0px;
+    --skills-programming-icon-x: 20px;
+    --skills-programming-icon-y: 0px;
+    --skills-programming-icon-scale: 1.4;
+    --skills-programming-e-x: 0px;
+    --skills-programming-e-y: 0px;
+    --skills-programming-triangle-x: 0px;
+    --skills-programming-triangle-y: 0px;
+
+    --skills-data-text-x: 10px;
+    --skills-data-text-y: 0px;
+    --skills-data-icon-x: 10px;
+    --skills-data-icon-y: 0px;
+    --skills-data-icon-scale: 1.4;
+    --skills-data-e-x: 0px;
+    --skills-data-e-y: 0px;
+    --skills-data-triangle-x: 0px;
+    --skills-data-triangle-y: 0px;
+
+    --skills-tools-text-x: 0px;
+    --skills-tools-text-y: 0px;
+    --skills-tools-icon-x: 0px;
+    --skills-tools-icon-y: 0px;
+    --skills-tools-icon-scale: 1.4;
+    --skills-tools-e-x: 0px;
+    --skills-tools-e-y: 0px;
+    --skills-tools-triangle-x: 0px;
+    --skills-tools-triangle-y: 0px;
+
+    --skills-languages-text-x: -10px;
+    --skills-languages-text-y: 0px;
+    --skills-languages-icon-x: -10px;
+    --skills-languages-icon-y: 0px;
+    --skills-languages-icon-scale: 1.4;
+    --skills-languages-e-x: 0px;
+    --skills-languages-e-y: 0px;
+    --skills-languages-triangle-x: 0px;
+    --skills-languages-triangle-y: 0px;
+}

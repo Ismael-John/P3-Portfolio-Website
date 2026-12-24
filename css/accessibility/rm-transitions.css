@@ -1,0 +1,39 @@
+html.reduced-motion {
+    --reduced-page-fade-easing: ease-in-out;
+}
+
+html.reduced-motion .portfolio-page.reduced-motion-page-fade,
+html.reduced-motion .portfolio-page.opened {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+html.reduced-motion .portfolio-page.reduced-motion-page-fade {
+    transition-property: opacity !important;
+    transition-timing-function: var(--reduced-page-fade-easing) !important;
+    animation: none !important;
+    will-change: opacity;
+}
+
+html.reduced-motion .portfolio-page.reduced-motion-page-enter {
+    opacity: 0 !important;
+}
+
+html.reduced-motion .portfolio-page.reduced-motion-page-fade:not(.reduced-motion-page-enter):not(.reduced-motion-page-leave) {
+    opacity: 1;
+}
+
+html.reduced-motion .portfolio-page.reduced-motion-page-leave {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+html.reduced-motion .portfolio-page.opened:not(.reduced-motion-page-leave) {
+    pointer-events: auto;
+}
+
+html.reduced-motion .portfolio-page.reduced-motion-page-fade.forward-reveal {
+    animation: none !important;
+}

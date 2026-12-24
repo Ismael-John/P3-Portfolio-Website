@@ -1,0 +1,60 @@
+#page-settings .settings-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: var(--settings-row-red-z);
+    border-radius: inherit;
+    background: var(--settings-red);
+    opacity: 0;
+
+    transform: translate(0, 0);
+
+    transition:
+        opacity var(--settings-selection-duration) ease,
+        transform var(--settings-selection-duration)
+        var(--settings-selection-easing);
+}
+
+#page-settings .settings-row::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: var(--settings-row-white-z);
+    border-radius: inherit;
+    background: var(--settings-white);
+    opacity: 0;
+
+    transition: opacity var(--settings-selection-duration) ease;
+}
+
+#page-settings .settings-row.selected {
+    color: var(--settings-black);
+
+    transform: translate(
+        calc(
+            var(--settings-current-row-x, 0px) +
+            var(--settings-selected-offset-x)
+        ),
+        var(--settings-current-row-y, 0px)
+    );
+}
+
+#page-settings .settings-row.selected::before {
+    opacity: 1;
+
+    transform: translate(
+        var(--settings-selected-red-offset-x),
+        var(--settings-selected-red-offset-y)
+    );
+}
+
+#page-settings .settings-row.selected::after {
+    opacity: 1;
+}
+
+#page-settings .settings-row:focus-visible {
+    outline: 3px solid var(--settings-cyan);
+    outline-offset: 5px;
+}

@@ -1,0 +1,108 @@
+:root {
+    --social-design-width: 1100px;
+    --social-design-height: 950px;
+    --social-scale: 1;
+
+    --social-list-x: 100px;
+    --social-list-y: 130px;
+    --social-list-padding: 10px 30px;
+
+    --social-row-width: 1040px;
+    --social-row-height: 78px;
+    --social-row-gap: 7px;
+
+    --social-connect-right: 80px;
+    --social-connect-top: 110px;
+    --social-connect-x: 0px;
+    --social-connect-y: 0px;
+    --social-connect-max-width: 45%;
+    --social-connect-gap: 8px;
+
+    --social-connect-heading-font: "Rodin Pro", sans-serif;
+    --social-connect-heading-size: 85px;
+    --social-connect-heading-weight: 900;
+    --social-connect-heading-color: #00d9f7;
+    --social-connect-heading-spacing: -5px;
+    --social-connect-heading-stroke-width: 6px;
+    --social-connect-heading-stroke-color: #00d9f7;
+    --social-connect-heading-rotation: 0deg;
+    --social-connect-heading-scale-x: 1;
+    --social-connect-heading-scale-y: 1;
+
+    --social-connect-subtitle-font: "Skip Std", sans-serif;
+    --social-connect-subtitle-size: 30px;
+    --social-connect-subtitle-weight: 700;
+    --social-connect-subtitle-color: #00d9f7;
+    --social-connect-subtitle-spacing: -2px;
+    --social-connect-subtitle-x: 70px;
+    --social-connect-subtitle-y: 0px;
+
+    --social-entry-duration: 760ms;
+    --social-entry-stagger: 25ms;
+    --social-entry-distance: 65px;
+    --social-entry-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --social-outline-color: #ff1845;
+    --social-outline-thickness: 5px;
+    --social-outline-x: -3px;
+    --social-outline-y: -4px;
+    --social-outline-extra-width: 8px;
+    --social-outline-extra-height: 2px;
+
+    --social-row-normal: #000000;
+    --social-row-hover: #ffffff;
+
+    --social-text-normal: #ffffff;
+    --social-text-hover: #000000;
+    --social-text-font: "Skip Std", sans-serif;
+    --social-text-weight: 900;
+
+    --social-portrait-x: 0px;
+    --social-portrait-y: 0px;
+    --social-portrait-width: 500px;
+    --social-portrait-height: 78px;
+    --social-portrait-hover-move: 25px;
+    --social-portrait-hover-duration: 100ms;
+
+    --social-name-x: 380px;
+    --social-name-y: 0px;
+    --social-name-width: 270px;
+    --social-name-size: 28px;
+
+    --social-slash-x: 670px;
+    --social-slash-y: 0px;
+    --social-slash-width: 3px;
+    --social-slash-height: 57px;
+    --social-slash-angle: 30deg;
+
+    --social-visit-x: 735px;
+    --social-visit-y: 0px;
+    --social-visit-size: 28px;
+
+    --social-arrow-font: Arial, sans-serif;
+    --social-arrow-size: 28px;
+    --social-arrow-gap: 15px;
+    --social-arrow-hover-move: 8px;
+    --social-arrow-hover-duration: 150ms;
+    --social-arrow-hover-easing: ease;
+}
+
+#page-social {
+    --social-video-width: 1920;
+    --social-video-height: 1080;
+
+    --social-title-x: 1510;
+    --social-title-y: 1000;
+
+    --social-title-font: "Rodin Pro Bold", sans-serif;
+    --social-title-weight: 900;
+    --social-title-size: 105;
+    --social-title-spacing: -9;
+    --social-title-stretch-x: 1.2;
+    --social-title-stretch-y: 1.4;
+    --social-title-stroke: 3;
+
+    --social-title-letter-tilt: -15deg;
+    --social-title-rotation: -51deg;
+    --social-title-color: #a8a8a8;
+}

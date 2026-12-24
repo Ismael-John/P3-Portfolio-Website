@@ -1,0 +1,137 @@
+#page-experience .experience-shard[data-experience-group="work"][data-experience-index="1"] {
+    --experience-shard-x: 0px;
+    --experience-shard-y: 10px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1.1;
+    --experience-shard-rotation: -15deg;
+
+    --experience-shard-flip-x: -1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 155px;
+    --experience-shard-title-y: 65px;
+    --experience-shard-title-size: 43px;
+
+    --experience-shard-description-x: 218px;
+    --experience-shard-description-y: 137px;
+    --experience-shard-description-size: 25px;
+
+    --experience-shard-year-x: 420px;
+    --experience-shard-year-y: 90px;
+    --experience-shard-year-size: 20px;
+
+    --experience-shard-rectangle-x: 60px;
+    --experience-shard-rectangle-y: 125px;
+    --experience-shard-rectangle-width: 540px;
+    --experience-shard-rectangle-height: 145px;
+
+    --experience-shard-red-x: 15px;
+    --experience-shard-red-y: -8px;
+}
+
+#page-experience .experience-shard[data-experience-group="work"][data-experience-index="2"] {
+    --experience-shard-x: -40px;
+    --experience-shard-y: 205px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1;
+    --experience-shard-rotation: -5deg;
+
+    --experience-shard-flip-x: 1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 130px;
+    --experience-shard-title-y: 80px;
+    --experience-shard-title-size: 41px;
+
+    --experience-shard-description-x: 140px;
+    --experience-shard-description-y: 145px;
+    --experience-shard-description-size: 20px;
+
+    --experience-shard-year-x: 455px;
+    --experience-shard-year-y: 65px;
+    --experience-shard-year-size: 15px;
+    --experience-shard-year-rotation: -48deg;
+
+    --experience-shard-rectangle-x: 0px;
+    --experience-shard-rectangle-y: 135px;
+    --experience-shard-rectangle-width: 550px;
+    --experience-shard-rectangle-height: 145px;
+
+    --experience-shard-red-x: 13px;
+    --experience-shard-red-y: -8px;
+}
+
+#page-experience .experience-shard[data-experience-group="work"][data-experience-index="3"] {
+    --experience-shard-x: 335px;
+    --experience-shard-y: 380px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1.2;
+    --experience-shard-rotation: 10deg;
+
+    --experience-shard-flip-x: 1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 145px;
+    --experience-shard-title-y: 65px;
+    --experience-shard-title-size: 43px;
+
+    --experience-shard-description-x: 85px;
+    --experience-shard-description-y: 137px;
+    --experience-shard-description-size: 20px;
+
+    --experience-shard-year-x: 330px;
+    --experience-shard-year-y: 75px;
+    --experience-shard-year-size: 23px;
+
+    --experience-shard-rectangle-x: 0px;
+    --experience-shard-rectangle-y: 125px;
+    --experience-shard-rectangle-width: 490px;
+    --experience-shard-rectangle-height: 145px;
+
+    --experience-shard-red-x: 14px;
+    --experience-shard-red-y: -8px;
+}
+
+#page-experience .experience-shard[data-experience-group="work"][data-experience-index="4"] {
+    --experience-shard-x: 35px;
+    --experience-shard-y: 565px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1.2;
+    --experience-shard-rotation: 30deg;
+
+    --experience-shard-flip-x: 1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 130px;
+    --experience-shard-title-y: 65px;
+    --experience-shard-title-size: 43px;
+
+    --experience-shard-description-x: 108px;
+    --experience-shard-description-y: 137px;
+    --experience-shard-description-size: 20px;
+
+    --experience-shard-year-x: 420px;
+    --experience-shard-year-y: 55px;
+    --experience-shard-year-size: 20px;
+    --experience-shard-year-rotation: -30deg;
+
+    --experience-shard-rectangle-x: 0px;
+    --experience-shard-rectangle-y: 125px;
+    --experience-shard-rectangle-width: 490px;
+    --experience-shard-rectangle-height: 150px;
+
+    --experience-shard-red-x: 13px;
+    --experience-shard-red-y: -8px;
+}

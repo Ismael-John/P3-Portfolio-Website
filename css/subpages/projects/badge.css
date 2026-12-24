@@ -1,0 +1,73 @@
+.project-badge {
+    position: absolute;
+    left: var(--project-badge-x);
+    top: var(--project-badge-y);
+    width: var(--project-badge-width);
+    height: var(--project-badge-height);
+
+    display: block;
+    background: var(--project-primary-color);
+    border-radius: var(--project-badge-radius);
+
+    transform: rotate(var(--project-badge-rotation));
+    transform-origin: center center;
+
+    overflow: visible;
+    z-index: 7;
+}
+
+.project-badge-inner {
+    position: absolute;
+    inset: var(--project-badge-inner-inset);
+
+    display: block;
+    background: var(--project-secondary-color);
+    color: var(--project-primary-color);
+    border-radius: var(--project-badge-inner-radius);
+
+    overflow: visible;
+    z-index: 2;
+}
+
+.project-badge-number {
+    position: absolute;
+    left: var(--project-badge-number-x);
+    top: var(--project-badge-number-y);
+
+    display: block;
+    color: var(--project-primary-color);
+
+    font-family: var(--project-name-font);
+    font-size: var(--project-badge-number-size);
+    font-weight: var(--project-badge-number-weight);
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: var(--project-badge-number-spacing);
+    white-space: nowrap;
+
+    transform: translate(-50%, -50%)
+        rotate(calc(var(--project-badge-rotation) * -1));
+
+    transform-origin: center center;
+    z-index: 5;
+}
+
+.project-badge::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: var(--project-badge-detail-bottom);
+
+    width: var(--project-badge-detail-width);
+    height: var(--project-badge-detail-height);
+    background: var(--project-primary-color);
+
+    border-radius:
+        var(--project-badge-detail-radius)
+        var(--project-badge-detail-radius)
+        0 0;
+
+    transform: translateX(-50%);
+    z-index: 3;
+    pointer-events: none;
+}

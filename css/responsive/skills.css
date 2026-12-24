@@ -1,0 +1,243 @@
+@media not (device-aspect-ratio: 16/9) {
+    @media (min-width: 1024px) and (orientation: landscape) and (min-aspect-ratio: 2/1) {
+        #page-skills {
+            --skills-responsive-scale: calc(100vh / 1080px);
+            --skills-responsive-x: 0px;
+            --skills-responsive-y: 100px;
+
+            --skills-responsive-list-x: calc(
+                100vw - (1920px * var(--skills-responsive-scale))
+            );
+
+            --skills-responsive-list-y: 0px;
+        }
+
+        #page-skills .skills-interface {
+            scale: var(--skills-responsive-scale);
+            transform-origin: top left;
+
+            translate:
+                var(--skills-responsive-x)
+                var(--skills-responsive-y);
+        }
+
+        #page-skills .skills-list {
+            translate:
+                calc(
+                    var(--skills-responsive-list-x) /
+                    var(--skills-responsive-scale)
+                )
+                var(--skills-responsive-list-y);
+        }
+    }
+
+    @media (min-width: 1024px) and (orientation: landscape) {
+        #page-skills .skills-equip-burst {
+            --skills-responsive-burst-multiplier: max(
+                1,
+                calc(100vw / 1920px),
+                calc(100vh / 1080px)
+            );
+
+            --skills-responsive-burst-end-scale: calc(
+                var(--skills-equip-burst-end-scale) *
+                var(--skills-responsive-burst-multiplier)
+            );
+        }
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (max-height: 599px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1440px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    #page-skills {
+        --skills-device-y: 23vh;
+
+        --skills-device-category-x: 0px;
+        --skills-device-category-y: 0px;
+        --skills-device-category-scale: 1;
+
+        --skills-device-detail-scale: 1;
+        --skills-device-background-y: 50%;
+
+        --skills-detail-x: var(--skills-device-detail-x);
+        --skills-detail-y: var(--skills-device-detail-y);
+    }
+
+    #page-skills .skills-interface {
+        left: var(--skills-device-x);
+        top: var(--skills-device-y);
+        transform: none;
+        scale: var(--skills-device-scale);
+        transform-origin: top left;
+        overflow: visible;
+    }
+
+    #page-skills .skills-content {
+        overflow: visible;
+    }
+
+    #page-skills .skills-tabs {
+        scale: var(--skills-device-category-scale);
+
+        translate:
+            var(--skills-device-category-x)
+            var(--skills-device-category-y);
+
+        transform-origin: top left;
+    }
+
+    #page-skills .skills-list {
+        scale: var(--skills-device-detail-scale);
+
+        transform: translate(
+            var(--skills-device-detail-x),
+            var(--skills-device-detail-y)
+        );
+
+        transform-origin: top left;
+        max-height: none;
+        height: auto;
+        overflow: visible;
+    }
+
+    #page-skills .career-video {
+        object-position:
+            var(--skills-device-background-x)
+            var(--skills-device-background-y);
+    }
+
+    #page-skills .back-button {
+        right: var(--skills-device-back-x);
+        bottom: var(--skills-device-back-y);
+        transform: none;
+        scale: var(--skills-device-back-scale);
+        transform-origin: bottom right;
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1440px) and (orientation: portrait) {
+
+    #page-skills {
+        --skills-device-detail-x: 0px;
+        --skills-device-detail-y: 15px;
+        --skills-device-background-x: 50%;
+
+        --skills-category-selected-x: 0px;
+        --skills-category-selected-width: var(--skills-layout-width);
+        --skills-detail-width: var(--skills-layout-width);
+    }
+
+    #page-skills .skills-interface {
+        width: var(--skills-layout-width);
+    }
+
+    #page-skills .skills-content {
+        grid-template-columns: 1fr;
+        row-gap: var(--skills-device-row-gap);
+    }
+
+    #page-skills .skills-tabs,
+    #page-skills .skills-list {
+        grid-column: 1;
+    }
+
+    #page-skills .skills-page-title {
+        display: none;
+    }
+}
+
+@media (max-height: 599px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    #page-skills {
+        --skills-device-detail-x: 280px;
+        --skills-device-detail-y: 0px;
+        --skills-device-background-x: 100%;
+
+        --skills-device-title-scale: 1;
+        --skills-category-selected-x: -100px;
+    }
+
+    #page-skills .skills-page-title {
+        scale: var(--skills-device-title-scale);
+
+        translate:
+            var(--skills-device-title-x)
+            var(--skills-device-title-y);
+
+        transform-origin: top right;
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait),
+       (max-height: 599px) and (orientation: landscape) {
+
+    #page-skills {
+        --skills-device-x: 5vw;
+        --skills-device-back-y: 12px;
+    }
+}
+
+@media (max-width: 599px) and (orientation: portrait) {
+    #page-skills {
+        --skills-device-scale: calc(100vw / 850px);
+        --skills-device-back-scale: 0.35;
+        --skills-device-back-x: 12px;
+
+        --skills-layout-width: 700px;
+        --skills-device-row-gap: 20px;
+    }
+}
+
+@media (max-height: 599px) and (orientation: landscape) {
+    #page-skills {
+        --skills-device-scale: min(
+            calc(100vw / 1400px),
+            calc(100vh / 800px)
+        );
+
+        --skills-device-title-x: 60px;
+        --skills-device-title-y: -30px;
+
+        --skills-device-back-scale: 0.3;
+        --skills-device-back-x: 15px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
+    #page-skills {
+        --skills-device-back-scale: 0.5;
+        --skills-device-back-y: 18px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) and (orientation: portrait) {
+    #page-skills {
+        --skills-device-scale: calc(100vw / 1000px);
+        --skills-device-x: 10vw;
+        --skills-device-back-x: 18px;
+
+        --skills-layout-width: 800px;
+        --skills-device-row-gap: 25px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+    #page-skills {
+        --skills-device-scale: min(
+            calc(100vw / 1450px),
+            calc(100vh / 1080px)
+        );
+
+        --skills-device-x: 5vw;
+        --skills-device-title-x: 0px;
+        --skills-device-title-y: 0px;
+        --skills-device-back-x: 20px;
+    }
+}

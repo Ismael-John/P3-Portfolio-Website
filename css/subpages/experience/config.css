@@ -1,0 +1,101 @@
+#page-experience {
+    --experience-navy: #090d55;
+
+    --experience-stage-width: 1920px;
+    --experience-stage-height: 1080px;
+
+    --experience-switcher-x: 0px;
+    --experience-switcher-y: 0px;
+    --experience-switcher-left: 70px;
+    --experience-switcher-top: 122px;
+    --experience-switcher-width: 500px;
+    --experience-switcher-height: 70px;
+    --experience-switcher-radius: 40px;
+    --experience-switcher-shadow: 5px 5px 0 rgba(0, 0, 0, 0.18);
+
+    --experience-switch-button-width: 250px;
+    --experience-switch-button-font: "Rodin Pro", sans-serif;
+    --experience-switch-button-size: 31px;
+    --experience-switch-button-weight: 900;
+    --experience-switch-button-spacing: -2px;
+    --experience-switch-button-color: #ffffff;
+
+    --experience-switch-indicator-color: #ffffff;
+    --experience-switch-indicator-duration: 0.32s;
+    --experience-switch-indicator-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    --experience-switch-color-duration: 0.22s;
+    --experience-switch-color-easing: ease;
+
+    --experience-area-x: 30px;
+    --experience-area-y: 210px;
+    --experience-area-width: 950px;
+    --experience-area-height: 800px;
+
+    --experience-shard-navy: #111368;
+    --experience-shard-cyan: #70f4f2;
+    --experience-shard-red: #f20b20;
+
+    --experience-shard-selected-background: #ffffff;
+    --experience-shard-selected-foreground: #000000;
+
+    --experience-shard-hover-scale: 1.045;
+    --experience-shard-hover-duration: 220ms;
+    --experience-shard-hover-easing: ease;
+
+    --experience-shard-color-duration: 130ms;
+    --experience-shard-color-easing: ease;
+
+    --experience-shard-rectangle-radius: 2px;
+
+    --experience-shard-title-font: "New Rodin Pro", sans-serif;
+    --experience-shard-title-weight: 900;
+    --experience-shard-title-spacing: -2px;
+    --experience-shard-title-line-height: 1.1;
+
+    --experience-shard-description-font: "Skip Std", sans-serif;
+    --experience-shard-description-weight: 900;
+    --experience-shard-description-stroke: 0.7px;
+    --experience-shard-description-line-height: 1.2;
+
+    --experience-shard-year-font: "Rodin Pro", sans-serif;
+}
+
+#page-experience .experience-shard {
+    --experience-shard-x: 0px;
+    --experience-shard-y: 0px;
+
+    --experience-shard-width: 610px;
+    --experience-shard-height: 230px;
+
+    --experience-shard-scale: 1;
+    --experience-shard-rotation: 0deg;
+
+    --experience-shard-flip-x: 1;
+    --experience-shard-flip-y: 1;
+
+    --experience-shard-title-x: 75px;
+    --experience-shard-title-y: 80px;
+    --experience-shard-title-size: 43px;
+
+    --experience-shard-description-x: 78px;
+    --experience-shard-description-y: 137px;
+    --experience-shard-description-size: 25px;
+
+    --experience-shard-year-x: 460px;
+    --experience-shard-year-y: 82px;
+    --experience-shard-year-size: 23px;
+
+    --experience-shard-rectangle-x: 60px;
+    --experience-shard-rectangle-y: 125px;
+    --experience-shard-rectangle-width: 490px;
+    --experience-shard-rectangle-height: 45px;
+
+    --experience-shard-red-x: 13px;
+    --experience-shard-red-y: -8px;
+
+    --experience-shard-current-mask: url("../../../assets/images/shard1.png");
+}
+
+#page-experience .experience-shard[data-shard-type="2"] {
+    --experience-shard-current-mask: url("../../../assets/images/shard2.png");
+}

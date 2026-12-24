@@ -1,0 +1,104 @@
+:root {
+    --menu-width: 620px;
+    --menu-height: 560px;
+    --menu-button-width: 950px;
+    --menu-button-height: 200px;
+    --menu-hover-scale: 1.08;
+
+    --menu-hitbox-x: 145px;
+    --menu-hitbox-y: 65px;
+    --menu-hitbox-height: 70px;
+    --menu-hitbox-min-width: 100px;
+
+    --menu-font: "Rodin Pro", sans-serif;
+    --menu-font-size: 72px;
+    --menu-font-weight: 700;
+    --menu-font-style: italic;
+    --menu-letter-spacing: -6px;
+    --menu-stroke-width: 5px;
+    --menu-selected-color: #000000;
+    --menu-selected-shadow-color: #ff0000;
+
+    --menu-entry-duration: 0.55s;
+    --menu-entry-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --menu-entry-distance: -45px;
+    --menu-entry-blur: 5px;
+    --menu-hover-duration: 0.3s;
+    --menu-hover-easing: cubic-bezier(0.2, 1.4, 0.4, 1);
+
+    --menu-skill-x: 5px;
+    --menu-skill-y: -15px;
+    --menu-skill-color: #77fefc;
+    --menu-skill-rotation: -19deg;
+    --menu-skill-delay: 0s;
+
+    --menu-item-x: 65px;
+    --menu-item-y: 45px;
+    --menu-item-color: #16cffb;
+    --menu-item-rotation: -10deg;
+    --menu-item-delay: 0.04s;
+
+    --menu-equipment-x: -25px;
+    --menu-equipment-y: 120px;
+    --menu-equipment-color: #7de6fd;
+    --menu-equipment-rotation: -4deg;
+    --menu-equipment-delay: 0.08s;
+
+    --menu-persona-x: 65px;
+    --menu-persona-y: 180px;
+    --menu-persona-color: #77fefc;
+    --menu-persona-rotation: 8deg;
+    --menu-persona-delay: 0.12s;
+
+    --menu-status-x: -45px;
+    --menu-status-y: 270px;
+    --menu-status-color: #16cffb;
+    --menu-status-rotation: -3deg;
+    --menu-status-delay: 0.16s;
+
+    --menu-calendar-x: -25px;
+    --menu-calendar-y: 330px;
+    --menu-calendar-color: #7de6fd;
+    --menu-calendar-rotation: 5deg;
+    --menu-calendar-delay: 0.20s;
+
+    --menu-selector-color: #fd77d9;
+    --menu-selector-pulse-duration: 0.7s;
+    --menu-selector-pulse-scale: 1.05;
+    --menu-selector-pop-duration: 0.1s;
+    --menu-selector-pop-scale: 1.05;
+
+    --menu-caustics-duration: 4s;
+    --menu-caustics-x: -1100px;
+    --menu-caustics-y: -400px;
+
+    --side-text-top-x: -110px;
+    --side-text-top-y: 24%;
+    --side-text-top-size: 60px;
+    --side-text-top-color: #808080;
+    --side-text-top-stroke: 3px;
+    --side-text-top-delay: 0s;
+
+    --side-text-x-position: -295px;
+    --side-text-y-position: 34%;
+    --side-text-size: 108px;
+    --side-text-color: #000000;
+    --side-text-stroke: 8px;
+    --side-text-delay: 0.04s;
+
+    --hologram1-x: -155px;
+    --hologram1-y: 0px;
+    --hologram1-width: 100vw;
+    --hologram1-opacity: 1;
+    --hologram1-blend-mode: normal;
+
+    --hologram2-x: -580px;
+    --hologram2-y: 0px;
+    --hologram2-width: 25vw;
+    --hologram2-opacity: 0;
+    --hologram2-blend-mode: normal;
+
+    --hologram-intro-duration: 550ms;
+    --hologram-return-duration: 250ms;
+    --hologram-entry-distance: 45px;
+}

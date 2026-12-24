@@ -1,0 +1,46 @@
+.caustics-clip-text {
+    font-family: var(--menu-font);
+    font-size: var(--menu-font-size);
+    font-weight: var(--menu-font-weight);
+    font-style: var(--menu-font-style);
+    letter-spacing: var(--menu-letter-spacing);
+    fill: white;
+    stroke: white;
+    stroke-width: var(--menu-stroke-width);
+    paint-order: stroke fill;
+}
+
+.menu-caustics-overlay {
+    display: block;
+    opacity: 1;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.menu-button.selected .menu-caustics-overlay {
+    display: none;
+}
+
+.caustics-mover {
+    animation: causticsMoveDiagonal var(--menu-caustics-duration) linear infinite;
+    will-change: transform;
+}
+
+.menu-button.selected .caustics-mover,
+.menu.animations-paused .caustics-mover {
+    animation-play-state: paused;
+}
+
+@keyframes causticsMoveDiagonal {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(
+            var(--menu-caustics-x),
+            var(--menu-caustics-y),
+            0
+        );
+    }
+}

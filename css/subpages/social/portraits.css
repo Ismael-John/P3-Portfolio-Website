@@ -1,0 +1,44 @@
+.social-row-portrait {
+    position: absolute;
+
+    left: var(--portrait-x, var(--social-portrait-x));
+    top: var(--portrait-y, var(--social-portrait-y));
+
+    width: var(--portrait-width, var(--social-portrait-width));
+    height: var(--portrait-height, var(--social-portrait-height));
+
+    object-fit: contain;
+    object-position: left center;
+
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+
+    transform: translateX(0);
+    transition: transform var(--social-portrait-hover-duration) ease;
+}
+
+.social-row:hover .social-row-portrait,
+.social-row:focus-visible .social-row-portrait {
+    transform: translateX(
+        var(--portrait-hover-move, var(--social-portrait-hover-move))
+    );
+}
+
+.social-row-portrait-normal {
+    visibility: visible;
+}
+
+.social-row-portrait-hover {
+    visibility: hidden;
+}
+
+.social-row:hover .social-row-portrait-normal,
+.social-row:focus-visible .social-row-portrait-normal {
+    visibility: hidden;
+}
+
+.social-row:hover .social-row-portrait-hover,
+.social-row:focus-visible .social-row-portrait-hover {
+    visibility: visible;
+}

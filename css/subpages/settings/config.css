@@ -1,0 +1,85 @@
+#page-settings {
+    --settings-content-x: 55px;
+    --settings-content-y: 120px;
+    --settings-content-width: 850px;
+    --settings-content-z: 5;
+
+    --settings-list-x: 0px;
+    --settings-list-y: 0px;
+    --settings-list-z: 1;
+    --settings-list-top-offset: 100px;
+
+    --settings-row-width: 100%;
+    --settings-row-height: 72px;
+    --settings-row-gap: 8px;
+    --settings-row-padding-left: 25px;
+    --settings-row-padding-right: 35px;
+    --settings-row-radius: 7px;
+
+    --settings-label-width: 470px;
+    --settings-label-size: 32px;
+    --settings-label-weight: 700;
+    --settings-label-line-height: 1.1;
+
+    --settings-options-width: 400px;
+    --settings-options-height: 52px;
+    --settings-options-radius: 30px;
+    --settings-option-font-size: 29px;
+    --settings-option-font-weight: 700;
+
+    --settings-slider-duration: 320ms;
+    --settings-slider-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    --settings-option-duration: 220ms;
+    --settings-action-flash-duration: 100ms;
+
+    --settings-selected-offset-x: 0px;
+    --settings-selected-red-offset-x: 4px;
+    --settings-selected-red-offset-y: -6px;
+    --settings-selection-duration: 180ms;
+    --settings-selection-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    --settings-row-red-z: -2;
+    --settings-row-white-z: -1;
+
+    --settings-cyan: #65f4f0;
+    --settings-white: #ffffff;
+    --settings-black: #080b20;
+    --settings-navy: #0b0d2b;
+    --settings-red: #f0003b;
+    --settings-inactive-text: #62678c;
+
+    --settings-font: "Skip STD", Arial, sans-serif;
+
+    --settings-bar-outline-color: #080b20;
+    --settings-bar-outline-thickness: 1.5px;
+    --settings-bar-outline-y: 2px;
+    --settings-bar-outline-x: 0px;
+    --settings-bar-outline-opacity: 1;
+    --settings-bar-outline-enabled: 1;
+
+    --settings-info-x: 1200px;
+    --settings-info-y: 95px;
+    --settings-info-z: 5;
+
+    --settings-info-gap: 15px;
+    --settings-info-min-height: 35px;
+
+    --settings-info-badge-x: 0px;
+    --settings-info-badge-y: -15px;
+    --settings-info-badge-z: 2;
+
+    --settings-info-badge-width: 68px;
+    --settings-info-badge-height: 24px;
+    --settings-info-badge-font-size: 14px;
+    --settings-info-badge-font-weight: 700;
+    --settings-info-badge-border-width: 3px;
+    --settings-info-badge-radius: 10px;
+
+    --settings-info-text-x: 0px;
+    --settings-info-text-y: 0px;
+    --settings-info-text-z: 2;
+    --settings-info-text-max-width: 500px;
+
+    --settings-info-font-size: 26px;
+    --settings-info-font-weight: 700;
+    --settings-info-line-height: 1.3;
+}

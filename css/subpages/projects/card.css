@@ -1,0 +1,82 @@
+.project-card {
+    --project-card-shape: polygon(
+        0 0,
+        calc(100% - var(--project-card-slant)) 0,
+        100% 100%,
+        var(--project-card-slant) 100%
+    );
+
+    position: relative;
+    display: block;
+    width: var(--project-card-width);
+    height: var(--project-card-height);
+
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-family: var(--project-font);
+    text-align: left;
+
+    cursor: pointer;
+    outline: none;
+    overflow: visible;
+
+    transform-origin: left center;
+
+    transition: transform
+        var(--project-transition-duration)
+        var(--project-transition-easing);
+}
+
+.project-main-shape {
+    position: absolute;
+    left: var(--project-main-x);
+    top: var(--project-main-y);
+    width: var(--project-main-width);
+    height: var(--project-main-height);
+
+    display: block;
+    overflow: visible;
+    z-index: 2;
+}
+
+.project-main-shape::before,
+.project-card::before {
+    content: "";
+    position: absolute;
+
+    width: var(--project-shape-width);
+    height: var(--project-shape-height);
+    clip-path: var(--project-card-shape);
+
+    pointer-events: none;
+}
+
+.project-main-shape::before {
+    left: calc(
+        var(--project-shape-x) - var(--project-main-x)
+    );
+
+    top: calc(
+        var(--project-shape-y) - var(--project-main-y) + 1px
+    );
+
+    background: var(--project-secondary-color);
+    z-index: -1;
+}
+
+.project-card::before {
+    left: calc(
+        var(--project-shape-x) + var(--project-backing-x)
+    );
+
+    top: calc(
+        var(--project-shape-y) + var(--project-backing-y)
+    );
+
+    background: var(--project-backing-color);
+    opacity: 0;
+    z-index: 1;
+}

@@ -1,0 +1,69 @@
+.social-row-name,
+.social-row-visit-text {
+    font-family: var(--social-text-font);
+    font-weight: var(--social-text-weight);
+    line-height: 1;
+}
+
+.social-row-name {
+    position: absolute;
+    left: var(--name-x, var(--social-name-x));
+    top: calc(50% + var(--name-y, var(--social-name-y)));
+    width: var(--social-name-width);
+
+    font-size: var(--social-name-size);
+    white-space: nowrap;
+
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+.social-row-slash {
+    position: absolute;
+    left: var(--slash-x, var(--social-slash-x));
+    top: calc(50% + var(--slash-y, var(--social-slash-y)));
+    width: var(--social-slash-width);
+    height: var(--social-slash-height);
+
+    background: var(--social-accent);
+
+    transform:
+        translateY(-50%)
+        skewX(calc(-1 * var(--social-slash-angle)));
+
+    z-index: 3;
+}
+
+.social-row-visit {
+    position: absolute;
+    left: var(--visit-x, var(--social-visit-x));
+    top: calc(50% + var(--visit-y, var(--social-visit-y)));
+
+    display: flex;
+    align-items: center;
+    gap: var(--social-arrow-gap);
+
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+.social-row-visit-text {
+    font-size: var(--social-visit-size);
+    font-style: normal;
+}
+
+.social-row-arrow {
+    font-family: var(--social-arrow-font);
+    font-size: var(--social-arrow-size);
+    font-weight: 700;
+    line-height: 0.8;
+
+    transition: transform
+        var(--social-arrow-hover-duration)
+        var(--social-arrow-hover-easing);
+}
+
+.social-row:hover .social-row-arrow,
+.social-row:focus-visible .social-row-arrow {
+    transform: translateX(var(--social-arrow-hover-move));
+}

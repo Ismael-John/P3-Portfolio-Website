@@ -1,0 +1,55 @@
+#page-skills .skills-item-number-mask {
+    position: absolute;
+    top: var(--skills-number-mask-top);
+    bottom: var(--skills-number-mask-bottom);
+    left: var(--skills-number-mask-left);
+
+    width: calc(
+        100% + var(--skills-card-extension) -
+        var(--skills-number-mask-left) -
+        var(--skills-number-mask-right)
+    );
+
+    clip-path: var(--skills-card-outline);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+#page-skills .skills-item-number {
+    position: absolute;
+
+    left: calc(
+        var(--skills-number-left) - var(--skills-number-mask-left)
+    );
+
+    top: calc(
+        var(--skills-number-top) - var(--skills-number-mask-top)
+    );
+
+    display: block;
+    width: max-content;
+    height: max-content;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+
+    font-family: var(--skills-number-font), sans-serif;
+    font-size: var(--skills-number-size);
+    font-weight: var(--skills-number-weight);
+    font-style: var(--skills-number-style);
+    letter-spacing: var(--skills-number-spacing);
+    line-height: 1;
+    opacity: var(--skills-number-opacity);
+
+    transform:
+        translate(var(--skills-number-x), var(--skills-number-y))
+        rotate(var(--skills-number-rotation))
+        skewX(var(--skills-number-slant))
+        scaleX(var(--skills-number-stretch-x))
+        scaleY(var(--skills-number-stretch-y));
+
+    transform-origin: center center;
+    pointer-events: none;
+    user-select: none;
+}

@@ -1,0 +1,11 @@
+@import url("config.css");
+
+#page-settings {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: var(--settings-cyan);
+    font-family: var(--settings-font);
+}

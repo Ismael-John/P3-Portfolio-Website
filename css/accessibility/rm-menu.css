@@ -1,0 +1,83 @@
+html.reduced-motion {
+    --reduced-menu-hover-scale: 1;
+    --reduced-menu-entry-opacity: 1;
+}
+
+html.reduced-motion .menu .menu-button {
+    animation: none !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+    opacity: var(--reduced-menu-entry-opacity);
+    filter: none;
+}
+
+html.reduced-motion .menu .button-skill.hovered {
+    transform: rotate(-19deg) scale(var(--reduced-menu-hover-scale));
+}
+
+html.reduced-motion .menu .button-item.hovered {
+    transform: rotate(-10deg) scale(var(--reduced-menu-hover-scale));
+}
+
+html.reduced-motion .menu .button-equipment.hovered {
+    transform: rotate(-4deg) scale(var(--reduced-menu-hover-scale));
+}
+
+html.reduced-motion .menu .button-persona.hovered {
+    transform: rotate(8deg) scale(var(--reduced-menu-hover-scale));
+}
+
+html.reduced-motion .menu .button-status.hovered {
+    transform: rotate(-3deg) scale(var(--reduced-menu-hover-scale));
+}
+
+html.reduced-motion .menu .button-calendar.hovered {
+    transform: rotate(5deg) scale(var(--reduced-menu-hover-scale));
+}
+
+html.reduced-motion .menu .selector-pink,
+html.reduced-motion .menu .selector-mask-pulse {
+    animation: none !important;
+    transition: none !important;
+    transform: scale(1);
+    will-change: auto;
+}
+
+html.reduced-motion .menu .selector-pop .menu-svg-selected-text,
+html.reduced-motion .menu .selector-pop .menu-svg-red {
+    animation: none !important;
+    transition: none !important;
+}
+
+html.reduced-motion .menu .caustics-mover {
+    animation: none !important;
+    transition: none !important;
+    transform: none;
+    will-change: auto;
+}
+
+html.reduced-motion #menu-hologram.hologram-visible #menu-hologram-desktop,
+html.reduced-motion #menu-hologram.hologram-visible #menu-hologram-mobile {
+    animation: none !important;
+    transition: none !important;
+    transform: translate(-50%, -50%);
+}
+
+html.reduced-motion #menu-hologram.hologram-visible #menu-hologram-desktop {
+    opacity: var(--hologram1-opacity);
+}
+
+html.reduced-motion #menu-hologram.hologram-visible #menu-hologram-mobile {
+    opacity: var(--hologram2-opacity);
+}
+
+html.reduced-motion #menu-hologram.hologram-hidden {
+    display: none;
+}
+
+html.reduced-motion .menu .menu-svg,
+html.reduced-motion .menu .menu-svg-text,
+html.reduced-motion .menu .menu-svg-selected-text,
+html.reduced-motion .menu .menu-svg-red {
+    transition: none !important;
+}

@@ -1,0 +1,118 @@
+@import url("config.css");
+
+#page-experience {
+    overflow: hidden;
+}
+
+#page-experience .experience-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--experience-stage-width);
+    height: var(--experience-stage-height);
+    transform: translate(-50%, -50%) scale(var(--experience-scale, 1));
+    transform-origin: center center;
+    pointer-events: none;
+}
+
+#page-experience .experience-switcher {
+    position: absolute;
+    left: var(--experience-switcher-left);
+    top: var(--experience-switcher-top);
+    width: var(--experience-switcher-width);
+    height: var(--experience-switcher-height);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    background: var(--experience-navy);
+    border-radius: var(--experience-switcher-radius);
+    box-shadow: var(--experience-switcher-shadow);
+    overflow: hidden;
+    pointer-events: auto;
+    translate: var(--experience-switcher-x) var(--experience-switcher-y);
+    z-index: 20;
+}
+
+#page-experience .experience-switch-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--experience-switch-button-width);
+    height: var(--experience-switcher-height);
+    background: var(--experience-switch-indicator-color);
+    border-radius: var(--experience-switcher-radius);
+    transform: translateX(0);
+    transition: transform
+        var(--experience-switch-indicator-duration)
+        var(--experience-switch-indicator-easing);
+    pointer-events: none;
+    z-index: 1;
+}
+
+#page-experience .experience-switch-button {
+    position: relative;
+    width: var(--experience-switch-button-width);
+    height: var(--experience-switcher-height);
+    min-width: var(--experience-switch-button-width);
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--experience-switch-button-color);
+    font-family: var(--experience-switch-button-font);
+    font-size: var(--experience-switch-button-size);
+    font-weight: var(--experience-switch-button-weight);
+    font-style: italic;
+    line-height: var(--experience-switcher-height);
+    letter-spacing: var(--experience-switch-button-spacing);
+    text-align: center;
+    cursor: pointer;
+    opacity: 1;
+    transform: none;
+    transition: color
+        var(--experience-switch-color-duration)
+        var(--experience-switch-color-easing);
+    z-index: 2;
+}
+
+#page-experience .experience-switch-button.active {
+    color: var(--experience-navy);
+}
+
+#page-experience .experience-switcher.work-selected .experience-switch-indicator {
+    transform: translateX(var(--experience-switch-button-width));
+}
+
+#page-experience .experience-timeline-viewport {
+    position: absolute;
+    left: var(--experience-area-x);
+    top: var(--experience-area-y);
+    width: var(--experience-area-width);
+    height: var(--experience-area-height);
+    overflow: visible;
+    pointer-events: none;
+}
+
+#page-experience .experience-timeline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+#page-experience .experience-shard-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-experience .experience-switch-indicator,
+    #page-experience .experience-switch-button {
+        transition: none;
+    }
+}

@@ -1,0 +1,115 @@
+#page-about {
+    --about-stage-width: 1920px;
+    --about-stage-height: 1080px;
+
+    --about-title-x: -30px;
+    --about-title-y: 70px;
+    --about-title-width: 826px;
+    --about-title-rotation: -11.6deg;
+
+    --about-title-font: "Rodin Pro Bold", sans-serif;
+    --about-title-size: 155px;
+    --about-title-weight: 900;
+    --about-title-line-height: 0.9;
+    --about-title-spacing: -7px;
+    --about-title-color: #a8a8a8;
+    --about-title-skew: -15deg;
+
+    --about-description-x: 460px;
+    --about-description-y: 230px;
+    --about-description-width: 750px;
+    --about-description-rotation: -11.5deg;
+
+    --about-description-font: "Skip Std B", sans-serif;
+    --about-description-size: 22px;
+    --about-description-line-height: 1.18;
+    --about-description-spacing: -1px;
+    --about-description-color: #ffffff;
+
+    --about-name-color: #72d8ff;
+    --about-persona-name-color: #24d228;
+}
+
+#page-about .about-svg-gallery {
+    --asg-x: 99px;
+    --asg-y: 200px;
+    --asg-width: 422.4px;
+    --asg-height: 880px;
+    --asg-rotation: -11.5deg;
+    --asg-scale-x: 0.8;
+    --asg-scale-y: 0.75;
+
+    --asg-photo-height: 561px;
+    --asg-photo-radius: 6px;
+
+    --asg-backing-x: -18px;
+    --asg-backing-y: -14px;
+    --asg-backing-extra-width: 36px;
+    --asg-backing-extra-height: 28px;
+
+    --asg-white-color: #ffffff;
+    --asg-white-scale-x: 1;
+    --asg-white-scale-y: 1;
+    --asg-white-rotation: 0deg;
+
+    --asg-outside-top-color: #0055cf;
+    --asg-inside-top-color: #00c9ff;
+    --asg-outside-bottom-color: #00c9ff;
+    --asg-inside-bottom-color: #0055cf;
+
+    --asg-outside-opacity: 1;
+    --asg-inside-opacity: 1;
+
+    --asg-top-x: -5px;
+    --asg-top-y: -25px;
+    --asg-top-scale-x: 0.85;
+    --asg-top-scale-y: 0.85;
+    --asg-top-rotation: 0deg;
+
+    --asg-bottom-x: 30px;
+    --asg-bottom-y: 10px;
+    --asg-bottom-scale-x: 0.85;
+    --asg-bottom-scale-y: 0.85;
+    --asg-bottom-rotation: 0deg;
+
+    --asg-arrow-width: 66px;
+    --asg-arrow-height: 66px;
+    --asg-arrow-gap: 100px;
+    --asg-arrow-x: 0px;
+    --asg-arrow-y: 0px;
+    --asg-arrow-rotation: -11.5deg;
+    --asg-controls-offset: 55px;
+
+    --asg-arrow-black-color: #151515;
+    --asg-arrow-black-width: 10;
+    --asg-arrow-white-color: #ffffff;
+    --asg-arrow-white-width: 5;
+    --asg-arrow-red-color: #ff182b;
+    --asg-arrow-red-opacity: 0.55;
+    --asg-arrow-red-offset: 3px;
+    --asg-arrow-red-scale: 1.12;
+
+    --asg-arrow-hover-scale: 1.18;
+    --asg-arrow-active-scale: 0.95;
+    --asg-arrow-hover-distance: 4px;
+    --asg-arrow-transition-speed: 0.15s;
+    --asg-arrow-transition-easing: ease;
+
+    --asg-white-pulse-min: 1;
+    --asg-white-pulse-max: 1.025;
+    --asg-white-animation-speed: 1.8s;
+    --asg-white-animation-easing: ease-in-out;
+
+    --asg-accent-pulse-min: 1;
+    --asg-accent-pulse-max: 1.05;
+    --asg-accent-animation-speed: 0.8s;
+    --asg-accent-animation-easing: ease-in-out;
+
+    --asg-transition-speed: 0.5s;
+    --asg-transition-easing: ease-in-out;
+    --asg-transition-distance: 35px;
+
+    --asg-arrow-animation-speed: 1.5s;
+    --asg-arrow-animation-distance: 7px;
+    --asg-arrow-animation-easing: ease-in-out;
+}

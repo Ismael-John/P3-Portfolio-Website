@@ -1,0 +1,70 @@
+#page-skills {
+    --skills-navy: #111368;
+    --skills-cyan: #70f4f2;
+    --skills-red: #f20b20;
+
+    --skills-layout-x: 3.5vw;
+    --skills-layout-y: 22vh;
+    --skills-layout-width: 1250px;
+
+    --skills-category-width: 260px;
+    --skills-category-height: 75px;
+    --skills-category-gap: 2px;
+    --skills-column-gap: 35px;
+
+    --skills-detail-width: 700px;
+    --skills-detail-x: 800px;
+    --skills-detail-y: 0px;
+    --skills-detail-gap: 9px;
+
+    --skills-title-x: 1214;
+    --skills-title-y: -10;
+    --skills-title-size: 180;
+    --skills-title-spacing: -12px;
+    --skills-title-stretch-x: 1.2;
+    --skills-title-stretch-y: 1.2;
+    --skills-title-stroke: 2px;
+    --skills-title-letter-tilt: -14deg;
+    --skills-title-rotation: 0deg;
+    --skills-title-color: #a8a8a8;
+
+    --skills-card-hover-x: -15px;
+    --skills-card-hover-duration: 200ms;
+    --skills-card-hover-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --skills-red-x: 10px;
+    --skills-red-y: -4px;
+    --skills-red-top: 4px;
+    --skills-red-right: 3px;
+    --skills-red-bottom: 0px;
+    --skills-red-left: 0px;
+
+    --skills-card-left-slope: 0.145;
+    --skills-card-right-slope: 0.145;
+
+    --skills-number-left: -25px;
+    --skills-number-top: 10px;
+    --skills-number-x: 0px;
+    --skills-number-y: 0px;
+    --skills-number-font: "Rodin Pro";
+    --skills-number-size: 81px;
+    --skills-number-weight: 900;
+    --skills-number-style: italic;
+    --skills-number-rotation: -40deg;
+    --skills-number-slant: 0deg;
+    --skills-number-stretch-x: 1.2;
+    --skills-number-stretch-y: 1.3;
+    --skills-number-spacing: -3px;
+    --skills-number-opacity: 0.25;
+    --skills-number-column-width: 55px;
+
+    --skills-action-width: 95px;
+    --skills-action-font: "Rodin Pro";
+    --skills-action-size: 15px;
+    --skills-action-weight: 900;
+    --skills-action-spacing: -0.5px;
+    --skills-action-offset-x: -20px;
+    --skills-action-offset-y: 0px;
+    --skills-expand-opacity: 0.5;
+    --skills-close-opacity: 0.8;
+}

@@ -1,0 +1,85 @@
+#page-skills .skills-tab-icon {
+    position: absolute;
+    left: calc(var(--skills-category-icon-x) - var(--skills-category-selected-x));
+    top: 50%;
+    width: var(--skills-category-icon-width);
+    height: var(--skills-category-icon-height);
+    object-fit: contain;
+    object-position: center;
+
+    transform:
+        translateY(-50%)
+        translate(
+            var(--skills-tab-icon-x),
+            calc(var(--skills-category-icon-y) + var(--skills-tab-icon-y))
+        )
+        scale(var(--skills-tab-icon-scale));
+
+    transform-origin: center center;
+    flex-shrink: 0;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+#page-skills .skills-tab-label {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: 1;
+    transform: translate(var(--skills-tab-text-x), var(--skills-tab-text-y));
+    pointer-events: none;
+}
+
+#page-skills .skills-tab-equipped {
+    position: absolute;
+
+    left: calc(
+        var(--skills-category-icon-x) -
+        var(--skills-category-selected-x) +
+        (var(--skills-category-icon-width) * (1 + var(--skills-tab-icon-scale)) / 2) +
+        var(--skills-e-icon-gap)
+    );
+
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--skills-e-width);
+    height: var(--skills-e-height);
+    box-sizing: border-box;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    color: var(--skills-e-fill-color);
+    -webkit-text-fill-color: var(--skills-e-fill-color);
+    -webkit-text-stroke: var(--skills-e-outline-width) var(--skills-e-outline-color);
+
+    font-family: var(--skills-e-font), sans-serif;
+    font-size: var(--skills-e-font-size);
+    font-weight: var(--skills-e-font-weight);
+    font-style: italic;
+    letter-spacing: var(--skills-e-letter-spacing);
+    line-height: 1;
+
+    transform:
+        translateY(-50%)
+        translate(
+            calc(var(--skills-e-x) + var(--skills-tab-icon-x) + var(--skills-tab-e-x)),
+            calc(var(--skills-e-y) + var(--skills-category-icon-y) + var(--skills-tab-icon-y) + var(--skills-tab-e-y))
+        );
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+}
+
+#page-skills .skills-tab.selected .skills-tab-equipped {
+    opacity: 1;
+    visibility: visible;
+}

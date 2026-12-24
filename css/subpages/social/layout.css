@@ -1,0 +1,62 @@
+#page-social {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+    isolation: isolate;
+}
+
+.social-list {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--social-design-width);
+    height: var(--social-design-height);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--social-row-gap);
+
+    padding: var(--social-list-padding);
+    box-sizing: border-box;
+    overflow: visible;
+
+    transform:
+        translate(
+            calc(-50% + var(--social-list-x)),
+            calc(-50% + var(--social-list-y))
+        )
+        scale(var(--social-scale));
+
+    transform-origin: center;
+    z-index: 2;
+}
+
+.social-row {
+    position: relative;
+    display: block;
+
+    width: var(--row-width, var(--social-row-width));
+    height: var(--row-height, var(--social-row-height));
+    flex: 0 0 var(--row-height, var(--social-row-height));
+
+    transform: translate(var(--row-x, 0px), var(--row-y, 0px));
+
+    overflow: visible;
+    clip-path: none;
+
+    background: transparent;
+    color: var(--social-text-normal);
+    text-decoration: none;
+
+    cursor: pointer;
+    isolation: isolate;
+    z-index: 1;
+}

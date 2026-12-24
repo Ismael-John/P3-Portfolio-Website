@@ -1,0 +1,117 @@
+#page-projects {
+    --project-primary-color: #70f4f2;
+    --project-secondary-color: #111368;
+    --project-backing-color: #f20b20;
+
+    --project-selected-background: #ffffff;
+    --project-selected-foreground: #000000;
+
+    --project-font: "Rodin Pro", sans-serif;
+    --project-name-font: "New Rodin Pro", sans-serif;
+    --project-category-font: "Skip Std", sans-serif;
+
+    --project-page-title-x: 1390px;
+    --project-page-title-y: 747px;
+    --project-page-title-font: "Rodin Pro Bold", sans-serif;
+    --project-page-title-size: 165px;
+    --project-page-title-weight: 900;
+    --project-page-title-spacing: -20px;
+    --project-page-title-color: #9aa4b7;
+    --project-page-title-rotation: -41.5deg;
+    --project-page-title-line-height: 0.9;
+
+    --projects-content-x: 3.5vw;
+    --projects-content-y: 13.5vh;
+    --projects-content-width: 700px;
+
+    --projects-title-x: 1px;
+    --projects-title-gap: 15px;
+    --projects-title-color: #ffffff;
+    --projects-title-size: 65px;
+    --projects-title-weight: 900;
+    --projects-title-spacing: 1px;
+    --projects-title-stroke: 6px;
+    --projects-title-scale-x: 1.32;
+    --projects-title-line-height: 0.9;
+
+    --project-card-width: 620px;
+    --project-card-height: 137px;
+    --project-card-slant: 14px;
+
+    --project-card-1-offset: 0px;
+    --project-card-2-offset: 18px;
+    --project-card-3-offset: 36px;
+    --project-card-4-offset: 54px;
+
+    --project-shape-x: 15px;
+    --project-shape-y: 4px;
+    --project-shape-width: 609px;
+    --project-shape-height: 128px;
+
+    --project-main-x: 31px;
+    --project-main-y: 5px;
+    --project-main-width: 575px;
+    --project-main-height: 128px;
+
+    --project-backing-x: 8px;
+    --project-backing-y: -4px;
+
+    --project-hover-distance: 5px;
+    --project-active-distance: 7px;
+    --project-active-scale: 0.995;
+    --project-transition-duration: 0.12s;
+    --project-transition-easing: ease;
+
+    --project-name-x: 75px;
+    --project-name-y: 20px;
+    --project-name-width: 320px;
+    --project-name-size: 40px;
+    --project-name-weight: 1000;
+    --project-name-spacing: -2px;
+    --project-name-scale-y: 1.12;
+
+    --project-rank-right: 75px;
+    --project-rank-y: 43px;
+    --project-rank-size: 30px;
+    --project-rank-weight: 900;
+    --project-rank-spacing: -2px;
+
+    --project-number-right: 21px;
+    --project-number-y: 1px;
+    --project-number-width: 90px;
+    --project-number-size: 75px;
+    --project-number-weight: 900;
+    --project-number-spacing: -7px;
+
+    --project-category-x: 10px;
+    --project-category-bottom: 9px;
+    --project-category-width: 558px;
+    --project-category-height: 43px;
+    --project-category-slant-factor: 1.05;
+    --project-category-size: 23px;
+    --project-category-weight: 100;
+    --project-category-spacing: 2px;
+    --project-category-stroke: 1px;
+    --project-category-scale-y: 1.05;
+
+    --project-badge-x: 30px;
+    --project-badge-y: 5px;
+    --project-badge-width: 63px;
+    --project-badge-height: 85px;
+    --project-badge-radius: 4px;
+    --project-badge-rotation: 25deg;
+
+    --project-badge-inner-inset: 5px;
+    --project-badge-inner-radius: 2px;
+
+    --project-badge-number-x: 45%;
+    --project-badge-number-y: 50%;
+    --project-badge-number-size: 45px;
+    --project-badge-number-weight: 900;
+    --project-badge-number-spacing: -4px;
+
+    --project-badge-detail-width: 20px;
+    --project-badge-detail-height: 10px;
+    --project-badge-detail-bottom: 4px;
+    --project-badge-detail-radius: 20px;
+}

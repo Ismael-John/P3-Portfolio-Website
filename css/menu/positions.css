@@ -1,0 +1,59 @@
+.button-skill {
+    --button-x: var(--menu-skill-x);
+    --button-y: var(--menu-skill-y);
+    --button-color: var(--menu-skill-color);
+    --button-rotation: var(--menu-skill-rotation);
+    --button-delay: var(--menu-skill-delay);
+}
+
+.button-item {
+    --button-x: var(--menu-item-x);
+    --button-y: var(--menu-item-y);
+    --button-color: var(--menu-item-color);
+    --button-rotation: var(--menu-item-rotation);
+    --button-delay: var(--menu-item-delay);
+}
+
+.button-equipment {
+    --button-x: var(--menu-equipment-x);
+    --button-y: var(--menu-equipment-y);
+    --button-color: var(--menu-equipment-color);
+    --button-rotation: var(--menu-equipment-rotation);
+    --button-delay: var(--menu-equipment-delay);
+}
+
+.button-persona {
+    --button-x: var(--menu-persona-x);
+    --button-y: var(--menu-persona-y);
+    --button-color: var(--menu-persona-color);
+    --button-rotation: var(--menu-persona-rotation);
+    --button-delay: var(--menu-persona-delay);
+}
+
+.button-status {
+    --button-x: var(--menu-status-x);
+    --button-y: var(--menu-status-y);
+    --button-color: var(--menu-status-color);
+    --button-rotation: var(--menu-status-rotation);
+    --button-delay: var(--menu-status-delay);
+}
+
+.button-calendar {
+    --button-x: var(--menu-calendar-x);
+    --button-y: var(--menu-calendar-y);
+    --button-color: var(--menu-calendar-color);
+    --button-rotation: var(--menu-calendar-rotation);
+    --button-delay: var(--menu-calendar-delay);
+}
+
+.menu-button {
+    left: var(--button-x);
+    top: var(--button-y);
+    color: var(--button-color);
+    transform: rotate(var(--button-rotation));
+    animation-delay: var(--button-delay);
+}
+
+.menu-button.hovered {
+    transform: rotate(var(--button-rotation)) scale(var(--menu-hover-scale));
+}

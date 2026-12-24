@@ -1,0 +1,43 @@
+.project-card.selected .project-main-shape::before {
+    background: var(--project-selected-background);
+}
+
+.project-card.selected::before {
+    opacity: 1;
+}
+
+.project-card.selected .project-name,
+.project-card.selected .project-rank-label,
+.project-card.selected .project-number {
+    color: var(--project-selected-foreground);
+}
+
+.project-card.selected .project-category {
+    background: var(--project-selected-foreground);
+    color: var(--project-selected-background);
+
+    -webkit-text-stroke-color:
+        var(--project-selected-background);
+}
+
+.project-card.selected .project-badge,
+.project-card.selected .project-badge::after {
+    background: var(--project-selected-background);
+}
+
+.project-card.selected .project-badge-inner {
+    background: var(--project-selected-foreground);
+}
+
+.project-card.selected .project-badge-number {
+    color: var(--project-selected-background);
+}
+
+.project-card:hover {
+    transform: translateX(var(--project-hover-distance));
+}
+
+.project-card:active {
+    transform: translateX(var(--project-active-distance))
+        scale(var(--project-active-scale));
+}

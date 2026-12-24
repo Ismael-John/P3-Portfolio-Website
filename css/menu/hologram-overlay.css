@@ -1,0 +1,96 @@
+#menu-hologram {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 45;
+    display: none;
+    pointer-events: none;
+    overflow: hidden;
+    mix-blend-mode: screen;
+    isolation: auto;
+}
+
+#menu-hologram-desktop,
+#menu-hologram-mobile {
+    position: absolute;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+}
+
+#menu-hologram-desktop {
+    left: calc(50% + var(--hologram1-x));
+    top: calc(50% + var(--hologram1-y));
+    width: var(--hologram1-width);
+    mix-blend-mode: var(--hologram1-blend-mode);
+}
+
+#menu-hologram-mobile {
+    left: calc(50% + var(--hologram2-x));
+    top: calc(50% + var(--hologram2-y));
+    width: var(--hologram2-width);
+    mix-blend-mode: var(--hologram2-blend-mode);
+}
+
+#menu-hologram.hologram-visible {
+    display: block;
+}
+
+#menu-hologram.hologram-visible #menu-hologram-desktop {
+    animation: hologramFadeDown1 var(--hologram-intro-duration) var(--menu-entry-easing) forwards;
+}
+
+#menu-hologram.hologram-visible #menu-hologram-mobile {
+    animation: hologramFadeDown2 var(--hologram-intro-duration) var(--menu-entry-easing) forwards;
+}
+
+#menu-hologram.hologram-visible.hologram-returning #menu-hologram-desktop,
+#menu-hologram.hologram-visible.hologram-returning #menu-hologram-mobile {
+    animation-duration: var(--hologram-return-duration);
+}
+
+@keyframes hologramFadeDown1 {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% - var(--hologram-entry-distance)));
+    }
+
+    to {
+        opacity: var(--hologram1-opacity);
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes hologramFadeDown2 {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% - var(--hologram-entry-distance)));
+    }
+
+    to {
+        opacity: var(--hologram2-opacity);
+        transform: translate(-50%, -50%);
+    }
+}
+
+#menu-hologram.hologram-hidden {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #menu-hologram.hologram-visible #menu-hologram-desktop {
+        animation: none;
+        opacity: var(--hologram1-opacity);
+    }
+
+    #menu-hologram.hologram-visible #menu-hologram-mobile {
+        animation: none;
+        opacity: var(--hologram2-opacity);
+    }
+}

@@ -1,0 +1,22 @@
+html.reduced-motion #page-settings {
+    --settings-selection-duration: 0ms;
+    --settings-slider-duration: 0ms;
+    --settings-option-duration: 0ms;
+    --settings-action-flash-duration: 0ms;
+}
+
+html.reduced-motion #page-settings .settings-row,
+html.reduced-motion #page-settings .settings-row::before,
+html.reduced-motion #page-settings .settings-row::after,
+html.reduced-motion #page-settings .settings-row-label,
+html.reduced-motion #page-settings .settings-options,
+html.reduced-motion #page-settings .settings-options::before,
+html.reduced-motion #page-settings .settings-options::after,
+html.reduced-motion #page-settings .settings-option,
+html.reduced-motion #page-settings .settings-interface,
+html.reduced-motion #page-settings .settings-list,
+html.reduced-motion #page-settings .settings-info-bar,
+html.reduced-motion #page-settings .settings-info-text {
+    animation: none !important;
+    transition: none !important;
+}

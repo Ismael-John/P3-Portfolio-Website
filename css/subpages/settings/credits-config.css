@@ -1,0 +1,64 @@
+.settings-credits-overlay {
+    --settings-credits-backdrop: rgba(0, 0, 0, 0.38);
+
+    --settings-credits-width: 1100px;
+    --settings-credits-height: 353px;
+    --settings-credits-scale: 1.1;
+    --settings-credits-responsive-scale: 1;
+
+    --settings-credits-animation-duration: 150ms;
+    --settings-credits-animation-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --settings-credits-fade-easing: ease;
+    --settings-credits-closed-scale: 0.9;
+
+    --settings-credits-shadow-x: 15px;
+    --settings-credits-shadow-y: 15px;
+    --settings-credits-shadow-scale-x: 1;
+    --settings-credits-shadow-scale-y: 1;
+    --settings-credits-shadow-blur: 0px;
+    --settings-credits-shadow-opacity: 0.45;
+
+    --settings-credits-exclamation-x: 120px;
+    --settings-credits-exclamation-y: -170px;
+    --settings-credits-exclamation-width: 285px;
+
+    --settings-credits-font: "Skip Std", sans-serif;
+
+    --settings-credits-title-x: 255px;
+    --settings-credits-title-y: 42px;
+    --settings-credits-title-width: 690px;
+    --settings-credits-title-height: 50px;
+    --settings-credits-title-font-size: 20px;
+    --settings-credits-title-font-weight: 900;
+    --settings-credits-title-stroke: 0.35px;
+    --settings-credits-title-color: #0b1058;
+    --settings-credits-title-background: #ffffff;
+    --settings-credits-title-padding: 4px 18px;
+    --settings-credits-title-radius: 3px;
+    --settings-credits-title-line-height: 1.15;
+
+    --settings-credits-description-x: 260px;
+    --settings-credits-description-y: 110px;
+    --settings-credits-description-width: 690px;
+    --settings-credits-description-height: 195px;
+    --settings-credits-description-font-size: 20px;
+    --settings-credits-description-font-weight: 700;
+    --settings-credits-description-stroke: 0px;
+    --settings-credits-description-color: #ffffff;
+    --settings-credits-description-line-height: 1.3;
+
+    --settings-credits-scrollbar-color: #6e85e8;
+
+    --settings-credits-ok-x: 885px;
+    --settings-credits-ok-y: 312px;
+    --settings-credits-ok-width: 160px;
+
+    --settings-credits-ok-hover-scale: 1.08;
+    --settings-credits-ok-click-scale: 0.96;
+    --settings-credits-ok-zoom-duration: 0.2s;
+    --settings-credits-ok-zoom-easing: ease;
+
+    --settings-credits-ok-focus-color: #ffffff;
+    --settings-credits-ok-focus-width: 3px;
+    --settings-credits-ok-focus-offset: 5px;
+}

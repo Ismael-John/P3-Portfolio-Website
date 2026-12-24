@@ -1,0 +1,72 @@
+.settings-credits-title-bar {
+    position: absolute;
+
+    left: var(--settings-credits-title-x);
+    top: var(--settings-credits-title-y);
+
+    width: var(--settings-credits-title-width);
+    min-height: var(--settings-credits-title-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--settings-credits-title-padding);
+    box-sizing: border-box;
+
+    background: var(--settings-credits-title-background);
+    border-radius: var(--settings-credits-title-radius);
+    z-index: 3;
+}
+
+.settings-credits-title,
+.settings-credits-description {
+    font-family: var(--settings-credits-font);
+    white-space: pre-line;
+    paint-order: stroke fill;
+}
+
+.settings-credits-title {
+    color: var(--settings-credits-title-color);
+
+    font-size: var(--settings-credits-title-font-size);
+    font-weight: var(--settings-credits-title-font-weight);
+    font-style: italic;
+
+    line-height: var(--settings-credits-title-line-height);
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    -webkit-text-stroke:
+        var(--settings-credits-title-stroke) currentColor;
+}
+
+.settings-credits-description {
+    position: absolute;
+
+    left: var(--settings-credits-description-x);
+    top: var(--settings-credits-description-y);
+
+    width: var(--settings-credits-description-width);
+    height: var(--settings-credits-description-height);
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    color: var(--settings-credits-description-color);
+
+    font-size: var(--settings-credits-description-font-size);
+    font-weight: var(--settings-credits-description-font-weight);
+    line-height: var(--settings-credits-description-line-height);
+
+    -webkit-text-stroke:
+        var(--settings-credits-description-stroke) currentColor;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--settings-credits-scrollbar-color) transparent;
+
+    z-index: 3;
+}

@@ -1,0 +1,26 @@
+.portfolio-page.forward-reveal {
+    will-change: clip-path;
+    animation:
+        p3rDestinationReveal
+        var(--forward-reveal-duration)
+        var(--forward-reveal-easing)
+        both;
+}
+
+@keyframes p3rDestinationReveal {
+    from {
+        clip-path: circle(0px at var(--forward-x) var(--forward-y));
+        -webkit-clip-path: circle(0px at var(--forward-x) var(--forward-y));
+    }
+
+    to {
+        clip-path: circle(var(--forward-radius) at var(--forward-x) var(--forward-y));
+        -webkit-clip-path: circle(var(--forward-radius) at var(--forward-x) var(--forward-y));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-page {
+        --forward-reveal-duration: 0ms;
+    }
+}
