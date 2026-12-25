@@ -1,6 +1,8 @@
 window.PortfolioPreloaderConfig = {
     timeout: 180000,
     concurrency: 4,
+    mobileVideoQuery: "(hover: none) and (pointer: coarse)",
+    mobileVideoFolder: "assets/videos/mobile/",
 
     fontDefinitions: [
         '700 32px "Rodin Pro"',

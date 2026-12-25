@@ -111,7 +111,9 @@ window.PortfolioPreloaderAssets = (() => {
         }
     }
 
-    function waitForMedia(element, label) {
+    function waitForMedia(element, label, options = {}) {
+        const { timeout = config.timeout, allowTimeout = false } = options;
+
         return new Promise((resolve, reject) => {
             const events = [
                 "loadeddata",
@@ -121,8 +123,19 @@ window.PortfolioPreloaderAssets = (() => {
             ];
 
             const timer = setTimeout(() => {
+                if (element.error) {
+                    handleError();
+                    return;
+                }
+
+                if (allowTimeout) {
+                    cleanup();
+                    resolve();
+                    return;
+                }
+
                 fail("Media timed out: " + label);
-            }, config.timeout);
+            }, timeout);
 
             function cleanup() {
                 clearTimeout(timer);
@@ -171,6 +184,15 @@ window.PortfolioPreloaderAssets = (() => {
             video.querySelector("source[src]")?.getAttribute("src");
     }
 
+    function getPlaybackPath(path) {
+        if (!window.matchMedia(config.mobileVideoQuery).matches) {
+            return path;
+        }
+
+        const name = path.split("/").pop();
+        return config.mobileVideoFolder + name;
+    }
+
     async function prepareVideo(video) {
         const path = getVideoPath(video);
 
@@ -180,7 +202,7 @@ window.PortfolioPreloaderAssets = (() => {
 
         video.dataset.originalSource = path;
 
-        const url = await downloadMedia(path);
+        const url = await downloadMedia(getPlaybackPath(path));
 
         video.preload = "auto";
 

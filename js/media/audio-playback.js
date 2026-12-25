@@ -28,7 +28,10 @@ window.PortfolioAudioPlayback = (() => {
                     throw new Error("Prepared audio missing: " + name);
                 }
 
-                await preloader.waitForMedia(audio, name);
+                await preloader.waitForMedia(audio, name, {
+                    timeout: 3000,
+                    allowTimeout: true
+                });
             })
         );
     }
