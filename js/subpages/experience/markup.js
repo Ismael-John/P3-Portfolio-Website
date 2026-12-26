@@ -3,6 +3,7 @@ window.ExperienceMarkup = (() => {
         const shard = document.createElement("button");
 
         shard.type = "button";
+        shard.tabIndex = -1;
         shard.className = "experience-shard";
 
         shard.dataset.experienceGroup = group;

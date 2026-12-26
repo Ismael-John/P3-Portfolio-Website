@@ -186,7 +186,7 @@ window.PortfolioLanguageData = {
         "Download een PDF-versie van deze website.",
 
     "View website credits and acknowledgements.":
-        "Bekijk de bronvermeldingen en dankbetuigingen van de website.",
+        "Bekijk de bronvermeldingen van de website.",
 
     "Report a website bug using the feedback form.":
         "Meld een bug op de website via het feedbackformulier."

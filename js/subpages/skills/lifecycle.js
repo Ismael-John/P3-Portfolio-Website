@@ -3,11 +3,14 @@ window.PortfolioSkillsLifecycle = (() => {
     let checkQueued = false;
     let initialized = false;
     let visibilityFrame = null;
+    let resizePending = false;
     let observedPage = null;
     let actions = null;
 
     const intersectionObserver =
         new IntersectionObserver(scheduleVisibilityCheck);
+    const visibilityObserver =
+        new MutationObserver(scheduleVisibilityCheck);
 
     function checkRoot() {
         const page = PortfolioSkillsUtils.getPage();
@@ -63,12 +66,16 @@ window.PortfolioSkillsLifecycle = (() => {
 
         const visible = PortfolioSkillsUtils.isPageVisible();
         const previouslyVisible = wasVisible;
+        const needsResize = resizePending;
 
         wasVisible = visible;
+        resizePending = false;
 
         if (visible && !previouslyVisible) {
             checkRoot();
             onPageEnter();
+        } else if (visible && needsResize) {
+            onResize();
         }
     }
 
@@ -88,12 +95,28 @@ window.PortfolioSkillsLifecycle = (() => {
         }
 
         intersectionObserver.disconnect();
+        visibilityObserver.disconnect();
 
         observedPage = page;
         wasVisible = false;
 
         if (page) {
             intersectionObserver.observe(page);
+
+            let element = page;
+            while (element instanceof Element) {
+                visibilityObserver.observe(element, {
+                    attributes: true,
+                    attributeFilter: [
+                        "class",
+                        "style",
+                        "hidden",
+                        "inert"
+                    ]
+                });
+
+                element = element.parentElement;
+            }
         }
     }
 
@@ -134,22 +157,8 @@ window.PortfolioSkillsLifecycle = (() => {
             subtree: true
         });
 
-        const visibilityObserver =
-            new MutationObserver(scheduleVisibilityCheck);
-
-        visibilityObserver.observe(document.documentElement, {
-            attributes: true,
-            subtree: true,
-            attributeFilter: [
-                "class",
-                "style",
-                "hidden",
-                "inert"
-            ]
-        });
-
         window.addEventListener("resize", () => {
-            onResize();
+            resizePending = true;
             scheduleVisibilityCheck();
         });
 

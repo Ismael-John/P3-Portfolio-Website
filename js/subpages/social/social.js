@@ -40,7 +40,6 @@ window.SocialPage = (() => {
             page = null;
             list = null;
             wasVisible = false;
-
             return false;
         }
 
@@ -55,7 +54,6 @@ window.SocialPage = (() => {
         wasVisible = false;
 
         PortfolioSocialAudio.initialize();
-        PortfolioSocialPortraits.preloadPortraits();
 
         page.querySelectorAll(
             ".social-contact-title, .social-connect-info, .social-list"
@@ -66,11 +64,9 @@ window.SocialPage = (() => {
         const connectInfo = PortfolioSocialMarkup.createConnectInfo();
 
         list = PortfolioSocialMarkup.createList();
-
         page.append(connectInfo, list);
 
         updateScale();
-
         return true;
     }
 

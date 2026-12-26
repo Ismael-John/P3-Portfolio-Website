@@ -1,4 +1,5 @@
-@media (max-width: 1200px) {
+@media (max-width: 1200px) and (max-aspect-ratio: 17/10),
+       (max-width: 1200px) and (height < 600px) {
     #page-settings {
         --settings-content-x: 35px;
         --settings-content-y: 85px;
@@ -38,7 +39,6 @@
 
         --settings-row-height: 58px;
         --settings-row-gap: 6px;
-
         --settings-row-padding-left: 10px;
         --settings-row-padding-right: 10px;
 
@@ -63,90 +63,74 @@
     }
 }
 
-@media not (device-aspect-ratio: 16/9) {
-    @media (min-width: 1024px) and (orientation: landscape) {
+@media (min-height: 600px) and (orientation: landscape) {
+
+    @media (width > 1440px),
+           (aspect-ratio > 17/10) {
+
         #page-settings {
-            --settings-responsive-scale: calc(100vh / 1080px);
-            --settings-responsive-size: 1;
-
-            --settings-responsive-x: 0px;
-            --settings-responsive-y: 0px;
-
-            --settings-responsive-info-x: 0px;
-            --settings-responsive-info-y: 0px;
-
-            --settings-responsive-title-x: 0px;
-            --settings-responsive-title-y: 0px;
+            --settings-responsive-scale: var(--viewport-fit-scale);
         }
 
         #page-settings .settings-interface {
-            scale: calc(
-                var(--settings-responsive-scale) *
-                var(--settings-responsive-size)
+            left: calc(
+                var(--settings-content-x) * var(--settings-responsive-scale)
             );
 
-            transform-origin: top left;
+            top: calc(
+                var(--settings-content-y) * var(--settings-responsive-scale)
+            );
 
-            translate:
-                var(--settings-responsive-x)
-                var(--settings-responsive-y);
+            max-width: none;
+            scale: var(--settings-responsive-scale);
+            transform-origin: top left;
         }
 
         #page-settings .settings-info-bar {
-            translate:
-                var(--settings-responsive-info-x)
-                var(--settings-responsive-info-y);
+            translate: calc(
+                var(--viewport-width) / var(--settings-responsive-scale) -
+                1920px
+            ) 0;
         }
 
         #page-settings .settings-title-decoration {
+            left: calc(
+                (1920px - var(--settings-title-width) -
+                var(--settings-title-x)) * var(--settings-responsive-scale)
+            );
+
+            right: auto;
+
+            top: calc(
+                var(--settings-title-y) * var(--settings-responsive-scale)
+            );
+
             scale: var(--settings-responsive-scale);
             transform-origin: top left;
-
-            translate:
-                calc(
-                    var(--settings-title-width) -
-                    100vw +
-                    var(--settings-responsive-title-x)
-                )
-                var(--settings-responsive-title-y);
-
-            box-shadow: -100vw 0 0 0 var(--settings-title-background);
         }
 
         #page-settings .settings-title-decoration::before {
             content: "";
             position: absolute;
             inset: 0;
-            width: 200vw;
+            width: max(100%, 200vw);
             background: var(--settings-title-background);
         }
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+    @media (min-aspect-ratio: 16/9) {
         #page-settings {
-            --settings-responsive-scale: calc(100vw / 1920px);
-            --settings-responsive-title-x: 25px;
-            --settings-responsive-y: 30px;
-        }
-    }
-
-    @media (min-width: 1024px) and (orientation: landscape) and (min-aspect-ratio: 2/1) {
-        #page-settings {
-            --settings-responsive-size: 1.15;
-            --settings-responsive-y: 50px;
-
-            --settings-responsive-info-x: calc(
-                100vw /
-                (var(--settings-responsive-scale) * var(--settings-responsive-size)) -
-                1920px
+            --settings-responsive-scale: min(
+                var(--viewport-cover-scale),
+                calc(var(--viewport-fit-scale) * 1.16)
             );
         }
     }
 }
 
-@media (max-width: 599px) and (orientation: portrait),
-       (max-height: 599px) and (orientation: landscape),
-       (min-width: 600px) and (max-width: 1440px) and (orientation: portrait),
+@media (width < 600px) and (orientation: portrait),
+       (height < 600px) and (orientation: landscape),
+       (min-width: 600px) and (orientation: portrait),
        (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
 
     #page-settings {
@@ -242,8 +226,8 @@
     }
 }
 
-@media (max-width: 599px) and (orientation: portrait),
-       (min-width: 600px) and (max-width: 1440px) and (orientation: portrait) {
+@media (width < 600px) and (orientation: portrait),
+       (min-width: 600px) and (orientation: portrait) {
 
     #page-settings {
         --settings-device-info-x: 25px;
@@ -258,7 +242,7 @@
     }
 }
 
-@media (max-height: 599px) and (orientation: landscape),
+@media (height < 600px) and (orientation: landscape),
        (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
 
     #page-settings {
@@ -272,12 +256,19 @@
     }
 }
 
-@media (max-width: 599px) and (orientation: portrait) {
+@media (width < 600px) and (orientation: portrait) {
     #page-settings {
         --settings-device-scale: calc(100vw / 950px);
 
         --settings-device-x: 5vw;
-        --settings-device-y: 10vh;
+
+        --settings-device-y: max(
+            10vh,
+            calc(
+                var(--settings-title-height) *
+                var(--settings-device-title-scale) + 12px
+            )
+        );
 
         --settings-device-info-y: 240px;
         --settings-device-info-scale: 2;
@@ -285,7 +276,7 @@
     }
 }
 
-@media (max-height: 599px) and (orientation: landscape) {
+@media (height < 600px) and (orientation: landscape) {
     #page-settings {
         --settings-device-scale: min(
             calc(100vw / 1920px),
@@ -299,7 +290,7 @@
     }
 }
 
-@media (min-width: 600px) and (max-width: 1440px) and (orientation: portrait) {
+@media (min-width: 600px) and (orientation: portrait) {
     #page-settings {
         --settings-device-scale: calc(100vw / 1000px);
 
@@ -312,6 +303,7 @@
 }
 
 @media (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+
     #page-settings {
         --settings-device-scale: min(
             calc(100vw / 1750px),

@@ -1,4 +1,3 @@
-
 window.PortfolioLanguage = (() => {
     const STORAGE_KEY = "portfolio-language";
     const DEFAULT_LANGUAGE = "en";
@@ -28,8 +27,8 @@ window.PortfolioLanguage = (() => {
         return translator.translate(value, language);
     }
 
-    function refresh() {
-        dom.refresh(currentLanguage);
+    function refresh(roots) {
+        dom.refresh(currentLanguage, roots);
     }
 
     function saveLanguage() {

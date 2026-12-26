@@ -151,9 +151,11 @@ window.PortfolioLanguageDOM = (() => {
         }
     }
 
-    function refresh(language) {
-        document.querySelectorAll(PAGE_SELECTOR).forEach(root => {
-            translateTree(root, language);
+    function refresh(language, roots = document.querySelectorAll(PAGE_SELECTOR)) {
+        roots.forEach(root => {
+            if (root.isConnected) {
+                translateTree(root, language);
+            }
         });
     }
 

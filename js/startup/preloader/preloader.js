@@ -83,6 +83,7 @@ window.PortfolioAssetPreloader = (() => {
         getProgress: progress.getProgress,
         getStatus: progress.getStatus,
         getMediaURL: assets.getMediaURL,
+        releaseMediaURL: assets.releaseMediaURL,
         prepareFonts: assets.prepareFonts,
         waitForMedia: assets.waitForMedia,
         setApplicationReady,

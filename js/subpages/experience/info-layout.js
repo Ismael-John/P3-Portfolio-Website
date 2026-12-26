@@ -1,7 +1,7 @@
 window.ExperienceInfoLayout = (() => {
-    const DESIGN_WIDTH = 1100;
-    const DESIGN_HEIGHT = 353;
-    const VIEWPORT_MARGIN = 48;
+    const DESIGN_WIDTH = 1130;
+    const DESIGN_HEIGHT = 693;
+    const VIEWPORT_MARGIN = 24;
     const MIN_SCALE = 0.1;
 
     function updateScale(overlay) {
@@ -17,10 +17,15 @@ window.ExperienceInfoLayout = (() => {
             0, window.innerHeight - VIEWPORT_MARGIN
         );
 
+        const baseScale = parseFloat(
+            window.getComputedStyle(overlay)
+                .getPropertyValue("--experience-info-scale")
+        ) || 1;
+
         const scale = Math.min(
             1,
-            availableWidth / DESIGN_WIDTH,
-            availableHeight / DESIGN_HEIGHT
+            availableWidth / (DESIGN_WIDTH * baseScale),
+            availableHeight / (DESIGN_HEIGHT * baseScale)
         );
 
         overlay.style.setProperty(

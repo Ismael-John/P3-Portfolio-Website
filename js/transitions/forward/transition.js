@@ -51,13 +51,17 @@ window.PortfolioForwardTransition = (() => {
             centerY
         );
 
+        const duration = getTransitionDuration(page);
+
         PortfolioForwardOverlay.create(centerX, centerY);
         setTransitionVariables(page, centerX, centerY, radius);
 
         page.classList.add("active");
-        page.classList.remove("forward-reveal");
 
-        void page.offsetWidth;
+        if (page.classList.contains("forward-reveal")) {
+            page.classList.remove("forward-reveal");
+            void page.offsetWidth;
+        }
 
         let completed = false;
         let fallbackTimer = null;
@@ -76,7 +80,6 @@ window.PortfolioForwardTransition = (() => {
 
             completed = true;
             cleanup();
-
             page.classList.add("opened");
             page.classList.remove("forward-reveal");
 
@@ -100,8 +103,6 @@ window.PortfolioForwardTransition = (() => {
         page.addEventListener("animationcancel", handleAnimation);
 
         page.classList.add("forward-reveal");
-
-        const duration = getTransitionDuration(page);
 
         fallbackTimer = setTimeout(finishTransition, duration + 100);
 

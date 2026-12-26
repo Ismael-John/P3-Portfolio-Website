@@ -2,6 +2,7 @@ window.PortfolioPreloaderConfig = {
     timeout: 180000,
     concurrency: 4,
     mobileVideoQuery: "(hover: none) and (pointer: coarse)",
+    mobileVideoMaxScreenSize: 1440,
     mobileVideoFolder: "assets/videos/mobile/",
 
     fontDefinitions: [

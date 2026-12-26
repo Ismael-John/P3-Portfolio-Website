@@ -1,26 +1,40 @@
 window.PortfolioPreloaderAssets = (() => {
     const config = PortfolioPreloaderConfig;
 
+    const useMobileVideos =
+        window.matchMedia(config.mobileVideoQuery).matches &&
+        Math.max(window.screen.width, window.screen.height) <=
+            config.mobileVideoMaxScreenSize;
+
     const media = new Map();
     const images = new Map();
 
     const pendingMedia = new Map();
     const pendingImages = new Map();
 
+    let fontPreparation = null;
+
     function normalize(path) {
         return new URL(path, document.baseURI).href;
     }
 
-    async function prepareFonts() {
-        await Promise.all(
-            config.fontDefinitions.map(async definition => {
-                const loaded = await document.fonts.load(definition);
+    function prepareFonts() {
+        if (!fontPreparation) {
+            fontPreparation = Promise.all(
+                config.fontDefinitions.map(async definition => {
+                    const loaded = await document.fonts.load(definition);
 
-                if (!loaded.length) {
-                    throw new Error("Font unavailable: " + definition);
-                }
-            })
-        );
+                    if (!loaded.length) {
+                        throw new Error("Font unavailable: " + definition);
+                    }
+                })
+            ).catch(error => {
+                fontPreparation = null;
+                throw error;
+            });
+        }
+
+        return fontPreparation;
     }
 
     async function fetchMedia(path, key) {
@@ -43,9 +57,10 @@ window.PortfolioPreloaderAssets = (() => {
             }
 
             const extension = path.split(".").pop().toLowerCase();
-            const resource = new Blob([blob], {
-                type: config.mediaTypes[extension] || blob.type
-            });
+            const type = config.mediaTypes[extension] || blob.type;
+            const resource = blob.type === type
+                ? blob
+                : new Blob([blob], { type });
 
             const url = URL.createObjectURL(resource);
 
@@ -83,6 +98,16 @@ window.PortfolioPreloaderAssets = (() => {
         return path ? media.get(normalize(path)) || null : null;
     }
 
+    function releaseMediaURL(url) {
+        for (const [key, cachedURL] of media) {
+            if (cachedURL === url) {
+                URL.revokeObjectURL(cachedURL);
+                media.delete(key);
+                return;
+            }
+        }
+    }
+
     async function prepareImage(path) {
         const key = normalize(path);
 
@@ -113,6 +138,14 @@ window.PortfolioPreloaderAssets = (() => {
 
     function waitForMedia(element, label, options = {}) {
         const { timeout = config.timeout, allowTimeout = false } = options;
+
+        if (element.error) {
+            return Promise.reject(new Error("Media failed: " + label));
+        }
+
+        if (element.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+            return Promise.resolve();
+        }
 
         return new Promise((resolve, reject) => {
             const events = [
@@ -185,7 +218,7 @@ window.PortfolioPreloaderAssets = (() => {
     }
 
     function getPlaybackPath(path) {
-        if (!window.matchMedia(config.mobileVideoQuery).matches) {
+        if (!useMobileVideos) {
             return path;
         }
 
@@ -218,6 +251,7 @@ window.PortfolioPreloaderAssets = (() => {
         prepareFonts,
         downloadMedia,
         getMediaURL,
+        releaseMediaURL,
         prepareImage,
         waitForMedia,
         getVideoPath,

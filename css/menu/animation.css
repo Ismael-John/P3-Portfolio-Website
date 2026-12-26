@@ -8,6 +8,6 @@
     to {
         opacity: 1;
         margin-top: 0;
-        filter: blur(0);
+        filter: none;
     }
 }

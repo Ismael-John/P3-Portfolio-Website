@@ -39,6 +39,10 @@ window.PortfolioSettingsMouse = (() => {
         const settingName = row.dataset.setting;
         const changed = state.getSelectedSetting() !== settingName;
 
+        if (!changed && row.classList.contains("selected")) {
+            return;
+        }
+
         selection.selectSetting(settingName);
 
         if (changed) {

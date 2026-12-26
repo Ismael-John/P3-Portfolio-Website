@@ -14,20 +14,21 @@ window.ExperienceInfoEvents = (() => {
         });
 
         document.addEventListener("keydown", event => {
-            if (!overlay.classList.contains("is-open")) {
+            if (overlay.hidden) {
                 return;
             }
 
-            if (event.key === "Escape") {
+            if (event.key === "Escape" || event.key === "Tab") {
                 event.preventDefault();
-                close();
-            } else if (event.key === "Tab") {
-                event.preventDefault();
-                okButton.focus({ preventScroll: true });
+                event.stopImmediatePropagation();
+            }
+        }, true);
+
+        window.addEventListener("resize", () => {
+            if (!overlay.hidden) {
+                updateScale();
             }
         });
-
-        window.addEventListener("resize", updateScale);
     }
 
     function watchPage(checkPageState) {
@@ -37,11 +38,9 @@ window.ExperienceInfoEvents = (() => {
             return;
         }
 
-        const observer = new MutationObserver(checkPageState);
+        let observedPage;
 
-        observer.observe(container, {
-            childList: true,
-            subtree: true,
+        const options = {
             attributes: true,
             attributeFilter: [
                 "class",
@@ -49,7 +48,35 @@ window.ExperienceInfoEvents = (() => {
                 "hidden",
                 "aria-hidden"
             ]
+        };
+
+        const observer = new MutationObserver(() => {
+            observePage();
+            checkPageState();
         });
+
+        function observePage() {
+            const page = document.getElementById("page-experience");
+
+            if (page === observedPage) {
+                return;
+            }
+
+            observer.disconnect();
+
+            observer.observe(container, {
+                ...options,
+                childList: true
+            });
+
+            if (page) {
+                observer.observe(page, options);
+            }
+
+            observedPage = page;
+        }
+
+        observePage();
     }
 
     return {

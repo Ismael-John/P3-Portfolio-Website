@@ -6,6 +6,10 @@ window.PortfolioBackAnimation = (() => {
     }
 
     function updateCircle(circle, elapsed, delay, duration, maxRadius) {
+        if (elapsed <= delay) {
+            return;
+        }
+
         const progress = getProgress(elapsed, delay, duration);
 
         circle.setAttribute("r", maxRadius * progress);
@@ -18,6 +22,11 @@ window.PortfolioBackAnimation = (() => {
 
         function animate(now) {
             const elapsed = now - startTime;
+
+            if (elapsed >= config.TRANSITION_DURATION) {
+                onComplete();
+                return;
+            }
 
             updateCircle(
                 mask.topRightCircle,
@@ -35,12 +44,7 @@ window.PortfolioBackAnimation = (() => {
                 maxRadius
             );
 
-            if (elapsed < config.TRANSITION_DURATION) {
-                requestAnimationFrame(animate);
-                return;
-            }
-
-            onComplete();
+            requestAnimationFrame(animate);
         }
 
         requestAnimationFrame(animate);

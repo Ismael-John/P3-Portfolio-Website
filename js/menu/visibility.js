@@ -34,7 +34,6 @@ window.PortfolioMenuVisibility = (() => {
 
     function showElements() {
         const menu = PortfolioMenuState.getMenu();
-
         menu.style.display = "flex";
         menu.style.visibility = "visible";
 
@@ -61,7 +60,15 @@ window.PortfolioMenuVisibility = (() => {
 
         PortfolioHologram.restore();
 
-        mainVideo.play().catch(console.warn);
+        const intro = document.getElementById("intro");
+
+        if (getComputedStyle(intro).display === "none") {
+            if (PortfolioReducedMotionPreference.isEnabled()) {
+                PortfolioReducedMotionVideoFrames.prepare(mainVideo);
+            } else {
+                mainVideo.play().catch(console.warn);
+            }
+        }
     }
 
     function hide() {
@@ -75,6 +82,7 @@ window.PortfolioMenuVisibility = (() => {
 
         PortfolioHologram.hide();
         mainVideo.pause();
+        PortfolioStartupIntro.finishHiddenIntro();
     }
 
     return {

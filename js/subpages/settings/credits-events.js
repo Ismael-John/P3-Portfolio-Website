@@ -43,34 +43,16 @@ window.PortfolioCreditsEvents = (() => {
     }
 
     function handleKeyDown(event, actions) {
+        const popup = actions.getPopup();
+
+        if (popup && !popup.overlay.hidden &&
+            (event.key === "Escape" || event.key === "Tab")) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return;
+        }
+
         if (actions.isOpen()) {
-            const popup = actions.getPopup();
-
-            if (event.key === "Escape") {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-                actions.close();
-            } else if (event.key === "Tab") {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-
-                const target = document.activeElement === popup.okButton
-                    ? popup.descriptionElement
-                    : popup.okButton;
-
-                target.focus({ preventScroll: true });
-            } else {
-                event.stopPropagation();
-
-                if (
-                    document.activeElement === popup.okButton &&
-                    (event.key === "Enter" || event.key === " ")
-                ) {
-                    event.preventDefault();
-                    popup.okButton.click();
-                }
-            }
-
             return;
         }
 
@@ -91,22 +73,54 @@ window.PortfolioCreditsEvents = (() => {
     function initialize(actions) {
         document.addEventListener("click", event => handleClick(event, actions));
         document.addEventListener("keydown", event => handleKeyDown(event, actions), true);
-        window.addEventListener("resize", actions.updateScale);
+
+        window.addEventListener("resize", () => {
+            const popup = actions.getPopup();
+
+            if (popup && !popup.overlay.hidden) {
+                actions.updateScale();
+            }
+        });
 
         const container = document.getElementById("page-container");
 
         if (!container) return;
 
+        let observedPage;
+
+        const options = {
+            attributes: true,
+            attributeFilter: ["class", "style", "hidden", "aria-hidden"]
+        };
+
         const observer = new MutationObserver(() => {
+            observePage();
+
             if (actions.isOpen() && !isSettingsVisible()) actions.close(true);
         });
 
-        observer.observe(container, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ["class", "style", "hidden", "aria-hidden"]
-        });
+        function observePage() {
+            const page = getPage();
+
+            if (page === observedPage) {
+                return;
+            }
+
+            observer.disconnect();
+
+            observer.observe(container, {
+                ...options,
+                childList: true
+            });
+
+            if (page) {
+                observer.observe(page, options);
+            }
+
+            observedPage = page;
+        }
+
+        observePage();
     }
 
     return {

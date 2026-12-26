@@ -25,6 +25,10 @@
     animation: back-arrow-move 1.5s ease-in-out infinite;
 }
 
+.portfolio-page:not(.active) .back-arrow {
+    animation-play-state: paused;
+}
+
 .back-arrow-svg {
     display: block;
     width: 100%;

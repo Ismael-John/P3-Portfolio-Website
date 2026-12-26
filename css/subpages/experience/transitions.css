@@ -16,6 +16,10 @@
 
 #page-experience .experience-shard {
     backface-visibility: hidden;
+}
+
+.portfolio-page.active .experience-timeline.active
+.experience-shard:not([data-shard-revealed="true"]) {
     will-change: opacity, translate, filter;
 }
 

@@ -1,4 +1,3 @@
-
 window.PortfolioReducedMotionVideoFrames = (() => {
     const config = window.PortfolioReducedMotionVideoConfig;
     const videos = window.PortfolioReducedMotionVideoList;
@@ -34,7 +33,10 @@ window.PortfolioReducedMotionVideoFrames = (() => {
     function freeze(video) {
         cancelPendingFrame(video);
         frozenVideos.add(video);
-        video.pause();
+
+        if (!video.paused) {
+            video.pause();
+        }
     }
 
     function waitForMetadata(video) {
@@ -48,7 +50,6 @@ window.PortfolioReducedMotionVideoFrames = (() => {
         }
 
         pendingVideos.set(video, onMetadata);
-
         video.addEventListener("loadedmetadata", onMetadata, {
             once: true
         });
@@ -59,7 +60,9 @@ window.PortfolioReducedMotionVideoFrames = (() => {
             return;
         }
 
-        video.pause();
+        if (!video.paused) {
+            video.pause();
+        }
 
         if (frozenVideos.has(video)) {
             return;

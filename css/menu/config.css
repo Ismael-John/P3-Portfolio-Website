@@ -70,10 +70,10 @@
 
     --menu-caustics-duration: 4s;
     --menu-caustics-x: -1100px;
-    --menu-caustics-y: -400px;
+    --menu-caustics-y: -550px;
 
     --side-text-top-x: -110px;
-    --side-text-top-y: 24%;
+    --side-text-top-y: 27%;
     --side-text-top-size: 60px;
     --side-text-top-color: #808080;
     --side-text-top-stroke: 3px;
@@ -99,6 +99,6 @@
     --hologram2-blend-mode: normal;
 
     --hologram-intro-duration: 550ms;
-    --hologram-return-duration: 250ms;
+    --hologram-return-duration: 0ms;
     --hologram-entry-distance: 45px;
 }

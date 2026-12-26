@@ -50,7 +50,7 @@ window.PortfolioReducedMotionVideos = (() => {
     function handleSeeked(event) {
         const video = event.target;
 
-        if (shouldPause(video)) {
+        if (shouldPause(video) && !video.paused) {
             video.pause();
         }
     }

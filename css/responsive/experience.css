@@ -1,29 +1,6 @@
-@media not (device-aspect-ratio: 16/9) {
-    @media (min-width: 1024px) and (orientation: landscape) {
-        #page-experience {
-            --experience-responsive-scale: min(
-                calc(100vw / 1920px),
-                calc(100vh / 1080px)
-            );
-
-            --experience-responsive-x: 0px;
-            --experience-responsive-y: 0px;
-        }
-
-        #page-experience .experience-stage {
-            transform-origin: top left;
-
-            transform: translate(
-                calc(-50vw + var(--experience-responsive-x)),
-                calc(-50vh + var(--experience-responsive-y))
-            ) scale(var(--experience-responsive-scale));
-        }
-    }
-}
-
-@media (max-width: 599px) and (orientation: portrait),
-       (max-height: 599px) and (orientation: landscape),
-       (min-width: 600px) and (max-width: 1366px) and (orientation: portrait),
+@media (width < 600px) and (orientation: portrait),
+       (height < 600px) and (orientation: landscape),
+       (min-width: 600px) and (orientation: portrait),
        (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
 
     #page-experience {
@@ -50,21 +27,10 @@
         scale: var(--experience-responsive-back-scale);
         transform-origin: bottom right;
     }
-
-    .experience-info-overlay {
-        --experience-responsive-info-x: 0px;
-        --experience-responsive-info-y: 0px;
-    }
-
-    .experience-info-overlay .experience-info-panel {
-        translate:
-            var(--experience-responsive-info-x)
-            var(--experience-responsive-info-y);
-    }
 }
 
-@media (max-width: 599px) and (orientation: portrait),
-       (max-height: 599px) and (orientation: landscape) {
+@media (width < 600px) and (orientation: portrait),
+       (height < 600px) and (orientation: landscape) {
 
     #page-experience {
         --experience-mobile-shards-x: 0px;
@@ -83,9 +49,13 @@
     }
 }
 
-@media (max-width: 599px) and (orientation: portrait) {
+@media (width < 600px) and (orientation: portrait) {
     #page-experience {
-        --experience-responsive-scale: calc(100vw / 1025px);
+        --experience-responsive-scale: min(
+            calc(100vw / 1025px),
+            calc(var(--viewport-height) / 1700px)
+        );
+
         --experience-responsive-x: -4vw;
         --experience-responsive-y: 5vh;
 
@@ -95,20 +65,9 @@
         --experience-responsive-back-scale: 0.6;
         --experience-responsive-back-x: 12px;
     }
-
-    .experience-info-overlay {
-        --experience-responsive-info-scale: 1.15;
-    }
-
-    .experience-info-overlay .experience-info-panel {
-        --experience-info-responsive-scale: calc(
-            (100vw / 1250px) *
-            var(--experience-responsive-info-scale)
-        );
-    }
 }
 
-@media (max-height: 599px) and (orientation: landscape) {
+@media (height < 600px) and (orientation: landscape) {
     #page-experience {
         --experience-responsive-scale: min(
             calc(100vw / 1920px),
@@ -124,34 +83,23 @@
         --experience-responsive-back-scale: 0.45;
         --experience-responsive-back-x: 15px;
     }
-
-    .experience-info-overlay {
-        --experience-responsive-info-scale: 1;
-    }
-
-    .experience-info-overlay .experience-info-panel {
-        --experience-info-responsive-scale: calc(
-            min(100vw / 1250px, 100vh / 650px) *
-            var(--experience-responsive-info-scale)
-        );
-    }
 }
 
-@media (min-width: 600px) and (max-width: 1366px) and (orientation: portrait),
+@media (min-width: 600px) and (orientation: portrait),
        (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
 
     #page-experience {
         --experience-responsive-back-y: 18px;
     }
-
-    .experience-info-overlay {
-        --experience-responsive-info-scale: 1;
-    }
 }
 
-@media (min-width: 600px) and (max-width: 1366px) and (orientation: portrait) {
+@media (min-width: 600px) and (orientation: portrait) {
     #page-experience {
-        --experience-responsive-scale: calc(100vw / 1150px);
+        --experience-responsive-scale: min(
+            calc(100vw / 1150px),
+            calc(var(--viewport-height) / 1300px)
+        );
+
         --experience-responsive-x: 6vw;
         --experience-responsive-y: 5vh;
 
@@ -159,13 +107,6 @@
 
         --experience-responsive-back-scale: 0.55;
         --experience-responsive-back-x: 18px;
-    }
-
-    .experience-info-overlay .experience-info-panel {
-        --experience-info-responsive-scale: calc(
-            (100vw / 1250px) *
-            var(--experience-responsive-info-scale)
-        );
     }
 }
 
@@ -178,17 +119,31 @@
 
         --experience-responsive-x: 5vw;
         --experience-responsive-y: 0vh;
-
         --experience-responsive-background-x: 50%;
 
         --experience-responsive-back-scale: 0.65;
         --experience-responsive-back-x: 20px;
     }
+}
 
-    .experience-info-overlay .experience-info-panel {
-        --experience-info-responsive-scale: calc(
-            min(100vw / 1250px, 100vh / 650px) *
-            var(--experience-responsive-info-scale)
-        );
+@media (min-height: 600px) and (orientation: landscape) {
+
+    @media (width > 1366px),
+           (aspect-ratio > 17/10) {
+
+        #page-experience .experience-stage {
+            left: calc(
+                25% + var(--experience-stage-width) *
+                var(--viewport-fit-scale) / 4
+            );
+
+            top: 50%;
+            scale: none;
+
+            transform: translate(-50%, -50%)
+                scale(var(--viewport-fit-scale));
+
+            transform-origin: center center;
+        }
     }
 }

@@ -10,7 +10,7 @@ window.PortfolioPageVideo = (() => {
     function pause(page) {
         const video = get(page);
 
-        if (video) {
+        if (video && !video.paused) {
             video.pause();
         }
     }
@@ -18,8 +18,15 @@ window.PortfolioPageVideo = (() => {
     function reset(page) {
         const video = get(page);
 
-        if (video) {
+        if (!video) {
+            return;
+        }
+
+        if (!video.paused) {
             video.pause();
+        }
+
+        if (video.currentTime !== 0) {
             video.currentTime = 0;
         }
     }
@@ -30,12 +37,16 @@ window.PortfolioPageVideo = (() => {
         if (video) {
             reset(page);
 
-            const playPromise = video.play();
+            if (PortfolioReducedMotionPreference.isEnabled()) {
+                PortfolioReducedMotionVideoFrames.prepare(video);
+            } else {
+                const playPromise = video.play();
 
-            if (playPromise && typeof playPromise.catch === "function") {
-                playPromise.catch(error => {
-                    console.log("Page video could not play:", error);
-                });
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch(error => {
+                        console.log("Page video could not play:", error);
+                    });
+                }
             }
         }
 

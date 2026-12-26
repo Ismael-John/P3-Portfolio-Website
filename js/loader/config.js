@@ -9,6 +9,7 @@ window.PortfolioLoaderConfig = (() => {
     ];
 
     const preloaderScripts = [
+        "js/common/viewport.js",
         "js/startup/preloader/config.js",
         "js/startup/preloader/progress.js",
         "js/startup/preloader/assets.js",
@@ -168,6 +169,8 @@ window.PortfolioLoaderConfig = (() => {
         "js/accessibility/rm-videos.js",
         "js/accessibility/rm-settings.js",
         "js/accessibility/reduced-motion.js",
+
+        "js/media/video-visibility.js",
 
         "js/subpages/about/gallery-data.js",
         "js/subpages/about/gallery-markup.js",

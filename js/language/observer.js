@@ -1,9 +1,10 @@
-
 window.PortfolioLanguageObserver = (() => {
     const dom = window.PortfolioLanguageDOM;
 
     let observer = null;
     let refreshScheduled = false;
+
+    const pendingNodes = new Set();
 
     function scheduleRefresh(refresh) {
         if (refreshScheduled) {
@@ -14,7 +15,11 @@ window.PortfolioLanguageObserver = (() => {
 
         queueMicrotask(() => {
             refreshScheduled = false;
-            refresh();
+
+            const nodes = Array.from(pendingNodes);
+            pendingNodes.clear();
+
+            refresh(nodes);
         });
     }
 
@@ -29,16 +34,24 @@ window.PortfolioLanguageObserver = (() => {
         );
     }
 
-    function isRelevantMutation(record) {
+    function collectChangedNodes(record) {
         if (record.type === "characterData") {
-            return dom.isAllowed(record.target.parentElement);
+            if (dom.isAllowed(record.target.parentElement)) {
+                pendingNodes.add(record.target);
+            }
+
+            return;
         }
 
         if (record.type === "attributes") {
-            return (
+            if (
                 record.attributeName === "data-info" &&
                 dom.isAllowed(record.target)
-            );
+            ) {
+                pendingNodes.add(record.target);
+            }
+
+            return;
         }
 
         if (record.type === "childList") {
@@ -46,13 +59,14 @@ window.PortfolioLanguageObserver = (() => {
                 ? record.target
                 : record.target.parentElement;
 
-            return (
-                dom.isAllowed(parent) ||
-                Array.from(record.addedNodes).some(containsTranslatablePage)
-            );
-        }
+            const allowed = dom.isAllowed(parent);
 
-        return false;
+            record.addedNodes.forEach(node => {
+                if (allowed || containsTranslatablePage(node)) {
+                    pendingNodes.add(node);
+                }
+            });
+        }
     }
 
     function start(refresh) {
@@ -61,7 +75,9 @@ window.PortfolioLanguageObserver = (() => {
         }
 
         observer = new MutationObserver(records => {
-            if (records.some(isRelevantMutation)) {
+            records.forEach(collectChangedNodes);
+
+            if (pendingNodes.size) {
                 scheduleRefresh(refresh);
             }
         });

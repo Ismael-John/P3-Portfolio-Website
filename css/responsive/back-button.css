@@ -1,7 +1,7 @@
 :root {
-    --responsive-back-scale: 1;
-    --responsive-back-right: 42px;
-    --responsive-back-bottom: 28px;
+    --responsive-back-scale: clamp(0.55, var(--viewport-fit-scale, 1), 1);
+    --responsive-back-right: calc(42px * var(--responsive-back-scale));
+    --responsive-back-bottom: calc(28px * var(--responsive-back-scale));
 
     --responsive-back-hover-scale: 1.08;
     --responsive-back-active-scale: 0.98;

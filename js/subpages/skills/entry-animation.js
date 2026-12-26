@@ -5,9 +5,13 @@ window.PortfolioSkillsEntryAnimation = (() => {
         }
 
         const elements = root.querySelectorAll(selector);
+        const reducedMotion =
+            document.documentElement.classList.contains("reduced-motion");
 
         elements.forEach((element, index) => {
-            element.classList.remove("skills-animate-in");
+            if (!reducedMotion) {
+                element.classList.remove("skills-animate-in");
+            }
 
             element.style.setProperty(
                 "--skills-animation-index",
@@ -15,7 +19,9 @@ window.PortfolioSkillsEntryAnimation = (() => {
             );
         });
 
-        void root.offsetWidth;
+        if (!reducedMotion) {
+            void root.offsetWidth;
+        }
 
         elements.forEach(element => {
             element.classList.add("skills-animate-in");

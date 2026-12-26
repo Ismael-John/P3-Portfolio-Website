@@ -14,13 +14,6 @@
             zoom: var(--side-text-scale);
             translate: var(--side-text-x) var(--side-text-y);
         }
-
-        .menu {
-            --menu-responsive-scale: calc(100vh / 1080px);
-
-            scale: var(--menu-responsive-scale);
-            transform-origin: top left;
-        }
     }
 
     @media (min-width: 1024px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
@@ -37,10 +30,10 @@
     }
 }
 
-@media (max-width: 599px) and (orientation: portrait),
-       (max-height: 599px) and (max-width: 1366px) and (orientation: landscape),
-       (min-width: 600px) and (max-width: 1366px) and (orientation: portrait),
-       (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+@media (width < 600px) and (orientation: portrait),
+       (height < 600px) and (orientation: landscape),
+       (min-width: 600px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
 
     .menu {
         left: var(--responsive-menu-x);
@@ -110,8 +103,8 @@
     }
 }
 
-@media (max-width: 599px) and (orientation: portrait),
-       (min-width: 600px) and (max-width: 1366px) and (orientation: portrait) {
+@media (width < 600px) and (orientation: portrait),
+       (min-width: 600px) and (orientation: portrait) {
 
     #side-text-container {
         display: none;
@@ -125,22 +118,25 @@
     }
 }
 
-@media (max-height: 599px) and (max-width: 1366px) and (orientation: landscape),
-       (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+@media (height < 600px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
 
     #side-text-top,
     #side-text {
         zoom: var(--responsive-side-text-scale);
-
         translate:
             var(--responsive-side-text-x)
             var(--responsive-side-text-y);
     }
 }
 
-@media (max-width: 599px) and (orientation: portrait) {
+@media (width < 600px) and (orientation: portrait) {
     :root {
-        --responsive-menu-scale: calc(100vw / 900px);
+        --responsive-menu-scale: min(
+            calc(100vw / 900px),
+            calc(var(--viewport-height) / 1050px)
+        );
+
         --responsive-background-position: 0.65;
     }
 
@@ -150,7 +146,7 @@
     }
 }
 
-@media (max-height: 599px) and (max-width: 1366px) and (orientation: landscape) {
+@media (height < 600px) and (orientation: landscape) {
     :root {
         --responsive-menu-scale: min(
             calc(100vw / 1500px),
@@ -172,9 +168,13 @@
     }
 }
 
-@media (min-width: 600px) and (max-width: 1366px) and (orientation: portrait) {
+@media (min-width: 600px) and (orientation: portrait) {
     :root {
-        --responsive-menu-scale: calc(100vw / 1100px);
+        --responsive-menu-scale: min(
+            calc(100vw / 1100px),
+            calc(var(--viewport-height) / 900px)
+        );
+
         --responsive-background-position: 0.4;
     }
 
@@ -184,7 +184,7 @@
     }
 }
 
-@media (min-width: 600px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
+@media (min-width: 600px) and (max-width: 1440px) and (min-height: 600px) and (orientation: landscape) and (max-aspect-ratio: 17/10) {
     :root {
         --responsive-menu-scale: min(
             calc(100vw / 1600px),
@@ -203,8 +203,43 @@
         --responsive-side-text-scale: calc(
             (100vh / 1080px) * 0.75
         );
-
         --responsive-side-text-x: 0px;
         --responsive-side-text-y: -130px;
+    }
+}
+
+@media (min-height: 600px) and (orientation: landscape) {
+
+    @media (width > 1440px),
+           (aspect-ratio > 17/10) {
+
+        .menu {
+            --menu-desktop-scale: min(1, var(--viewport-fit-scale));
+
+            left: 50%;
+            top: 50%;
+            scale: none;
+            transform: translate(-50%, -50%)
+                scale(var(--menu-desktop-scale));
+            transform-origin: center;
+        }
+
+        @media (min-aspect-ratio: 16/9) {
+            .menu {
+                --menu-desktop-scale: min(
+                    1,
+                    var(--viewport-cover-scale),
+                    calc(var(--viewport-fit-scale) * 1.35)
+                );
+            }
+        }
+
+        #side-text-top,
+        #side-text {
+            zoom: calc(
+                var(--viewport-fit-scale) *
+                var(--side-text-size-adjustment, 1)
+            );
+        }
     }
 }

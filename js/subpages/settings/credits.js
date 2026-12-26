@@ -1,5 +1,9 @@
 window.SettingsCredits = (() => {
     const CLOSE_DELAY = 350;
+    const DESIGN_WIDTH = 1130;
+    const DESIGN_HEIGHT = 693;
+    const VIEWPORT_MARGIN = 24;
+    const MIN_SCALE = 0.1;
 
     let popup = null;
     let previousFocus = null;
@@ -23,13 +27,28 @@ window.SettingsCredits = (() => {
             return;
         }
 
-        const width = Math.max(0, window.innerWidth - 48);
-        const height = Math.max(0, window.innerHeight - 48);
-        const scale = Math.min(1, width / 1100, height / 353);
+        const availableWidth = Math.max(
+            0, window.innerWidth - VIEWPORT_MARGIN
+        );
+
+        const availableHeight = Math.max(
+            0, window.innerHeight - VIEWPORT_MARGIN
+        );
+
+        const baseScale = parseFloat(
+            window.getComputedStyle(popup.overlay)
+                .getPropertyValue("--settings-credits-scale")
+        ) || 1;
+
+        const scale = Math.min(
+            1,
+            availableWidth / (DESIGN_WIDTH * baseScale),
+            availableHeight / (DESIGN_HEIGHT * baseScale)
+        );
 
         popup.overlay.style.setProperty(
             "--settings-credits-responsive-scale",
-            Math.max(0.1, scale)
+            Math.max(MIN_SCALE, scale)
         );
     }
 
@@ -80,14 +99,19 @@ window.SettingsCredits = (() => {
         }
 
         popup.overlay.classList.remove("is-open");
-        popup.overlay.setAttribute("aria-hidden", "true");
 
-        if (previousFocus?.isConnected) {
+        if (previousFocus?.isConnected &&
+            !popup.overlay.contains(previousFocus)) {
             previousFocus.focus({ preventScroll: true });
         }
 
-        previousFocus = null;
+        if (popup.overlay.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
 
+        popup.overlay.setAttribute("aria-hidden", "true");
+
+        previousFocus = null;
         clearCloseTimer();
 
         if (immediate) {

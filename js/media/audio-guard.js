@@ -22,17 +22,50 @@ window.PortfolioAudioGuard = (() => {
             PortfolioAudioSource.assignPreparedSource(this, path);
         }
 
-        activeAudio.add(this);
+        track(this);
 
         try {
             const playback = playNative(this, args);
 
-            playback?.catch(() => activeAudio.delete(this));
+            playback?.catch(() => {
+                if (isInactive(this)) {
+                    untrack(this);
+                }
+            });
 
             return playback;
         } catch (error) {
-            activeAudio.delete(this);
+            untrack(this);
             throw error;
+        }
+    }
+
+    function isInactive(audio) {
+        return audio.paused || audio.ended || Boolean(audio.error);
+    }
+
+    function track(audio) {
+        if (activeAudio.has(audio)) return;
+
+        activeAudio.add(audio);
+        audio.addEventListener("pause", handleAudioStop);
+        audio.addEventListener("ended", handleAudioStop);
+        audio.addEventListener("error", handleAudioStop);
+    }
+
+    function untrack(audio) {
+        if (!activeAudio.delete(audio)) return;
+
+        audio.removeEventListener("pause", handleAudioStop);
+        audio.removeEventListener("ended", handleAudioStop);
+        audio.removeEventListener("error", handleAudioStop);
+    }
+
+    function handleAudioStop(event) {
+        const audio = event.target;
+
+        if (isInactive(audio)) {
+            untrack(audio);
         }
     }
 
@@ -46,16 +79,16 @@ window.PortfolioAudioGuard = (() => {
             return;
         }
 
-        activeAudio.add(audio);
-    }
-
-    function untrackAudio(event) {
-        activeAudio.delete(event.target);
+        if (!isInactive(audio)) {
+            track(audio);
+        }
     }
 
     function stopAll() {
-        activeAudio.forEach(audio => audio.pause());
-        activeAudio.clear();
+        activeAudio.forEach(audio => {
+            audio.pause();
+            untrack(audio);
+        });
 
         document.querySelectorAll("audio").forEach(audio => audio.pause());
     }
@@ -68,8 +101,6 @@ window.PortfolioAudioGuard = (() => {
         HTMLMediaElement.prototype.play = guardedPlay;
 
         document.addEventListener("play", trackAudio, true);
-        document.addEventListener("pause", untrackAudio, true);
-        document.addEventListener("ended", untrackAudio, true);
     }
 
     return {

@@ -1,0 +1,49 @@
+:root {
+    --viewport-width: 100vw;
+    --viewport-height: 100vh;
+    --viewport-fit-scale: 1;
+    --viewport-cover-scale: 1;
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --viewport-height: 100dvh;
+    }
+}
+
+body,
+#start-screen,
+#intro,
+#main-menu,
+#page-container .portfolio-page {
+    width: 100%;
+    height: var(--viewport-height);
+}
+
+@media (max-width: 1440px) and (orientation: portrait),
+       (max-height: 599px) and (orientation: landscape),
+       (max-width: 1440px) and (any-pointer: coarse) {
+
+    html,
+    body {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    #start-screen,
+    #intro,
+    #main-menu,
+    #page-container .portfolio-page {
+        overflow: hidden;
+        overflow: clip;
+    }
+
+    #page-container .portfolio-page {
+        position: fixed;
+        inset: 0;
+    }
+
+    #page-container .portfolio-page > .back-button {
+        position: absolute;
+    }
+}

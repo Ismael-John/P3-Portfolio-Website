@@ -2,6 +2,7 @@ window.PortfolioSocialVisibility = (() => {
     const visibility = PortfolioVisibility;
 
     let observer = null;
+    let observedRoot = null;
     let visibilityFrame = null;
     let pageShowHandler = null;
 
@@ -24,14 +25,46 @@ window.PortfolioSocialVisibility = (() => {
             visibilityFrame = null;
 
             initialize();
+            observePage();
             checkVisibility();
         });
+    }
+
+    function observePage() {
+        const root = document.getElementById("page-social") ||
+            document.getElementById("page-container") ||
+            document.body;
+
+        if (root === observedRoot) {
+            return;
+        }
+
+        observer.disconnect();
+        observedRoot = root;
+
+        let element = root;
+
+        while (element instanceof Element) {
+            observer.observe(element, {
+                childList: true,
+                attributes: true,
+                attributeFilter: [
+                    "class",
+                    "style",
+                    "hidden",
+                    "aria-hidden"
+                ]
+            });
+
+            element = element.parentElement;
+        }
     }
 
     function stopWatching() {
         if (observer) {
             observer.disconnect();
             observer = null;
+            observedRoot = null;
         }
 
         if (pageShowHandler) {
@@ -57,17 +90,7 @@ window.PortfolioSocialVisibility = (() => {
 
         observer = new MutationObserver(pageShowHandler);
 
-        observer.observe(document.documentElement, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: [
-                "class",
-                "style",
-                "hidden",
-                "aria-hidden"
-            ]
-        });
+        observePage();
 
         window.addEventListener("pageshow", pageShowHandler);
     }

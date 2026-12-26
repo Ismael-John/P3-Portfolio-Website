@@ -46,19 +46,50 @@ window.PortfolioStartupIntro = (() => {
             visible ? "block" : "none";
     }
 
+    function releaseIntroVideo() {
+        const url = introVideo.getAttribute("src");
+
+        if (!url) {
+            return;
+        }
+
+        introVideo.removeEventListener("ended", switchToMain);
+        introVideo.pause();
+        introVideo.preload = "none";
+        introVideo.removeAttribute("src");
+        introVideo.load();
+
+        PortfolioAssetPreloader.releaseMediaURL(url);
+    }
+
     function switchToMain() {
+        if (getComputedStyle(intro).display === "none") {
+            return;
+        }
+
         intro.style.display = "none";
         mainMenu.style.display = "block";
 
         mainVideo.currentTime = 0;
-        mainVideo.play().catch(console.warn);
+
+        if (!document.querySelector(".menu").classList.contains("animations-paused")) {
+            mainVideo.play().catch(console.warn);
+        }
+
+        releaseIntroVideo();
+    }
+
+    function finishHiddenIntro() {
+        if (getComputedStyle(intro).display === "none") {
+            return;
+        }
+
+        switchToMain();
     }
 
     function skipIntro() {
         clearTimeout(soundTimer);
         clearTimeout(menuTimer);
-
-        introVideo.pause();
 
         if (introSound) {
             introSound.pause();
@@ -70,6 +101,7 @@ window.PortfolioStartupIntro = (() => {
         PortfolioMenuVisibility.enable();
         PortfolioHologram.show();
         PortfolioReducedMotion.refreshVideos();
+        releaseIntroVideo();
 
         finishIntroSound();
     }
@@ -122,6 +154,7 @@ window.PortfolioStartupIntro = (() => {
         initialize,
         start,
         skipIntro,
+        finishHiddenIntro,
         isIntroSoundFinished
     };
 })();

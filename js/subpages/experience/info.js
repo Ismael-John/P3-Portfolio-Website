@@ -93,11 +93,17 @@ window.ExperienceInfo = (() => {
         const wasOpen = overlay.classList.contains("is-open");
 
         overlay.classList.remove("is-open");
-        overlay.setAttribute("aria-hidden", "true");
 
-        if (wasOpen && previousFocus?.isConnected) {
+        if (wasOpen && previousFocus?.isConnected &&
+            !overlay.contains(previousFocus)) {
             previousFocus.focus({ preventScroll: true });
         }
+
+        if (overlay.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+
+        overlay.setAttribute("aria-hidden", "true");
 
         previousFocus = null;
         clearCloseTimer();

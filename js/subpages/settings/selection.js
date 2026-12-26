@@ -5,32 +5,51 @@ window.PortfolioSettingsSelection = (() => {
     const state = window.PortfolioSettingsState;
 
     function selectSetting(settingName) {
-        const selectedRow = elements.getRow(settingName);
+        const rows = elements.getRows();
+        const selectedRow = rows.find(row =>
+            row.dataset.setting === settingName
+        );
 
         if (!selectedRow) return;
 
         state.setSelectedSetting(settingName);
 
-        elements.getRows().forEach(row => {
+        rows.forEach(row => {
             const selected = row === selectedRow;
+            const value = String(selected);
 
             row.classList.toggle("selected", selected);
-            row.dataset.selected = String(selected);
+
+            if (row.dataset.selected !== value) {
+                row.dataset.selected = value;
+            }
         });
 
         const info = elements.getInfoElement();
 
         if (info) {
-            info.textContent = language.translate(
+            const text = language.translate(
                 selectedRow.dataset.info || ""
             );
+
+            if (info.textContent !== text) {
+                info.textContent = text;
+            }
         }
     }
 
     function setOptionActive(option, active) {
+        const value = String(active);
+
         option.classList.toggle("active", active);
-        option.dataset.optionActive = String(active);
-        option.setAttribute("aria-pressed", String(active));
+
+        if (option.dataset.optionActive !== value) {
+            option.dataset.optionActive = value;
+        }
+
+        if (option.getAttribute("aria-pressed") !== value) {
+            option.setAttribute("aria-pressed", value);
+        }
     }
 
     function updateOptionHighlights() {

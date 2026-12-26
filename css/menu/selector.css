@@ -14,6 +14,12 @@
     will-change: transform;
 }
 
+.menu.animations-paused .selector-pink,
+.menu.animations-paused .selector-mask-pulse {
+    animation-play-state: paused;
+    will-change: auto;
+}
+
 .selector-pink {
     fill: var(--menu-selector-color);
     transform-origin: 52px 10px;

@@ -16,6 +16,7 @@ window.PortfolioStartupLoading = (() => {
     let assetsReady = false;
     let loadingFailed = false;
     let readyCallback;
+    let unsubscribeProgress = null;
 
     let contextIndex = 0;
     let contextTimer = null;
@@ -133,7 +134,6 @@ window.PortfolioStartupLoading = (() => {
         setRetryAvailable(false);
 
         assetsReady = true;
-
         updateProgress(100, status);
 
         startButton.disabled = false;
@@ -141,6 +141,12 @@ window.PortfolioStartupLoading = (() => {
         if (readyCallback) {
             readyCallback();
         }
+
+        unsubscribeProgress?.();
+        unsubscribeProgress = null;
+
+        loadingPercentage?.removeEventListener("click", retryLoading);
+        loadingPercentage?.removeEventListener("keydown", handleRetryKey);
     }
 
     async function retryLoading() {
@@ -157,11 +163,9 @@ window.PortfolioStartupLoading = (() => {
 
         try {
             const status = await PortfolioAssetPreloader.retry();
-
             finishLoading(status);
         } catch (error) {
             console.error("Asset retry failed:", error);
-
             showFailure(window.PortfolioAssetPreloader?.getStatus());
         }
     }
@@ -215,7 +219,7 @@ window.PortfolioStartupLoading = (() => {
             return;
         }
 
-        PortfolioAssetPreloader.onProgress(updateProgress);
+        unsubscribeProgress = PortfolioAssetPreloader.onProgress(updateProgress);
 
         PortfolioAssetPreloader.start()
             .then(finishLoading)

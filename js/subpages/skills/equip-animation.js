@@ -1,5 +1,10 @@
 window.PortfolioSkillsEquipAnimation = (() => {
     function play(root, index) {
+        if (document.documentElement.classList.contains("reduced-motion") ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
         const page = PortfolioSkillsUtils.getPage();
 
         if (!page || !root) {
@@ -14,13 +19,8 @@ window.PortfolioSkillsEquipAnimation = (() => {
             return;
         }
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return;
-        }
-
         const icon = tab.querySelector(".skills-tab-icon");
         const origin = icon || tab;
-
         const originRect = origin.getBoundingClientRect();
         const pageRect = page.getBoundingClientRect();
         const style = getComputedStyle(tab);
@@ -48,10 +48,8 @@ window.PortfolioSkillsEquipAnimation = (() => {
         });
 
         const burst = document.createElement("div");
-
         burst.className = "skills-equip-burst";
         burst.setAttribute("aria-hidden", "true");
-
         burst.style.setProperty(
             "--skills-burst-origin-x",
             (originX + offsetX) + "px"
@@ -66,7 +64,6 @@ window.PortfolioSkillsEquipAnimation = (() => {
 
         facets.forEach(name => {
             const facet = document.createElement("span");
-
             facet.className =
                 "skills-equip-facet skills-equip-facet-" + name;
 
