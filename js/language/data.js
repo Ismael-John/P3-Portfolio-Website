@@ -181,17 +181,17 @@ window.PortfolioLanguageData = {
     "Turn website sound effects on or off.":
         "Schakel de geluidseffecten van de website in of uit.",
 
-    "Adjust the amount of animation used throughout the website.":
-        "Pas de hoeveelheid animaties op de website aan.",
+    "Choose how much movement you want on the website.":
+        "Kies hoeveel beweging je op de website wilt.",
 
-    "Full: freeze videos and reduce animations.":
-        "Volledig: zet video's stil en beperk animaties.",
+    "Full: Still backgrounds and simple transitions.":
+        "Volledig: stilstaande achtergronden en eenvoudige overgangen.",
 
-    "Partial: only videos move.":
-        "Deels: alleen video's bewegen.",
+    "Partial: Moving backgrounds and simple transitions.":
+        "Deels: bewegende achtergronden en eenvoudige overgangen.",
 
-    "Off: normal animations.":
-        "Uit: normale animaties.",
+    "Off: All animations and effects enabled.":
+        "Uit: alle animaties en effecten ingeschakeld.",
 
     "Download a PDF copy of this website.":
         "Download een PDF-versie van deze website.",
