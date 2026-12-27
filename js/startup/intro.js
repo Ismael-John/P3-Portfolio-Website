@@ -51,16 +51,17 @@ window.PortfolioStartupIntro = (() => {
             return;
         }
 
-        intro.style.display = "none";
         mainMenu.style.display = "block";
 
-        mainVideo.currentTime = 0;
-
-        if (document.querySelector(".menu").classList.contains("animations-paused")) {
-            return;
+        if (mainVideo.currentTime !== 0) {
+            mainVideo.currentTime = 0;
         }
 
-        mainVideo.play().catch(console.warn);
+        if (!document.querySelector(".menu").classList.contains("animations-paused")) {
+            mainVideo.play().catch(console.warn);
+        }
+
+        intro.style.display = "none";
     }
 
     function finishHiddenIntro() {
@@ -93,9 +94,8 @@ window.PortfolioStartupIntro = (() => {
     }
 
     function beginIntro() {
-        startScreen.style.display = "none";
-
         if (PortfolioReducedMotionPreference.isEnabled()) {
+            startScreen.style.display = "none";
             skipIntro();
             return;
         }
@@ -106,8 +106,12 @@ window.PortfolioStartupIntro = (() => {
 
         PortfolioHologram.scheduleAppearance();
 
-        introVideo.currentTime = 0;
+        if (introVideo.currentTime !== 0) {
+            introVideo.currentTime = 0;
+        }
+
         introVideo.play().catch(console.warn);
+        startScreen.style.display = "none";
 
         soundTimer = setTimeout(playIntroSound, INTRO_SOUND_DELAY);
 
@@ -123,7 +127,13 @@ window.PortfolioStartupIntro = (() => {
             startScreen, "--startup-exit-duration", 550
         );
 
+        if (!PortfolioReducedMotionPreference.isEnabled()) {
+            mainMenu.style.display = "block";
+            intro.style.display = "flex";
+        }
+
         startScreen.classList.add("startup-exiting");
+
         setTimeout(beginIntro, duration);
     }
 

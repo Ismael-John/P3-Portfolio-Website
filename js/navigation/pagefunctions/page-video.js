@@ -31,6 +31,18 @@ window.PortfolioPageVideo = (() => {
         }
     }
 
+    function pauseMenuForTransition() {
+        if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+            return;
+        }
+
+        const mainVideo = document.getElementById("background-video");
+
+        if (mainVideo && !mainVideo.paused) {
+            mainVideo.pause();
+        }
+    }
+
     function prepare(page, onReady) {
         const video = get(page);
 
@@ -40,6 +52,8 @@ window.PortfolioPageVideo = (() => {
             if (PortfolioReducedMotionPreference.isEnabled()) {
                 PortfolioReducedMotionVideoFrames.prepare(video);
             } else {
+                pauseMenuForTransition();
+
                 const playPromise = video.play();
 
                 if (playPromise && typeof playPromise.catch === "function") {
