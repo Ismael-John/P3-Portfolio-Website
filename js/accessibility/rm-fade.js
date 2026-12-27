@@ -1,10 +1,21 @@
-
 window.PortfolioReducedMotionFade = (() => {
     function fullScreen(page) {
-        page.style.clipPath = "none";
-        page.style.webkitClipPath = "none";
-        page.style.mask = "none";
-        page.style.webkitMask = "none";
+        const previousX = parseFloat(page.style.getPropertyValue("--forward-x"));
+        const previousY = parseFloat(page.style.getPropertyValue("--forward-y"));
+
+        const centerX = Number.isFinite(previousX)
+            ? previousX
+            : window.innerWidth / 2;
+
+        const centerY = Number.isFinite(previousY)
+            ? previousY
+            : window.innerHeight / 2;
+
+        const radius = PortfolioTransitionUtils.getRequiredRadius(centerX, centerY);
+
+        page.style.setProperty("--forward-x", centerX + "px");
+        page.style.setProperty("--forward-y", centerY + "px");
+        page.style.setProperty("--forward-radius", radius + "px");
     }
 
     function clear(page) {
