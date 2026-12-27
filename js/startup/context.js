@@ -3,7 +3,7 @@
 
     const contextMessages = [
         "Change language in Site Settings.",
-        "If you experience performance issues, enable Reduced Motion in Site Settings.",
+        "Enable reduced motion when experiencing performance issues.",
         "Optimized for both portrait and landscape mobile orientations.",
         "For the best experience, visit on desktop."
     ];
