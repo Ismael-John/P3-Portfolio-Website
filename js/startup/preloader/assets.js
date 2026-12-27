@@ -98,16 +98,6 @@ window.PortfolioPreloaderAssets = (() => {
         return path ? media.get(normalize(path)) || null : null;
     }
 
-    function releaseMediaURL(url) {
-        for (const [key, cachedURL] of media) {
-            if (cachedURL === url) {
-                URL.revokeObjectURL(cachedURL);
-                media.delete(key);
-                return;
-            }
-        }
-    }
-
     async function prepareImage(path) {
         const key = normalize(path);
 
@@ -172,7 +162,6 @@ window.PortfolioPreloaderAssets = (() => {
 
             function cleanup() {
                 clearTimeout(timer);
-
                 events.forEach(event => {
                     element.removeEventListener(event, check);
                 });
@@ -206,7 +195,6 @@ window.PortfolioPreloaderAssets = (() => {
             });
 
             element.addEventListener("error", handleError);
-
             check();
         });
     }
@@ -251,7 +239,6 @@ window.PortfolioPreloaderAssets = (() => {
         prepareFonts,
         downloadMedia,
         getMediaURL,
-        releaseMediaURL,
         prepareImage,
         waitForMedia,
         getVideoPath,

@@ -46,22 +46,6 @@ window.PortfolioStartupIntro = (() => {
             visible ? "block" : "none";
     }
 
-    function releaseIntroVideo() {
-        const url = introVideo.getAttribute("src");
-
-        if (!url) {
-            return;
-        }
-
-        introVideo.removeEventListener("ended", switchToMain);
-        introVideo.pause();
-        introVideo.preload = "none";
-        introVideo.removeAttribute("src");
-        introVideo.load();
-
-        PortfolioAssetPreloader.releaseMediaURL(url);
-    }
-
     function switchToMain() {
         if (getComputedStyle(intro).display === "none") {
             return;
@@ -72,11 +56,11 @@ window.PortfolioStartupIntro = (() => {
 
         mainVideo.currentTime = 0;
 
-        if (!document.querySelector(".menu").classList.contains("animations-paused")) {
-            mainVideo.play().catch(console.warn);
+        if (document.querySelector(".menu").classList.contains("animations-paused")) {
+            return;
         }
 
-        releaseIntroVideo();
+        mainVideo.play().catch(console.warn);
     }
 
     function finishHiddenIntro() {
@@ -84,12 +68,15 @@ window.PortfolioStartupIntro = (() => {
             return;
         }
 
+        introVideo.pause();
         switchToMain();
     }
 
     function skipIntro() {
         clearTimeout(soundTimer);
         clearTimeout(menuTimer);
+
+        introVideo.pause();
 
         if (introSound) {
             introSound.pause();
@@ -101,7 +88,6 @@ window.PortfolioStartupIntro = (() => {
         PortfolioMenuVisibility.enable();
         PortfolioHologram.show();
         PortfolioReducedMotion.refreshVideos();
-        releaseIntroVideo();
 
         finishIntroSound();
     }
