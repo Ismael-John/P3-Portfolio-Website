@@ -32,7 +32,6 @@
 
     border: var(--settings-info-badge-border-width) solid var(--settings-cyan);
     border-radius: var(--settings-info-badge-radius);
-
     color: var(--settings-cyan);
     background: transparent;
 
@@ -52,12 +51,10 @@
     position: relative;
     display: block;
     color: var(--settings-cyan);
-
     font-size: var(--settings-info-font-size);
     font-weight: var(--settings-info-font-weight);
     line-height: var(--settings-info-line-height);
-
-    white-space: normal;
+    white-space: pre-line;
     max-width: var(--settings-info-text-max-width);
 
     transform: translate(

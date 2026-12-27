@@ -26,7 +26,8 @@
         }
 
         return Boolean(video.closest(
-            ".portfolio-page.opened, .portfolio-page.forward-reveal"
+            ".portfolio-page.opened, .portfolio-page.forward-reveal, " +
+            ".portfolio-page.active.reduced-motion-page-fade:not(.reduced-motion-page-leave)"
         ));
     }
 

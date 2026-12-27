@@ -27,7 +27,7 @@
     pointer-events: auto;
 }
 
-html[data-reduced-motion="partial"] body *:not(#start-screen, #start-screen *),
+html[data-reduced-motion="partial"] body *:not(#start-screen, #start-screen *, .portfolio-page.reduced-motion-page-fade),
 html[data-reduced-motion="partial"] body *:not(#start-screen, #start-screen *)::before,
 html[data-reduced-motion="partial"] body *:not(#start-screen, #start-screen *)::after {
     animation: none !important;

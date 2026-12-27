@@ -166,7 +166,7 @@ window.PortfolioLanguageData = {
 
     "On": "Aan",
     "Full": "Volledig",
-    "Partial": "Animatie",
+    "Partial": "Deels",
     "Off": "Uit",
     "Download": "Downloaden",
     "View": "Bekijken",
@@ -184,8 +184,14 @@ window.PortfolioLanguageData = {
     "Adjust the amount of animation used throughout the website.":
         "Pas de hoeveelheid animaties op de website aan.",
 
-    "Full: freeze videos and reduce animations. Partial: only videos move. Off: normal animations.":
-        "Volledig: zet video's stil en beperk animaties. Deels: alleen video's bewegen. Uit: normale animaties.",
+    "Full: freeze videos and reduce animations.":
+        "Volledig: zet video's stil en beperk animaties.",
+
+    "Partial: only videos move.":
+        "Deels: alleen video's bewegen.",
+
+    "Off: normal animations.":
+        "Uit: normale animaties.",
 
     "Download a PDF copy of this website.":
         "Download een PDF-versie van deze website.",
