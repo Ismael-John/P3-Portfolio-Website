@@ -4,7 +4,7 @@
     top: 0;
 
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--settings-info-gap);
 
     min-height: var(--settings-info-min-height);
@@ -32,6 +32,7 @@
 
     border: var(--settings-info-badge-border-width) solid var(--settings-cyan);
     border-radius: var(--settings-info-badge-radius);
+
     color: var(--settings-cyan);
     background: transparent;
 
@@ -41,7 +42,12 @@
 
     transform: translate(
         var(--settings-info-badge-x),
-        var(--settings-info-badge-y)
+        calc(
+            (var(--settings-info-font-size) * var(--settings-info-line-height) -
+            var(--settings-info-badge-height)) / 2 +
+            var(--settings-info-text-y) +
+            var(--settings-info-badge-y)
+        )
     );
 
     z-index: var(--settings-info-badge-z);
@@ -51,9 +57,11 @@
     position: relative;
     display: block;
     color: var(--settings-cyan);
+
     font-size: var(--settings-info-font-size);
     font-weight: var(--settings-info-font-weight);
     line-height: var(--settings-info-line-height);
+
     white-space: pre-line;
     max-width: var(--settings-info-text-max-width);
 
