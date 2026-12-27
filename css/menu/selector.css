@@ -10,6 +10,10 @@
 .selector-pink,
 .selector-mask-pulse {
     transform-box: fill-box;
+}
+
+.menu-button.selected .selector-pink,
+.menu-button.selected .selector-mask-pulse {
     animation: selectorPulse var(--menu-selector-pulse-duration) ease-in-out infinite alternate;
     will-change: transform;
 }
@@ -18,6 +22,14 @@
 .menu.animations-paused .selector-mask-pulse {
     animation-play-state: paused;
     will-change: auto;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .menu.navigation-locked .selector-pink,
+    .menu.navigation-locked .selector-mask-pulse {
+        animation-play-state: paused;
+        will-change: auto;
+    }
 }
 
 .selector-pink {

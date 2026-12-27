@@ -8,13 +8,12 @@ window.PortfolioMenuSelection = (() => {
     }
 
     function select(button) {
+        if (isSelected(button)) {
+            return;
+        }
+
         clearSelection();
-
-        button.classList.add("selected", "hovered");
-
-        void button.offsetWidth;
-
-        button.classList.add("selector-pop");
+        button.classList.add("selected", "hovered", "selector-pop");
     }
 
     function isSelected(button) {
