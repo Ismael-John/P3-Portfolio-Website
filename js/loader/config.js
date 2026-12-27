@@ -9,6 +9,7 @@ window.PortfolioLoaderConfig = (() => {
     ];
 
     const preloaderScripts = [
+        "js/startup/context.js",
         "js/common/viewport.js",
         "js/startup/preloader/config.js",
         "js/startup/preloader/progress.js",

@@ -1,68 +1,13 @@
 window.PortfolioStartupLoading = (() => {
-    const CONTEXT_INTERVAL = 3000;
-
-    const contextMessages = [
-        "Change language in Site Settings.",
-        "Optimized for both portrait and landscape mobile orientations.",
-        "For the best experience, visit on desktop."
-    ];
-
     let startButton;
     let assetLoader;
     let loadingPercentage;
-    let contextMessage;
 
     let initialized = false;
     let assetsReady = false;
     let loadingFailed = false;
     let readyCallback;
     let unsubscribeProgress = null;
-
-    let contextIndex = 0;
-    let contextTimer = null;
-    let fadeTimer = null;
-
-    function stopContextMessages() {
-        clearInterval(contextTimer);
-        clearTimeout(fadeTimer);
-
-        contextTimer = null;
-        fadeTimer = null;
-
-        contextMessage?.classList.remove("is-fading");
-    }
-
-    function rotateContextMessage() {
-        const fadeDuration = parseFloat(
-            getComputedStyle(contextMessage)
-                .getPropertyValue("--context-transition-duration")
-        ) || 0;
-
-        contextMessage.classList.add("is-fading");
-
-        fadeTimer = setTimeout(() => {
-            contextIndex = (contextIndex + 1) % contextMessages.length;
-            contextMessage.textContent = contextMessages[contextIndex];
-            contextMessage.classList.remove("is-fading");
-
-            fadeTimer = null;
-        }, fadeDuration);
-    }
-
-    function startContextMessages() {
-        if (!contextMessage || contextTimer !== null) {
-            return;
-        }
-
-        contextIndex = 0;
-        contextMessage.textContent = contextMessages[contextIndex];
-        contextMessage.removeAttribute("aria-hidden");
-
-        contextTimer = setInterval(
-            rotateContextMessage,
-            CONTEXT_INTERVAL
-        );
-    }
 
     function updateProgress(percentage, status = null) {
         const progress = Math.max(0, Math.min(100, Math.floor(percentage)));
@@ -84,11 +29,9 @@ window.PortfolioStartupLoading = (() => {
 
         if (loadingFailed) {
             const count = status?.failed ?? 0;
-
             loadingPercentage.textContent = count > 0
                 ? "Loading failed (" + count + ") — click to retry"
                 : "Loading failed — click to retry";
-
             return;
         }
 
@@ -132,7 +75,6 @@ window.PortfolioStartupLoading = (() => {
         }
 
         setRetryAvailable(false);
-
         assetsReady = true;
         updateProgress(100, status);
 
@@ -155,10 +97,8 @@ window.PortfolioStartupLoading = (() => {
         }
 
         setRetryAvailable(false);
-
         assetsReady = false;
         startButton.disabled = true;
-
         updateProgress(0);
 
         try {
@@ -187,7 +127,6 @@ window.PortfolioStartupLoading = (() => {
         startButton = document.getElementById("startup-evoker-button");
         assetLoader = document.getElementById("startup-asset-loader");
         loadingPercentage = document.getElementById("startup-loading-percentage");
-        contextMessage = document.getElementById("startup-context-message");
 
         readyCallback = onReady;
         assetsReady = false;
@@ -199,9 +138,6 @@ window.PortfolioStartupLoading = (() => {
             loadingPercentage.addEventListener("keydown", handleRetryKey);
         }
 
-        startButton.addEventListener("click", stopContextMessages, { once: true });
-
-        startContextMessages();
         updateProgress(0);
 
         if (!window.PortfolioAssetPreloader) {
