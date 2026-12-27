@@ -25,8 +25,13 @@ window.PortfolioAssetPreloader = (() => {
             throw new Error("Audio preparation unavailable");
         }
 
+        if (typeof window.PortfolioStartupIntro?.prepare !== "function") {
+            throw new Error("Intro preparation unavailable");
+        }
+
         await PortfolioAudio.prepareStartup();
         await document.fonts.ready;
+        await PortfolioStartupIntro.prepare();
 
         await new Promise(resolve => {
             requestAnimationFrame(() => {

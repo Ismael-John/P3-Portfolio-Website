@@ -120,17 +120,39 @@ window.PortfolioStartupIntro = (() => {
         }, MENU_SHOW_DELAY);
     }
 
+    async function prepare() {
+        mainMenu.style.display = "block";
+
+        await PortfolioAssetPreloader.waitForMedia(
+            mainVideo,
+            "Main menu video"
+        );
+
+        await new Promise(resolve => {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(resolve);
+            });
+        });
+
+        if (PortfolioReducedMotionPreference.isEnabled()) {
+            intro.style.display = "none";
+            return;
+        }
+
+        intro.style.display = "flex";
+
+        await PortfolioAssetPreloader.waitForMedia(
+            introVideo,
+            "Intro video"
+        );
+    }
+
     function start() {
         PortfolioAudio.play("weaponPull");
 
         const duration = PortfolioStartupUtils.readMilliseconds(
             startScreen, "--startup-exit-duration", 550
         );
-
-        if (!PortfolioReducedMotionPreference.isEnabled()) {
-            mainMenu.style.display = "block";
-            intro.style.display = "flex";
-        }
 
         startScreen.classList.add("startup-exiting");
 
@@ -147,6 +169,7 @@ window.PortfolioStartupIntro = (() => {
 
     return {
         initialize,
+        prepare,
         start,
         skipIntro,
         finishHiddenIntro,
