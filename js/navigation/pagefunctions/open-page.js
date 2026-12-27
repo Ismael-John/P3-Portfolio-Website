@@ -15,8 +15,6 @@ window.PortfolioOpenPage = (() => {
         PortfolioPageState.setCurrentPage(page);
         PortfolioPageCleanup.resetOthers(page);
 
-        PortfolioMenuVisibility.pauseForForwardTransition();
-
         PortfolioPageVideo.prepare(page, () => {
             PortfolioForwardTransition.run(page, hitbox, () => {
                 PortfolioMenu.hide();

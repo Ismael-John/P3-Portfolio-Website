@@ -30,8 +30,6 @@ window.PortfolioRestorePage = (() => {
         PortfolioPageCleanup.resetAllExcept(page);
         PortfolioPageState.setCurrentPage(page);
 
-        PortfolioMenuVisibility.pauseForForwardTransition();
-
         PortfolioPageVideo.prepare(page, () => {
             PortfolioAudio.play("click");
 
