@@ -23,9 +23,7 @@ window.PortfolioSettingsOptions = (() => {
         } else if (settingName === "audio") {
             state.updateAudioSetting(nextValue);
         } else if (settingName === "motion") {
-            PortfolioReducedMotion.setEnabled(
-                language.normalizeValue(nextValue) === "ON"
-            );
+            PortfolioReducedMotion.setMode(nextValue);
         }
     }
 
@@ -41,7 +39,6 @@ window.PortfolioSettingsOptions = (() => {
         }
 
         const normalizedValue = language.normalizeValue(value);
-
         const matchingOption = elements.getOptions(row).find(option =>
             language.normalizeValue(language.getOptionValue(option)) ===
             normalizedValue
@@ -53,10 +50,8 @@ window.PortfolioSettingsOptions = (() => {
 
         const nextValue = language.getOptionValue(matchingOption);
         const previousValue = state.getValue(settingName);
-
         const changed =
-            language.normalizeValue(previousValue) !==
-            language.normalizeValue(nextValue);
+            language.normalizeValue(previousValue) !== normalizedValue;
 
         if (changed) {
             applyValue(settingName, matchingOption, nextValue);

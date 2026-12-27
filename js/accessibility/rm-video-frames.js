@@ -56,7 +56,7 @@ window.PortfolioReducedMotionVideoFrames = (() => {
     }
 
     function prepare(video) {
-        if (!preference.isEnabled() || !videos.contains(video)) {
+        if (!preference.shouldFreezeVideos() || !videos.contains(video)) {
             return;
         }
 

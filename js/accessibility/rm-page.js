@@ -14,6 +14,15 @@ window.PortfolioReducedMotionPage = (() => {
 
         window.PortfolioForwardOverlay?.remove?.();
 
+        if (PortfolioReducedMotionPreference.getMode() === "partial") {
+            fade.clear(page);
+            fade.fullScreen(page);
+            page.classList.add("active", "opened");
+
+            onComplete?.();
+            return;
+        }
+
         fade.prepare(page, CONFIG.forwardDuration, "0");
 
         page.classList.add(
@@ -38,6 +47,14 @@ window.PortfolioReducedMotionPage = (() => {
 
     function backward(page, onComplete) {
         if (!page) {
+            onComplete?.();
+            return;
+        }
+
+        if (PortfolioReducedMotionPreference.getMode() === "partial") {
+            fade.clear(page);
+            PortfolioTransitionReset.reset(page);
+
             onComplete?.();
             return;
         }

@@ -34,6 +34,7 @@ window.PortfolioMenuVisibility = (() => {
 
     function showElements() {
         const menu = PortfolioMenuState.getMenu();
+
         menu.style.display = "flex";
         menu.style.visibility = "visible";
 
@@ -61,8 +62,9 @@ window.PortfolioMenuVisibility = (() => {
         PortfolioHologram.restore();
 
         const intro = document.getElementById("intro");
+
         if (getComputedStyle(intro).display === "none") {
-            if (PortfolioReducedMotionPreference.isEnabled()) {
+            if (PortfolioReducedMotionPreference.shouldFreezeVideos()) {
                 PortfolioReducedMotionVideoFrames.prepare(mainVideo);
             } else {
                 mainVideo.play().catch(console.warn);

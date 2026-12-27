@@ -1,9 +1,14 @@
 window.PortfolioReducedMotionSettings = (() => {
     function initialize() {
-        const enabled = PortfolioReducedMotionPreference.read();
-        const value = enabled ? "On" : "Off";
+        const mode = PortfolioReducedMotionPreference.read();
 
-        PortfolioSettingsState.setValue("motion", value);
+        const values = {
+            full: "Full",
+            partial: "Partial",
+            off: "Off"
+        };
+
+        PortfolioSettingsState.setValue("motion", values[mode]);
         PortfolioSettingsSelection.updateOptionHighlights();
     }
 

@@ -34,7 +34,7 @@
         const videos = Array.from(pausedVideos);
         pausedVideos.clear();
 
-        if (PortfolioReducedMotionPreference.isEnabled()) {
+        if (PortfolioReducedMotionPreference.shouldFreezeVideos()) {
             return;
         }
 

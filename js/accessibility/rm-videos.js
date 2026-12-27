@@ -8,7 +8,7 @@ window.PortfolioReducedMotionVideos = (() => {
     function refresh() {
         videos.refresh();
 
-        if (preference.isEnabled()) {
+        if (preference.shouldFreezeVideos()) {
             for (const video of videos.getAll()) {
                 frames.prepare(video);
             }
@@ -36,7 +36,7 @@ window.PortfolioReducedMotionVideos = (() => {
     }
 
     function shouldPause(video) {
-        return preference.isEnabled() && videos.contains(video);
+        return preference.shouldFreezeVideos() && videos.contains(video);
     }
 
     function handlePlay(event) {
@@ -61,7 +61,6 @@ window.PortfolioReducedMotionVideos = (() => {
         }
 
         initialized = true;
-
         refresh();
 
         document.addEventListener("play", handlePlay, true);

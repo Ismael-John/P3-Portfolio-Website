@@ -26,3 +26,23 @@
 .portfolio-page.opened.reduced-motion-page-fade:not(.reduced-motion-page-leave) {
     pointer-events: auto;
 }
+
+html[data-reduced-motion="partial"] body *:not(#start-screen, #start-screen *),
+html[data-reduced-motion="partial"] body *:not(#start-screen, #start-screen *)::before,
+html[data-reduced-motion="partial"] body *:not(#start-screen, #start-screen *)::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion="partial"] #side-text,
+html[data-reduced-motion="partial"] #side-text-top {
+    opacity: 1;
+    filter: none;
+    margin-top: 0;
+}
+
+html[data-reduced-motion="partial"] .back-button:hover,
+html[data-reduced-motion="partial"] .back-button:active {
+    transform: none !important;
+}

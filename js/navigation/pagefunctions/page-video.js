@@ -49,7 +49,7 @@ window.PortfolioPageVideo = (() => {
         if (video) {
             reset(page);
 
-            if (PortfolioReducedMotionPreference.isEnabled()) {
+            if (PortfolioReducedMotionPreference.shouldFreezeVideos()) {
                 PortfolioReducedMotionVideoFrames.prepare(video);
             } else {
                 pauseMenuForTransition();

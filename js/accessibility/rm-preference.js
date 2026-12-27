@@ -1,36 +1,50 @@
 window.PortfolioReducedMotionPreference = (() => {
     const STORAGE_KEY = "portfolio-reduced-motion";
 
+    function normalizeMode(value) {
+        const mode = String(value ?? "").trim().toLowerCase();
+
+        if (mode === "on" || mode === "full") {
+            return "full";
+        }
+
+        return mode === "partial" ? "partial" : "off";
+    }
+
     function read() {
         try {
-            return localStorage.getItem(STORAGE_KEY) === "on";
+            return normalizeMode(localStorage.getItem(STORAGE_KEY));
         } catch {
-            return false;
+            return "off";
         }
     }
 
-    function save(enabled) {
-        const value = enabled ? "on" : "off";
-
+    function save(mode) {
         try {
-            localStorage.setItem(STORAGE_KEY, value);
+            localStorage.setItem(STORAGE_KEY, normalizeMode(mode));
         } catch (error) {
             console.warn("Could not save reduced motion:", error);
         }
     }
 
-    function isEnabled() {
-        if (window.PortfolioReducedMotion) {
-            return PortfolioReducedMotion.isEnabled();
-        }
+    function getMode() {
+        return window.PortfolioReducedMotion?.getMode() ?? read();
+    }
 
-        return document.documentElement.classList.contains("reduced-motion") ||
-            read();
+    function isEnabled() {
+        return getMode() !== "off";
+    }
+
+    function shouldFreezeVideos() {
+        return getMode() === "full";
     }
 
     return {
+        normalizeMode,
         read,
         save,
-        isEnabled
+        getMode,
+        isEnabled,
+        shouldFreezeVideos
     };
 })();

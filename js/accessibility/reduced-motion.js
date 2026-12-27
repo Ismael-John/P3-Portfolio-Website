@@ -3,44 +3,56 @@ window.PortfolioReducedMotion = (() => {
     const videos = window.PortfolioReducedMotionVideos;
     const settings = window.PortfolioReducedMotionSettings;
 
-    let enabled = preference.read();
+    let mode = preference.read();
+
+    function getMode() {
+        return mode;
+    }
+
+    function isEnabled() {
+        return mode !== "off";
+    }
 
     function updateDocument() {
         const root = document.documentElement;
 
-        root.classList.toggle("reduced-motion", enabled);
-        root.dataset.reducedMotion = enabled ? "on" : "off";
+        root.classList.toggle("reduced-motion", isEnabled());
+        root.dataset.reducedMotion = mode;
     }
 
-    function setEnabled(value) {
-        const nextEnabled = Boolean(value);
+    function setMode(value) {
+        const nextMode = preference.normalizeMode(value);
 
-        if (enabled === nextEnabled) {
+        if (mode === nextMode) {
             return false;
         }
 
-        enabled = nextEnabled;
+        const previousMode = mode;
+        mode = nextMode;
 
-        preference.save(enabled);
+        preference.save(mode);
         updateDocument();
 
-        if (enabled) {
+        if (mode === "full") {
             videos.freezeAll();
-        } else {
+        } else if (previousMode === "full") {
             videos.resume();
         }
 
         document.dispatchEvent(
             new CustomEvent("portfolio:reducedmotionchange", {
-                detail: { enabled }
+                detail: {
+                    enabled: isEnabled(),
+                    mode
+                }
             })
         );
 
         return true;
     }
 
-    function isEnabled() {
-        return enabled;
+    function setEnabled(value) {
+        return setMode(value ? "full" : "off");
     }
 
     function refreshVideos() {
@@ -56,7 +68,9 @@ window.PortfolioReducedMotion = (() => {
     initialize();
 
     return {
+        getMode,
         isEnabled,
+        setMode,
         setEnabled,
         refreshVideos
     };
