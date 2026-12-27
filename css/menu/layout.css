@@ -24,7 +24,7 @@
     transform-origin: 25% center;
     opacity: 0;
     filter: blur(4px);
-    animation: menuButtonFadeDown var(--menu-entry-duration) var(--menu-entry-easing) forwards;
+    animation: menuFadeDown var(--menu-entry-duration) var(--menu-entry-easing) forwards;
     transition: transform var(--menu-hover-duration) var(--menu-hover-easing);
     overflow: visible;
     pointer-events: none;
@@ -57,11 +57,4 @@
     outline: none;
     z-index: 10;
     pointer-events: auto;
-}
-
-@media (hover: none) and (pointer: coarse) {
-    .menu-button {
-        --menu-button-entry-filter: none;
-        filter: none;
-    }
 }

@@ -1,7 +1,6 @@
 window.PortfolioMenuVisibility = (() => {
     function setHitboxesEnabled(enabled) {
         PortfolioMenuState.setEnabled(enabled);
-        PortfolioMenuState.getMenu().classList.toggle("navigation-locked", !enabled);
 
         PortfolioMenuState.getMenuItems().forEach(item => {
             item.hitbox.style.pointerEvents = enabled ? "auto" : "none";
@@ -71,20 +70,6 @@ window.PortfolioMenuVisibility = (() => {
         }
     }
 
-    function pauseForForwardTransition() {
-        if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
-            return;
-        }
-
-        PortfolioMenuState.getMenu().classList.add("animations-paused");
-
-        const mainVideo = PortfolioMenuState.getMainVideo();
-
-        if (!mainVideo.paused) {
-            mainVideo.pause();
-        }
-    }
-
     function hide() {
         const menu = PortfolioMenuState.getMenu();
         const mainVideo = PortfolioMenuState.getMainVideo();
@@ -104,7 +89,6 @@ window.PortfolioMenuVisibility = (() => {
         disable,
         show,
         hide,
-        pauseForForwardTransition,
         showElements,
         hideElements
     };

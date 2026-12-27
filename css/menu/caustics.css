@@ -29,14 +29,6 @@
 .menu-button.selected .caustics-mover,
 .menu.animations-paused .caustics-mover {
     animation-play-state: paused;
-    will-change: auto;
-}
-
-@media (hover: none) and (pointer: coarse) {
-    .menu.navigation-locked .caustics-mover {
-        animation-play-state: paused;
-        will-change: auto;
-    }
 }
 
 @keyframes causticsMoveDiagonal {
