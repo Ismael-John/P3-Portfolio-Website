@@ -21,7 +21,6 @@ window.ExperienceAnimation = (() => {
 
     function cancel() {
         animationVersion++;
-
         activeAnimations.forEach(animation => animation.cancel());
         activeAnimations = [];
     }
@@ -45,20 +44,24 @@ window.ExperienceAnimation = (() => {
         shard.dataset.shardRevealed = "true";
     }
 
-    function animateShard(shard, index, version) {
+    function animateShard(shard, index, version, useBlur) {
+        const start = {
+            opacity: 0,
+            translate: "0 " + settings.startY + "px"
+        };
+
+        const end = {
+            opacity: 1,
+            translate: "0 0"
+        };
+
+        if (useBlur) {
+            start.filter = "blur(" + settings.blur + "px)";
+            end.filter = "none";
+        }
+
         const animation = shard.animate(
-            [
-                {
-                    opacity: 0,
-                    translate: "0 " + settings.startY + "px",
-                    filter: "blur(" + settings.blur + "px)"
-                },
-                {
-                    opacity: 1,
-                    translate: "0 0",
-                    filter: "blur(0px)"
-                }
-            ],
+            [start, end],
             {
                 duration: settings.duration,
                 delay: index * settings.stagger,
@@ -92,9 +95,10 @@ window.ExperienceAnimation = (() => {
         }
 
         const version = animationVersion;
+        const useBlur = !window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
         shards.forEach((shard, index) => {
-            animateShard(shard, index, version);
+            animateShard(shard, index, version, useBlur);
         });
     }
 

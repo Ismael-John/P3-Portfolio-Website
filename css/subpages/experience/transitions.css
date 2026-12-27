@@ -23,6 +23,13 @@
     will-change: opacity, translate, filter;
 }
 
+@media (hover: none) and (pointer: coarse) {
+    .portfolio-page.active .experience-timeline.active
+    .experience-shard:not([data-shard-revealed="true"]) {
+        will-change: opacity, translate;
+    }
+}
+
 #page-experience .experience-timeline
 .experience-shard:not([data-shard-revealed="true"]) {
     opacity: 0;
