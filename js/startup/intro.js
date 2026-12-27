@@ -1,7 +1,6 @@
 window.PortfolioStartupIntro = (() => {
     const INTRO_SOUND_DELAY = 1000;
     const MENU_SHOW_DELAY = 1420;
-    const HANDOFF_TIMEOUT = 600;
 
     const startScreen = document.getElementById("start-screen");
     const intro = document.getElementById("intro");
@@ -13,7 +12,6 @@ window.PortfolioStartupIntro = (() => {
     let introSound;
     let soundTimer;
     let menuTimer;
-    let cancelHandoff = null;
 
     function finishIntroSound() {
         if (introSoundFinished) {
@@ -64,83 +62,21 @@ window.PortfolioStartupIntro = (() => {
         PortfolioAssetPreloader.releaseMediaURL(url);
     }
 
-    function cancelPendingHandoff() {
-        if (cancelHandoff) {
-            cancelHandoff();
-            cancelHandoff = null;
-        }
-    }
-
-    function completeHandoff() {
-        cancelPendingHandoff();
-        intro.style.display = "none";
-        releaseIntroVideo();
-    }
-
     function switchToMain() {
-        if (getComputedStyle(intro).display === "none" || cancelHandoff) {
+        if (getComputedStyle(intro).display === "none") {
             return;
         }
 
+        intro.style.display = "none";
         mainMenu.style.display = "block";
 
-        if (document.querySelector(".menu").classList.contains("animations-paused")) {
-            return;
+        mainVideo.currentTime = 0;
+
+        if (!document.querySelector(".menu").classList.contains("animations-paused")) {
+            mainVideo.play().catch(console.warn);
         }
 
-        if (mainVideo.currentTime !== 0) {
-            mainVideo.currentTime = 0;
-        }
-
-        let videoFrame = null;
-        let renderFrame = null;
-        let fallbackTimer = null;
-
-        function waitForPaint() {
-            if (renderFrame !== null) {
-                return;
-            }
-
-            renderFrame = requestAnimationFrame(() => {
-                renderFrame = requestAnimationFrame(completeHandoff);
-            });
-        }
-
-        function handleVisibilityChange() {
-            if (document.hidden) {
-                completeHandoff();
-            }
-        }
-
-        cancelHandoff = () => {
-            clearTimeout(fallbackTimer);
-            document.removeEventListener("visibilitychange", handleVisibilityChange);
-            mainVideo.removeEventListener("playing", waitForPaint);
-
-            if (videoFrame !== null) {
-                mainVideo.cancelVideoFrameCallback?.(videoFrame);
-            }
-
-            if (renderFrame !== null) {
-                cancelAnimationFrame(renderFrame);
-            }
-        };
-
-        if (typeof mainVideo.requestVideoFrameCallback === "function") {
-            videoFrame = mainVideo.requestVideoFrameCallback(waitForPaint);
-        } else {
-            mainVideo.addEventListener("playing", waitForPaint, { once: true });
-        }
-
-        document.addEventListener("visibilitychange", handleVisibilityChange);
-        fallbackTimer = setTimeout(completeHandoff, HANDOFF_TIMEOUT);
-
-        mainVideo.play().catch(error => {
-            console.warn(error);
-            completeHandoff();
-        });
-
-        handleVisibilityChange();
+        releaseIntroVideo();
     }
 
     function finishHiddenIntro() {
@@ -148,14 +84,12 @@ window.PortfolioStartupIntro = (() => {
             return;
         }
 
-        mainMenu.style.display = "block";
-        completeHandoff();
+        switchToMain();
     }
 
     function skipIntro() {
         clearTimeout(soundTimer);
         clearTimeout(menuTimer);
-        cancelPendingHandoff();
 
         if (introSound) {
             introSound.pause();
@@ -181,7 +115,6 @@ window.PortfolioStartupIntro = (() => {
         }
 
         intro.style.display = "flex";
-        mainMenu.style.display = "block";
 
         setMenuElementsVisible(false);
 
