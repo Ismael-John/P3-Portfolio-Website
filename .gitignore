@@ -1,6 +1,8 @@
 .vscode/
 .idea/
 
+/embedtest.html
+
 .DS_Store
 Thumbs.db
 Desktop.ini
